@@ -14,10 +14,10 @@ const defaultProjects: CVProjectItem[] = [
   {
     name: "Guitar CRM",
     bullets: [
-      "Production SaaS serving 20-30 daily users -- student management, lesson scheduling, practice tracking",
+      "Production SaaS for guitar teachers -- student management, lesson scheduling, practice tracking",
       "Spotify-enriched song library with circuit breaker + 8-strategy fuzzy matching",
       "Bidirectional Google Calendar sync with SSE streaming",
-      "9 AI agents (OpenRouter + Ollama) for lesson planning and content generation",
+      "AI agents (OpenRouter + Ollama) for lesson planning and content generation",
       "50+ RLS policies, event-driven notification pipeline, 1,100+ tests across 7 device profiles",
       "Animated transitions and micro-interactions using Framer Motion for smooth UX",
       "Accessible UI with ARIA labels, keyboard navigation, and screen reader support",
@@ -30,8 +30,8 @@ const defaultProjects: CVProjectItem[] = [
       "Google Calendar",
       "OpenRouter/Ollama",
     ],
-    url: "https://strummy.app",
-    urlLabel: "strummy.app",
+    url: "https://strummy.online",
+    urlLabel: "strummy.online",
     sourceUrl: "github.com/PiotrRomanczuk/guitar-crm",
   },
   {
