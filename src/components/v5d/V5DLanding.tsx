@@ -59,7 +59,6 @@ const FLUENCY: FluencyRow[] = [
   { name: "Node / Bun", startYear: 2020, endYear: 2026, use: "daily", group: "backend" },
   { name: "Postgres / SQL", startYear: 2019, endYear: 2026, use: "weekly", group: "backend" },
   { name: "Supabase", startYear: 2024, endYear: 2026, use: "daily", group: "backend" },
-  { name: "Stripe (webhooks)", startYear: 2024, endYear: 2026, use: "weekly", group: "backend" },
   { name: ".NET / C#", startYear: 2024, endYear: 2026, use: "weekly", group: "backend" },
   { name: "Angular", startYear: 2025, endYear: 2026, use: "occasional", group: "frontend" },
   { name: "Python 3", startYear: 2023, endYear: 2026, use: "weekly", group: "backend" },
@@ -372,8 +371,8 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               , then keep shipping past them.
             </h1>
             <p className="deck">
-              Fullstack between Next.js and .NET. One SaaS live with paying
-              users, a self-hosted ops stack on real hardware, and a long
+              Fullstack between Next.js and .NET. One SaaS live in
+              production, a self-hosted ops stack on real hardware, and a long
               backlog of side things. I write code, run the boxes, answer the
               support, and read the receipts.
             </p>
@@ -401,8 +400,8 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             <div className="stat-row stat-row-2">
               <div className="stat">
                 <div className="lbl">Strummy · live</div>
-                <div className="val">~25 dau</div>
-                <div className="sub">paying users since 2024</div>
+                <div className="val">2,100+ commits</div>
+                <div className="sub">500+ test files · self-hosted prod db</div>
               </div>
               <div className="stat">
                 <div className="lbl">Last GitHub push</div>
@@ -431,7 +430,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                 <div className="approach-num">02</div>
                 <h4>Own the receipts</h4>
                 <p>
-                  Logs, alerts, on-call, Stripe disputes, support email — I
+                  Logs, alerts, on-call, backups, support email — I
                   write the code <i>and</i> read the inbox. The feedback loop
                   is the product.
                 </p>
@@ -668,9 +667,9 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                   <span className="dot accent s5"></span> current focus
                 </h5>
                 <p>
-                  Shipping <b>Strummy v3</b> — invoicing &amp; reminders. Last
-                  push <b>{formatRelative(activity.lastPush)}</b>, three open
-                  issues, none on fire. Side: re-reading{" "}
+                  Building <b>Strummy</b> toward one goal — running a whole
+                  lesson from inside the app. Last push{" "}
+                  <b>{formatRelative(activity.lastPush)}</b>. Side: re-reading{" "}
                   <i>Designing Data-Intensive Applications</i>.
                 </p>
                 <div className="contrib-big">
@@ -799,7 +798,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                 <span className="dot accent s5"></span> {"// now"}
               </div>
               <div className="focus">
-                <b>Strummy v3</b> · billing
+                <b>Strummy</b> · lessons in-app
               </div>
               <div className="contrib">
                 {SMALL_CONTRIB.map((c, i) => (
