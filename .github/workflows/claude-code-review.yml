@@ -42,3 +42,7 @@ jobs:
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
 
+
+      - name: Show the review's error message (temporary diagnostic)
+        if: failure()
+        run: jq -r '.[] | select(.type == "result") | {subtype, is_error, result, api_error_status}' "$RUNNER_TEMP/claude-execution-output.json" | cut -c1-600
