@@ -134,7 +134,7 @@ export const CARD: Record<Locale, CardCopy> = {
       eyebrow: "Dla rekruterów",
       title: "Portfolio\u00a0i\u00a0CV",
       body: "Projekty, doświadczenie i CV — po angielsku.",
-      proof: "Strummy · ~25 aktywnych użytkowników dziennie · płacący od 2024",
+      proof: "Strummy · CRM dla nauczycieli gitary · ponad 2100 commitów",
       links: [
         { label: "Zobacz portfolio", href: "/portfolio" },
         { label: "Pobierz CV (PDF)", href: CV_PDF },
@@ -241,7 +241,7 @@ export const CARD: Record<Locale, CardCopy> = {
       eyebrow: "For recruiters",
       title: "Portfolio\u00a0&\u00a0CV",
       body: "Projects, experience and CV.",
-      proof: "Strummy · ~25 daily active users · paying since 2024",
+      proof: "Strummy · CRM for guitar teachers · 2,100+ commits",
       links: [
         { label: "View portfolio", href: "/portfolio" },
         { label: "Download CV (PDF)", href: CV_PDF },
