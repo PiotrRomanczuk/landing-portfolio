@@ -27,13 +27,15 @@ const HOMELAB_POST = "/blog/four-boxes-and-a-pi-homelab-devops-classroom";
 export type CardLink = { label: string; href: string; /** Outlined instead of filled inside the dark lead tile. */ quiet?: boolean };
 
 export type CardTile = {
-  id: "vector" | "portfolio" | "english" | "guitar" | "homelab" | "blog";
+  id: "vector" | "portfolio" | "strummy" | "english" | "guitar" | "homelab" | "blog";
   /** Who the tile is for — lets each audience spot "its" tile at a glance. */
   eyebrow: string;
   title: string;
   body: string;
   /** One hard fact shown above the links (fills the portfolio tile, gives recruiters a number). */
   proof?: string;
+  /** Short state line with a dot ("live in production"). */
+  status?: string;
   links: CardLink[];
 };
 
@@ -75,6 +77,7 @@ export type CardCopy = {
   description: string;
   lead: CardTile;
   portfolio: CardTile;
+  strummy: CardTile;
   more: CardTile[];
   form: FormCopy;
 };
@@ -139,6 +142,14 @@ export const CARD: Record<Locale, CardCopy> = {
         { label: "Zobacz portfolio", href: "/portfolio" },
         { label: "Pobierz CV (PDF)", href: CV_PDF },
       ],
+    },
+    strummy: {
+      id: "strummy",
+      eyebrow: "Mój największy projekt",
+      title: "Strummy",
+      body: "CRM dla nauczycieli gitary: uczniowie, lekcje, repertuar, zadania domowe. Zbudowany i utrzymywany przeze mnie, od bazy po produkcję.",
+      status: "działa na produkcji",
+      links: [{ label: "strummy.online", href: STRUMMY_URL }],
     },
     more: [
       {
@@ -246,6 +257,14 @@ export const CARD: Record<Locale, CardCopy> = {
         { label: "View portfolio", href: "/portfolio" },
         { label: "Download CV (PDF)", href: CV_PDF },
       ],
+    },
+    strummy: {
+      id: "strummy",
+      eyebrow: "My largest project",
+      title: "Strummy",
+      body: "A CRM for guitar teachers: students, lessons, repertoire, homework. Built and run by me, from the database to production.",
+      status: "live in production",
+      links: [{ label: "strummy.online", href: STRUMMY_URL }],
     },
     more: [
       {

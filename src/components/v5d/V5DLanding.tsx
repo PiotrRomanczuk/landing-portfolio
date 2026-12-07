@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import "../../app/(main)/v5d.css";
+import "../../app/(main)/v5d-motion.css";
 import contrib from "@/data/github-contrib.json";
 import { MagneticBtn } from "@/components/v5d/MagneticBtn";
 import { CursorReticle } from "@/components/v5d/CursorReticle";
@@ -11,6 +12,9 @@ import { ScrollProgress } from "@/components/v5d/ScrollProgress";
 import { ProjectMock } from "@/components/v5d/ProjectMock";
 import { FluencyTimeline, type FluencyRow } from "@/components/v5d/FluencyTimeline";
 import { ProjectDetail } from "@/components/v5d/ProjectDetail";
+import { StrummyCase } from "@/components/v5d/StrummyCase";
+import { StackMarquee } from "@/components/v5d/StackMarquee";
+import { usePortfolioMotion } from "@/components/v5d/usePortfolioMotion";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import {
   PROJECTS,
@@ -125,6 +129,8 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   const accentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cmdInputRef = useRef<HTMLInputElement | null>(null);
   const konamiIdx = useRef(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  usePortfolioMotion(rootRef, filter);
 
   // Theme: respect system preference on first render, persist user override.
   // setState in an effect is intentional here — we can't read localStorage /
@@ -326,6 +332,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
 
   return (
     <div
+      ref={rootRef}
       className="v5d-root"
       data-theme={theme}
       style={rootStyle}
@@ -359,15 +366,14 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
         <main>
           {/* HERO */}
           <section className="hero" id="intro" data-anchor="intro">
+            <div className="hero-glow" aria-hidden="true" />
             <div className="status">
               <span className="dot accent"></span>
               <span>piotr romanczuk / fullstack + infra / open to work</span>
             </div>
             <h1>
               I make products that{" "}
-              <Reveal as="span" className="hl-wrap">
-                <span className="hl">survive their first users</span>
-              </Reveal>
+              <span className="hl">survive their first users</span>
               , then keep shipping past them.
             </h1>
             <p className="deck">
@@ -400,7 +406,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             <div className="stat-row stat-row-2">
               <div className="stat">
                 <div className="lbl">Strummy · live</div>
-                <div className="val">2,100+ commits</div>
+                <div className="val"><span data-to="2100">2,100</span>+ commits</div>
                 <div className="sub">500+ test files · self-hosted prod db</div>
               </div>
               <div className="stat">
@@ -412,6 +418,9 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               </div>
             </div>
           </section>
+
+          <StrummyCase />
+          <StackMarquee />
 
           {/* APPROACH */}
           <section id="approach" className="approach" aria-label="How I work">
@@ -716,6 +725,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               <div className="rule"></div>
               <span className="meta">{stamp}</span>
             </div>
+            <h2 className="talk">Let’s talk.</h2>
             <p className="contact-pitch">
               Looking for a <span>fullstack or devops</span> role.
               <br />
@@ -766,7 +776,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             <div className="colophon">
               <div>piotr romanczuk · v5 · 2026 · warsaw</div>
               <div>
-                built with next · tailwind · framer-motion ·{" "}
+                built with next · tailwind · gsap ·{" "}
                 <a href="#intro" style={{ color: "var(--accent)" }}>
                   ↑ to top
                 </a>

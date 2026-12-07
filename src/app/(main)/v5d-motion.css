@@ -1,0 +1,100 @@
+/* Portfolio — GSAP layer (usePortfolioMotion) and the Strummy case study. Scoped under .v5d-root like v5d.css. */
+
+.v5d-root { overflow-x: clip; }
+
+/* Until the motion hook takes over (data-motion="on") the hero waits hidden, so the server-rendered page
+   never flashes before its intro. If the script never arrives, the zero-length animation shows it after 2.5 s. */
+@keyframes v5d-show { to { visibility: visible; } }
+@media (prefers-reduced-motion: no-preference) {
+  .v5d-root:not([data-motion]) .hero > :not(.hero-glow) {
+    visibility: hidden;
+    animation: v5d-show 0s linear 2.5s forwards;
+  }
+}
+
+/* Hero */
+.v5d-root .hero { position: relative; }
+.v5d-root .hero h1 .hl { background-size: var(--hlw, 100%) 100%; transition: none; }
+.v5d-root .hero-glow {
+  position: absolute; left: 0; top: 0;
+  width: 640px; height: 640px; margin: -320px 0 0 -320px;
+  border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 11%, transparent), transparent 62%);
+  opacity: 0; visibility: hidden;
+}
+.v5d-root [data-to] { font-variant-numeric: tabular-nums; }
+
+/* Case study — stacked by default; .is-h (set on wide screens) turns it into a pinned horizontal track. */
+.v5d-root .case { position: relative; z-index: 5; }
+.v5d-root .case-head {
+  display: none; align-items: center; justify-content: space-between;
+  position: absolute; left: clamp(20px, 5vw, 64px); right: clamp(20px, 5vw, 64px); top: 28px; z-index: 2;
+  font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+.v5d-root .case-track { display: flex; flex-direction: column; }
+.v5d-root .case-panel { padding: 44px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; }
+.v5d-root .case-panel:first-child { border-top: 0; padding-top: 0; }
+.v5d-root .case-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: clamp(28px, 5vw, 72px); align-items: center; width: 100%; max-width: 1280px; margin: 0 auto;
+}
+.v5d-root .case-wide { width: 100%; max-width: 1280px; margin: 0 auto; }
+.v5d-root .case-eye {
+  font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.v5d-root .case-big { margin: 14px 0 0; font-size: clamp(56px, 9vw, 132px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 600; }
+.v5d-root .case-h { margin: 14px 0 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+.v5d-root .case-lead { margin: 20px 0 24px; font-size: clamp(15.5px, 1.3vw, 18px); line-height: 1.6; color: var(--ink-soft); max-width: 48ch; text-wrap: pretty; }
+.v5d-root .case-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.v5d-root .case-num { background: var(--surface); padding: clamp(14px, 2vw, 26px); }
+.v5d-root .case-nv { font-size: clamp(30px, 4vw, 58px); line-height: 1; letter-spacing: -0.03em; font-weight: 600; }
+.v5d-root .case-nl {
+  margin-top: 6px; color: var(--muted); font-size: 11px;
+  font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
+}
+.v5d-root .case-hard { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-top: 28px; }
+.v5d-root .case-card { padding: 22px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
+.v5d-root .case-cn { font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace; font-size: 12px; color: var(--accent); }
+.v5d-root .case-card h4 { margin: 12px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.v5d-root .case-card p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
+.v5d-root .case-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin-top: 28px; }
+.v5d-root .case-li { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+.v5d-root .case-spec .case-cn { margin-bottom: 14px; }
+.v5d-root .case-li .mono { flex: none; width: 6em; font-size: 11.5px; color: var(--muted); }
+
+.v5d-root .case.is-h { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; }
+.v5d-root .case.is-h .case-head { display: flex; }
+.v5d-root .case.is-h .case-track { flex-direction: row; width: max-content; }
+.v5d-root .case.is-h .case-panel,
+.v5d-root .case.is-h .case-panel:first-child {
+  flex: none; width: 100vw; height: 100vh; box-sizing: border-box;
+  padding: 84px clamp(20px, 5vw, 64px) 48px; border-top: 0; border-left: 1px solid var(--rule);
+}
+
+/* Tool strip */
+.v5d-root .marquee {
+  margin-top: 88px; padding: 16px 0; overflow: hidden;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.v5d-root .marquee-inner {
+  display: flex; width: max-content; white-space: nowrap; color: var(--muted);
+  font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace; font-size: 18px; line-height: 1;
+}
+.v5d-root .marquee-word { display: inline-flex; align-items: center; gap: 32px; padding: 0 16px; }
+.v5d-root .marquee-word::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.v5d-root .marquee + section { margin-top: 72px; }
+
+/* Closing line */
+.v5d-root .talk { margin: 0 0 28px; font-size: clamp(64px, 13vw, 132px); line-height: 1; letter-spacing: -0.05em; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .v5d-root .case-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The strip only makes sense moving; still, it is a readable (clipped) list. */
+  .v5d-root .marquee-inner { flex-wrap: wrap; width: auto; white-space: normal; row-gap: 12px; }
+  .v5d-root .marquee { mask-image: none; }
+}
