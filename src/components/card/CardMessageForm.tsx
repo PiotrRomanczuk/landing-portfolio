@@ -48,8 +48,10 @@ export function CardMessageForm({ copy, lang, waText }: { copy: FormCopy; lang: 
   if (status === "sent") {
     return (
       <section className="card-form" aria-labelledby="card-form-title">
-        <span className="card-eyebrow">{copy.eyebrow}</span>
-        <h3 id="card-form-title">{copy.title}</h3>
+        <div className="card-form-head">
+          <span className="card-eyebrow">{copy.eyebrow}</span>
+          <h2 id="card-form-title">{copy.title}</h2>
+        </div>
         <p className="card-form-status" role="status">
           {copy.sent} ✓
         </p>
@@ -60,8 +62,10 @@ export function CardMessageForm({ copy, lang, waText }: { copy: FormCopy; lang: 
   const isSending = status === "sending";
   return (
     <section className="card-form" aria-labelledby="card-form-title">
-      <span className="card-eyebrow">{copy.eyebrow}</span>
-      <h3 id="card-form-title">{copy.title}</h3>
+      <div className="card-form-head">
+        <span className="card-eyebrow">{copy.eyebrow}</span>
+        <h2 id="card-form-title">{copy.title}</h2>
+      </div>
       <form onSubmit={onSubmit} noValidate>
         <div className="card-form-grid">
           <label>

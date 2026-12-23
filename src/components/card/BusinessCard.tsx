@@ -1,10 +1,12 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CARD, CONTACT, GITHUB_URL, IS_VECTOR_SOON, LINKEDIN_URL, mailHref, type Locale } from "@/data/card";
+import { CARD, CONTACT, GITHUB_URL, IS_VECTOR_SOON, LINKEDIN_URL, mailHref, type CardTile as Tile, type Locale } from "@/data/card";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { CardActions } from "./CardActions";
 import { CardMessageForm } from "./CardMessageForm";
 import { CardMotion } from "./CardMotion";
+import { CardString } from "./CardString";
 import { CardTile } from "./CardTile";
 import "./card.css";
 
@@ -36,6 +38,13 @@ export function BusinessCard({ locale }: { locale: Locale }) {
     </div>
   ) : null;
 
+  const tiles: { tile: Tile; variant: "lead" | "portfolio" | "strummy" | "more" }[] = [
+    { tile: copy.lead, variant: "lead" },
+    { tile: copy.portfolio, variant: "portfolio" },
+    { tile: copy.strummy, variant: "strummy" },
+    ...copy.more.map((tile) => ({ tile, variant: "more" as const })),
+  ];
+
   return (
     <div className="card-root" lang={locale}>
       <CardMotion />
@@ -49,33 +58,41 @@ export function BusinessCard({ locale }: { locale: Locale }) {
           </Link>
           <LangSwitch locale={locale} label={copy.langLabel} />
         </header>
+      </div>
 
-        <main className="card-main">
+      <main>
+        <div className="card-wrap">
           <section className="card-profile" aria-label={fullName}>
-            <div className="card-id">
-              <Image className="card-photo" src="/profile.jpg" alt={fullName} width={124} height={124} priority />
-              <h1 className="card-name">{fullName}</h1>
+            <h1 className="card-name" aria-label={fullName}>
+              <span className="card-word">{CONTACT.firstName}</span> <span className="card-word">{CONTACT.lastName}</span>
+            </h1>
+            <div className="card-photo">
+              <Image src="/profile.jpg" alt={fullName} width={458} height={800} sizes="(min-width: 900px) 380px, 180px" priority />
             </div>
-            <p className="card-role">{copy.role}</p>
-            <p className="card-intro">{copy.intro}</p>
+            <div className="card-about">
+              <p className="card-role">{copy.role}</p>
+              <p className="card-intro">{copy.intro}</p>
+            </div>
             <CardActions copy={copy} />
           </section>
+        </div>
 
-          <section className="card-tiles" aria-label={copy.tilesLabel}>
-            <div className="card-featured">
-              <CardTile tile={copy.lead} variant="lead" footer={soon} />
-              <CardTile tile={copy.portfolio} variant="portfolio" />
-              <CardTile tile={copy.strummy} variant="strummy" />
-            </div>
-            <div className="card-more">
-              {copy.more.map((tile) => (
-                <CardTile key={tile.id} tile={tile} variant="more" />
-              ))}
-            </div>
-            <CardMessageForm copy={copy.form} lang={locale} waText={copy.waDefault} />
-          </section>
-        </main>
+        <section className="card-tiles" aria-label={copy.tilesLabel}>
+          <CardString gauge={0} />
+          {tiles.map(({ tile, variant }, i) => (
+            <Fragment key={tile.id}>
+              <CardTile tile={tile} variant={variant} visuals={copy.visuals} footer={variant === "lead" ? soon : null} />
+              <CardString gauge={i + 1} />
+            </Fragment>
+          ))}
+        </section>
 
+        <div className="card-wrap">
+          <CardMessageForm copy={copy.form} lang={locale} waText={copy.waDefault} />
+        </div>
+      </main>
+
+      <div className="card-wrap">
         <footer className="card-foot">
           <a className="mono" href={mailHref()}>
             {CONTACT.email}

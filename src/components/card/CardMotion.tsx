@@ -2,15 +2,17 @@
 
 import { useRef } from "react";
 import { gsap, MOTION_OK, POINTER_OK, useGSAP } from "@/lib/motion/gsap";
-import { playIntro, playSwitch } from "./cardIntro";
+import { playIntro, splitName } from "./cardIntro";
 import { bindPointer } from "./cardPointer";
+import { scrollScenes } from "./cardScroll";
+import { stringsOnScroll } from "./cardStrings";
 
-// Survives client-side navigation between / and /en, so the full intro plays once per visit.
+// Survives client-side navigation between / and /en, so the intro plays once per visit.
 let hasPlayedIntro = false;
 
 /**
  * GSAP layer for the business card. Renders nothing visible: it finds the surrounding .card-root and
- * animates it. Until it runs, card.css keeps the animated parts hidden (with a timed fallback), so the
+ * animates it. Until it runs, card.css keeps the name hidden (with a timed fallback), so the
  * server-rendered page never flashes. Reduced motion: nothing here runs and everything is visible.
  */
 export function CardMotion() {
@@ -23,11 +25,17 @@ export function CardMotion() {
 
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      if (hasPlayedIntro) playSwitch(root);
-      else playIntro(root);
+      const chars = splitName(root);
+      if (!hasPlayedIntro) playIntro(root, chars);
       hasPlayedIntro = true;
+      stringsOnScroll(root);
+      const stopScenes = scrollScenes(root);
+      const stopPointer = window.matchMedia(POINTER_OK).matches ? bindPointer(root, chars) : undefined;
+      return () => {
+        stopScenes();
+        stopPointer?.();
+      };
     });
-    mm.add(POINTER_OK, () => bindPointer(root));
   });
 
   return <span ref={anchor} hidden />;

@@ -134,3 +134,73 @@ test("card offers no Homelab or Blog tile", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Blog", exact: true })).toHaveCount(0);
   await expect(page.locator(".card-tile.more")).toHaveCount(2);
 });
+
+test("a guitar string rings when the mouse crosses it, and stays still with reduced motion", async ({ page }) => {
+  const string = page.locator(".card-string path").first();
+  const rest = "M0 20 Q50 20 100 20";
+  const cross = async () => {
+    const box = await page.locator(".card-string").first().boundingBox();
+    if (!box) throw new Error("no string on the page");
+    const y = box.y + box.height / 2;
+    await page.mouse.move(150, y - 12);
+    await page.mouse.move(150, y + 12);
+  };
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await cross();
+  await expect(string).toHaveAttribute("d", rest);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await expect(page.locator(".card-root")).toHaveAttribute("data-motion", "on");
+  await expect(async () => {
+    await cross();
+    await expect(string).not.toHaveAttribute("d", rest, { timeout: 200 });
+  }).toPass({ timeout: 10_000 });
+});
+
+test("reduced motion shows every row of the card at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".card-name")).toBeVisible();
+  const tiles = page.locator(".card-tile");
+  await expect(tiles).toHaveCount(5);
+  for (const tile of await tiles.all()) {
+    await expect(tile.locator(".card-body")).toHaveCSS("opacity", "1");
+  }
+});
+
+test("the name keeps its spacing when the font arrives late", async ({ page }) => {
+  const width = () => page.locator(".card-word").last().evaluate((el) => el.getBoundingClientRect().width);
+  const settle = async () => {
+    await expect(page.locator(".card-root")).toHaveAttribute("data-motion", "on");
+    await page.evaluate(() => document.fonts.ready.then(() => new Promise(requestAnimationFrame)));
+  };
+  await page.goto("/");
+  await settle();
+  const expected = await width();
+
+  await page.route("**/*.woff2", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  // A new URL and no HTTP cache (routing turns it off), so the fonts are fetched again.
+  await page.goto("/?slow-fonts", { waitUntil: "commit" });
+  await settle();
+  expect(Math.abs((await width()) - expected)).toBeLessThan(1);
+});
+
+test("the chord diagram returns to C when reduced motion is switched on", async ({ page }) => {
+  await page.goto("/");
+  const chord = page.locator(".cv-chord");
+  const dots = () => chord.locator(".cv-dot").evaluateAll((els) => els.map((el) => Number(el.getAttribute("cy"))));
+  const rest = await dots();
+  await chord.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(5500); // the progression plays once and ends on C
+  await chord.hover();
+  await expect(chord.locator(".cv-chord-name")).toHaveText("G");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(chord.locator(".cv-chord-name")).toHaveText("C");
+  await expect.poll(dots).toEqual(rest);
+});
