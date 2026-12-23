@@ -64,3 +64,16 @@ test("reduced motion shows the case study and final numbers at once", async ({ p
   await expect(page.locator(".case-count").first()).toHaveText("2,147");
   await expect(page.locator(".case-panel").last()).toBeVisible();
 });
+
+test("portfolio opened from a scrolled business card starts at the top", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator('.card-tiles a[href="/portfolio"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+  await link.click();
+  await expect(page).toHaveURL(/\/portfolio$/);
+  await expect(page.locator("#intro h1")).toBeVisible();
+  // GSAP re-measures the page after mount, which used to cancel the scroll to the top.
+  await page.waitForTimeout(1000);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
