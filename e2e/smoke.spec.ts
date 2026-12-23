@@ -162,4 +162,19 @@ test("case study builds its first panel before it travels sideways", async ({ pa
   // Past the hold it travels.
   await at(1.4);
   await expect.poll(async () => (await state()).trackX).toBeLessThan(-200);
+
+  // Each later panel builds as it slides in, and is complete once it fills the window.
+  const width = page.viewportSize()!.width;
+  const built = (n: number) =>
+    page.locator(`.case-panel:nth-child(${n}) :is(.case-eye, .case-h, .case-num > *, .case-card, .case-li, .case-li > *)`).evaluateAll((els) =>
+      els.every((el) => {
+        const s = getComputedStyle(el);
+        return s.opacity === "1" && s.visibility === "visible" && (s.transform === "none" || s.transform === "matrix(1, 0, 0, 1, 0, 0)");
+      }),
+    );
+  expect(await built(3)).toBe(false);
+  for (const n of [2, 3, 4]) {
+    await at(0.8 + ((n - 1) * width) / height);
+    await expect.poll(() => built(n)).toBe(true);
+  }
 });
