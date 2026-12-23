@@ -97,6 +97,36 @@
 .v5d-root .case.is-h .case-nl { font-size: clamp(11px, 0.8vw, 14px); }
 .v5d-root .case.is-h :is(.case-hard, .case-two) { margin-top: clamp(28px, 2.4vw, 48px); }
 
+/* Each panel gets its own ground, so the sideways trip reads as four rooms rather than one long wall.
+   All of it is drawn from the theme tokens, so light and dark follow along. */
+.v5d-root .case.is-h .case-panel { position: relative; isolation: isolate; }
+.v5d-root .case.is-h .case-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* 01: a warm light behind the name. */
+.v5d-root .case.is-h .case-panel:nth-child(1)::before {
+  background:
+    radial-gradient(60% 70% at 18% 58%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 92% 8%, color-mix(in oklab, var(--accent) 6%, transparent), transparent 70%);
+}
+/* 02: graph paper under the figures, fading out towards the edges. */
+.v5d-root .case.is-h .case-panel:nth-child(2) { background: color-mix(in oklab, var(--surface) 55%, var(--card)); }
+.v5d-root .case.is-h .case-panel:nth-child(2)::before {
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: radial-gradient(75% 75% at 70% 50%, #000 20%, transparent 100%);
+}
+/* 03: a raised, tinted slab with a diagonal sheen. */
+.v5d-root .case.is-h .case-panel:nth-child(3) { background: color-mix(in oklab, var(--card) 92%, var(--accent)); }
+.v5d-root .case.is-h .case-panel:nth-child(3)::before {
+  background: linear-gradient(115deg, transparent 35%, color-mix(in oklab, var(--ink) 4%, transparent) 50%, transparent 65%);
+}
+.v5d-root .case.is-h .case-panel:nth-child(3) .case-card { background: var(--surface); }
+/* 04: a dotted ledger. */
+.v5d-root .case.is-h .case-panel:nth-child(4)::before {
+  background: radial-gradient(circle, color-mix(in oklab, var(--ink) 22%, transparent) 1px, transparent 1.6px) 0 0 / 24px 24px;
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+}
+
 /* Tool strip */
 .v5d-root .marquee {
   margin-top: 88px; padding: 16px 0; overflow: hidden;
