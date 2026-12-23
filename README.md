@@ -7,7 +7,7 @@ updated: 2026-12-23
 
 [![ci](https://github.com/PiotrRomanczuk/landing-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/PiotrRomanczuk/landing-portfolio/actions/workflows/ci.yml)
 
-Business card and portfolio for Piotr Romanczuk — fullstack engineer (Next.js / .NET) who also runs the infrastructure underneath. Based in Warsaw, Poland.
+Business card and portfolio for Piotr Romanczuk — Product Owner with a fullstack background (Next.js / .NET) who also runs the infrastructure underneath. Based in Warsaw, Poland.
 
 **Live:** [romanczuk.online](https://romanczuk.online)
 

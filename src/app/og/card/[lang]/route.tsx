@@ -10,8 +10,8 @@ export const dynamic = "force-static";
 export const generateStaticParams = () => [{ lang: "pl" }, { lang: "en" }];
 
 const COPY: Record<Locale, { eyebrow: string; sub: string }> = {
-  pl: { eyebrow: "INŻYNIER OPROGRAMOWANIA", sub: "Automatyzacja procesów i AI" },
-  en: { eyebrow: "SOFTWARE ENGINEER", sub: "Process automation & AI" },
+  pl: { eyebrow: "PRODUCT OWNER", sub: "Automatyzacja procesów i AI" },
+  en: { eyebrow: "PRODUCT OWNER", sub: "Process automation & AI" },
 };
 
 /** Google Fonts subset to exactly `text` (keeps Polish glyphs, tiny payload). Null on failure → system font. */
