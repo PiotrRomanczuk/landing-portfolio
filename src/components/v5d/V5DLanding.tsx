@@ -369,7 +369,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             <div className="hero-glow" aria-hidden="true" />
             <div className="status">
               <span className="dot accent"></span>
-              <span>piotr romanczuk / fullstack + infra / open to work</span>
+              <span>piotr romanczuk / product owner @ iliard / open to work</span>
             </div>
             <h1>
               I make products that{" "}
@@ -377,10 +377,11 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               , then keep shipping past them.
             </h1>
             <p className="deck">
-              Fullstack between Next.js and .NET. One SaaS live in
-              production, a self-hosted ops stack on real hardware, and a long
-              backlog of side things. I write code, run the boxes, answer the
-              support, and read the receipts.
+              Product Owner at Iliard, delivering its management system from the
+              ground up: timesheets, invoices, HR. Fullstack background in
+              Next.js and .NET, with one SaaS of my own live in production. I
+              write code, run the boxes, answer the support, and read the
+              receipts.
             </p>
             <div className="ctas">
               <MagneticBtn
@@ -727,7 +728,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             </div>
             <h2 className="talk">Let’s talk.</h2>
             <p className="contact-pitch">
-              Looking for a <span>fullstack or devops</span> role.
+              Looking for a <span>product owner</span> role.
               <br />
               Write to{" "}
               <button

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { SITE_HOST } from "@/lib/site";
 
 export const runtime = "edge";
-export const alt = "Piotr Romańczuk — Fullstack Engineer";
+export const alt = "Piotr Romańczuk — Product Owner";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Fullstack engineer — code on top, infra underneath — Warsaw, Poland
+            Product Owner with an engineering background — Warsaw, Poland
           </div>
           <div
             style={{

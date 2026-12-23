@@ -8,7 +8,7 @@ export function buildVCard(): string {
     "VERSION:3.0",
     `N:${lastName};${firstName};;;`,
     `FN:${firstName} ${lastName}`,
-    `TITLE:${CARD.pl.role}`,
+    `TITLE:${CARD.pl.role.replaceAll("\u00a0", " ")}`,
     `TEL;TYPE=CELL:${phone}`,
     `EMAIL;TYPE=INTERNET:${email}`,
     "URL:https://romanczuk.online",

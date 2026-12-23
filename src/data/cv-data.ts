@@ -385,6 +385,20 @@ export const skillGroups: SkillGroup[] = [
 
 export const timelineEntries: TimelineEntry[] = [
   {
+    dates: "11.2026 \u2014 Present",
+    title: "Product Owner \u2014 Iliard",
+    descriptionByVariant: {
+      fullstack:
+        "Delivering IMS (Iliard Management System) from the ground up: the internal system for managing the company's timesheets, invoices, and HR. Responsible for the whole product rather than a single module.",
+      frontend:
+        "Delivering IMS (Iliard Management System) from the ground up: the internal system for managing the company's timesheets, invoices, and HR. Responsible for the whole product rather than a single module.",
+      backend:
+        "Delivering IMS (Iliard Management System) from the ground up: the internal system for managing the company's timesheets, invoices, and HR. Responsible for the whole product rather than a single module.",
+      devops:
+        "Delivering IMS (Iliard Management System) from the ground up: the internal system for managing the company's timesheets, invoices, and HR. Responsible for the whole product rather than a single module.",
+    },
+  },
+  {
     dates: "2021 \u2014 Present",
     title: "Software Engineer & Entrepreneur (Self-taught)",
     descriptionByVariant: {

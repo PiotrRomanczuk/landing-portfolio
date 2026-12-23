@@ -10,10 +10,11 @@ import { siteFontVariables } from "@/fonts/site";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Piotr Romańczuk | Fullstack Engineer",
+  title: "Piotr Romańczuk | Product Owner",
   description:
-    "Fullstack engineer in Warsaw, Poland. I build and run production web apps end-to-end — Next.js and .NET on top; Linux, monitoring, and CI/CD underneath.",
+    "Product Owner with an engineering background in Warsaw, Poland. I also build and run production web apps end-to-end — Next.js and .NET on top; Linux, monitoring, and CI/CD underneath.",
   keywords: [
+    "product owner",
     "fullstack engineer",
     "software developer",
     "DevOps",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Piotr Romańczuk" }],
   openGraph: {
-    title: "Piotr Romańczuk | Fullstack Engineer",
+    title: "Piotr Romańczuk | Product Owner",
     description:
       "I make products that survive their first users — and run the infrastructure underneath.",
     type: "website",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Piotr Romańczuk | Fullstack Engineer",
+    title: "Piotr Romańczuk | Product Owner",
     description:
       "I make products that survive their first users — and run the infrastructure underneath.",
   },
@@ -62,7 +63,8 @@ export default function RootLayout({
               name: "Piotr Romańczuk",
               // ASCII spelling recruiters type into search — ties both to one person.
               alternateName: "Piotr Romanczuk",
-              jobTitle: "Fullstack Engineer",
+              jobTitle: "Product Owner",
+              worksFor: { "@type": "Organization", name: "Iliard" },
               url: SITE_URL,
               email: "mailto:p.romanczuk@gmail.com",
               address: {
