@@ -77,3 +77,14 @@ test("portfolio opened from a scrolled business card starts at the top", async (
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("portfolio hero fills the first screen on desktop", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) <= 900, "phones keep the compact hero");
+  for (const size of [{ width: 1440, height: 900 }, { width: 1940, height: 1255 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/portfolio");
+    await expect(page.locator("#intro h1")).toBeVisible();
+    const top = await page.locator(".case").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    expect(Math.abs(top - size.height)).toBeLessThanOrEqual(1);
+  }
+});
