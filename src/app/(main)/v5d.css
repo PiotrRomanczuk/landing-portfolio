@@ -9,7 +9,8 @@
   --card-hi: #1a1d24;
   --ink: #ecedef;
   --ink-soft: #c9cbd1;
-  --muted: #7b7f89;
+  /* 5.4:1 on --bg, 4.9:1 on --card */
+  --muted: #898d98;
   --faint: #4a4e58;
   --rule: rgba(255, 255, 255, 0.07);
   --rule-hi: rgba(255, 255, 255, 0.14);
@@ -131,7 +132,7 @@
 }
 .v5d-root .gutter-meta {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
   line-height: 1.85; margin-top: auto;
 }
 .v5d-root .gutter-meta .available { color: var(--accent); }
@@ -140,7 +141,7 @@
 .v5d-root .anchors { display: flex; flex-direction: column; gap: 11px; }
 .v5d-root .anchors .eyebrow {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 6px;
 }
 .v5d-root .anchors a {
@@ -169,7 +170,7 @@
 }
 .v5d-root .now-card .eyebrow {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
   text-transform: uppercase; letter-spacing: 0.14em;
   margin-bottom: 8px;
   display: flex; align-items: center; gap: 6px;
@@ -199,7 +200,7 @@
 /* mono pill / chip */
 .v5d-root .pill {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; padding: 3px 8px; border-radius: 99px;
+  font-size: 12px; padding: 3px 8px; border-radius: 99px;
   border: 1px solid var(--rule); color: var(--muted);
   background: transparent; display: inline-flex; align-items: center; gap: 5px;
   white-space: nowrap;
@@ -222,7 +223,7 @@
 }
 .v5d-root .chip {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; padding: 3px 7px; border-radius: 4px;
+  font-size: 12px; padding: 3px 7px; border-radius: 4px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--rule);
   color: var(--muted);
@@ -239,17 +240,17 @@ button.v5d-root .pill,
 }
 .v5d-root .section-head .lbl {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--muted);
 }
 .v5d-root .section-head .rule { flex: 1; height: 1px; background: var(--rule); }
 .v5d-root .section-head .meta {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .section-head .section-link {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
   transition: color 0.15s ease;
 }
 .v5d-root .section-head .section-link:hover { color: var(--accent); }
@@ -260,7 +261,7 @@ button.v5d-root .pill,
 .v5d-root .hero .status {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+  font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
   margin-bottom: 28px;
 }
 .v5d-root .hero h1 {
@@ -304,19 +305,7 @@ button.v5d-root .pill,
 .v5d-root .btn .accent-dot { width: 6px; height: 6px; border-radius: 99px; background: var(--accent); }
 .v5d-root .btn .btn-suffix {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; opacity: 0.7; margin-left: 2px;
-}
-
-/* not looking for */
-.v5d-root .not-for {
-  margin-top: 22px;
-  font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
-  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-}
-.v5d-root .not-for .lbl {
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
-  margin-right: 4px;
+  font-size: 12px; opacity: 0.7; margin-left: 2px;
 }
 
 /* hero stat strip (2-col now) */
@@ -329,20 +318,20 @@ button.v5d-root .pill,
 .v5d-root .stat-row .stat { background: var(--surface); padding: 16px 18px; }
 .v5d-root .stat-row .lbl {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
   margin-bottom: 8px;
 }
 .v5d-root .stat-row .val { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .v5d-root .stat-row .sub {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--muted); margin-top: 6px;
+  font-size: 12px; color: var(--muted); margin-top: 6px;
 }
 
 /* ── approach (how i work) ──────────────────────────────────── */
 .v5d-root .approach { margin-top: 72px; }
 .v5d-root .approach-eyebrow {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; letter-spacing: 0.14em; text-transform: lowercase;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: lowercase;
   color: var(--muted); margin-bottom: 14px;
 }
 .v5d-root .approach-grid {
@@ -359,7 +348,7 @@ button.v5d-root .pill,
 }
 .v5d-root .approach-num {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--faint); letter-spacing: 0.14em;
+  font-size: 12px; color: var(--muted); letter-spacing: 0.14em;
 }
 .v5d-root .approach-tile h4 {
   font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
@@ -399,14 +388,14 @@ button.v5d-root .pill,
 .v5d-root .featured-eyebrow {
   display: inline-flex; align-items: center; gap: 7px;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--accent); margin-bottom: 8px;
 }
 .v5d-root .metrics-row {
   display: flex; flex-wrap: wrap; gap: 14px;
   margin-top: 10px;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--ink-soft);
+  font-size: 12px; color: var(--ink-soft);
 }
 .v5d-root .metrics-row .metric {
   position: relative; padding-left: 12px;
@@ -441,7 +430,7 @@ button.v5d-root .pill,
 .v5d-root .work-row-inner .stack { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 .v5d-root .work-row-inner .meta {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted); text-align: right; line-height: 1.8;
+  font-size: 12px; color: var(--muted); text-align: right; line-height: 1.8;
 }
 .v5d-root .work-row-inner .meta span,
 .v5d-root .work-row-inner .meta a { display: block; }
@@ -594,7 +583,7 @@ button.v5d-root .pill,
 }
 .v5d-root .fluency-axis-label {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--muted);
 }
 .v5d-root .fluency-ticks {
@@ -610,7 +599,7 @@ button.v5d-root .pill,
 }
 .v5d-root .fluency-ticks .tick-lbl {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 9px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .fluency-row {
   display: grid;
@@ -628,7 +617,7 @@ button.v5d-root .pill,
 }
 .v5d-root .fluency-yrs {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 9.5px; color: var(--muted); margin-top: 3px;
+  font-size: 12px; color: var(--muted); margin-top: 3px;
 }
 .v5d-root .fluency-track {
   position: relative; height: 14px;
@@ -649,7 +638,7 @@ button.v5d-root .pill,
 }
 .v5d-root .fluency-use {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; color: var(--muted); text-align: right;
+  font-size: 12px; color: var(--muted); text-align: right;
 }
 .v5d-root .fluency-row[data-use="daily"] .fluency-use { color: var(--accent); }
 .v5d-root .fluency-row[data-use="past"] .fluency-name { color: var(--muted); }
@@ -659,7 +648,7 @@ button.v5d-root .pill,
   margin-top: 14px; padding-top: 12px;
   border-top: 1px solid var(--rule);
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .fluency-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .v5d-root .fluency-legend i {
@@ -676,7 +665,7 @@ button.v5d-root .pill,
 .v5d-root .write-row:hover { padding-left: 8px; }
 .v5d-root .write-row .date {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted); letter-spacing: 0.04em;
+  font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
 }
 .v5d-root .write-row .ttl { font-size: 16px; font-weight: 500; letter-spacing: -0.012em; }
 .v5d-root .write-row .ttl .kind { color: var(--muted); font-weight: 400; margin-left: 8px; font-size: 13px; }
@@ -685,11 +674,11 @@ button.v5d-root .pill,
 }
 .v5d-root .write-row .rt {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .write-row .arr {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  color: var(--faint); transition: color 0.15s;
+  color: var(--muted); transition: color 0.15s;
 }
 .v5d-root .write-row:hover .arr { color: var(--accent); }
 
@@ -702,7 +691,7 @@ button.v5d-root .pill,
 .v5d-root .now-block h5 {
   margin: 0 0 12px;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
   display: flex; align-items: center; gap: 7px;
 }
 .v5d-root .now-block p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
@@ -720,7 +709,7 @@ button.v5d-root .pill,
   display: flex; justify-content: space-between;
   margin-top: 8px;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .contrib-foot .accent-text { color: var(--accent); }
 .v5d-root .now-block ul.reads {
@@ -769,7 +758,7 @@ button.v5d-root .pill,
 .v5d-root .channels a:hover .href { color: var(--accent); }
 .v5d-root .channels a .sla {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--faint);
+  font-size: 12px; color: var(--muted);
   letter-spacing: 0.04em;
 }
 .v5d-root .channels a:hover .sla { color: var(--accent); }
@@ -792,7 +781,7 @@ button.v5d-root .pill,
 .v5d-root .channels .channel-btn:hover .sla { color: var(--accent); }
 .v5d-root .channels .channel-btn .sla {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--faint); letter-spacing: 0.04em;
+  font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
 }
 
 /* Inline "copy" button after the email in the pitch paragraph */
@@ -810,7 +799,7 @@ button.v5d-root .pill,
   margin-top: 88px; padding-top: 24px; border-top: 1px solid var(--rule);
   display: flex; justify-content: space-between;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .colophon a:hover { color: var(--ink); }
 .v5d-root .colophon-cookie { margin-left: 0.5ch; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
@@ -849,11 +838,11 @@ button.v5d-root .pill,
 .v5d-root .proj-card-meta {
   margin-left: auto;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .proj-close {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
   background: var(--card-hi); border: 1px solid var(--rule-hi);
   border-radius: 6px; padding: 4px 8px; cursor: pointer;
 }
@@ -889,7 +878,7 @@ button.v5d-root .pill,
 .v5d-root .proj-post-link .lbl {
   display: block; margin-bottom: 2px;
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--accent);
 }
 .v5d-root .proj-about {
@@ -926,14 +915,14 @@ button.v5d-root .pill,
   border: 1px solid var(--rule);
   backdrop-filter: blur(14px);
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
   cursor: pointer; user-select: none;
 }
 .v5d-root .cmd-hint kbd {
   background: var(--card-hi);
   padding: 2px 6px; border-radius: 4px;
   border: 1px solid var(--rule-hi);
-  color: var(--ink-soft); font-family: inherit; font-size: 10.5px;
+  color: var(--ink-soft); font-family: inherit; font-size: 12px;
 }
 /* No physical ⌘/Ctrl on touch devices — the hint is noise there. */
 @media (pointer: coarse) {
@@ -969,7 +958,7 @@ button.v5d-root .pill,
 }
 .v5d-root .cmd-item .meta {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 10.5px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
 }
 .v5d-root .cmd-item.on {
   background: color-mix(in oklab, var(--accent) 14%, transparent);
@@ -1040,4 +1029,27 @@ button.v5d-root .pill,
   .v5d-root .v5d-reveal { opacity: 1; transform: none; }
   .v5d-root .hl-wrap .hl { background-size: 100% 100%; }
   .v5d-root .v5d-reticle { display: none; }
+}
+
+/* The hint column never wraps; the address beside it is what must stay whole. */
+.v5d-root .channels .sla { white-space: nowrap; }
+/* Eight year labels do not fit a phone's axis: every other one is enough. */
+@media (max-width: 900px) {
+  .v5d-root .fluency-ticks .tick:nth-child(even) .tick-lbl { visibility: hidden; }
+}
+
+/* ── touch ──────────────────────────────────────────────────── */
+/* Fingers need 44px; a mouse does not, so the dense desktop rows stay as they are. */
+@media (pointer: coarse) {
+  .v5d-root .filters { gap: 8px; }
+  .v5d-root .filters .pill { min-height: 44px; padding-inline: 14px; }
+  .v5d-root .work-row-inner .meta { align-items: center; flex-wrap: wrap; }
+  .v5d-root .work-row-inner .meta a,
+  .v5d-root .work-row-inner .meta .details-link,
+  .v5d-root .colophon a,
+  .v5d-root .colophon button {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px;
+  }
+  .v5d-root .channels a,
+  .v5d-root .channels .channel-btn { min-height: 48px; }
 }

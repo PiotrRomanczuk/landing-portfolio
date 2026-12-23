@@ -24,7 +24,7 @@ export function heroIntro(root: HTMLElement) {
       }),
   });
   gsap.to(h1, { "--hlw": "100%", duration: 0.9, ease: "power3.inOut", delay: 1 });
-  gsap.from(q(".hero .status, .hero .deck, .hero .ctas, .hero .not-for, .hero .stat-row"), {
+  gsap.from(q(".hero .status, .hero .deck, .hero .ctas, .hero .stat-row"), {
     y: 22,
     autoAlpha: 0,
     duration: 0.8,

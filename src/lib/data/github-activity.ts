@@ -13,6 +13,8 @@ export type RepoStats = {
   stars: number;
   forks: number;
   pushedAt: string | null;
+  /** Decided on the server, like isFresh: "last push 23 weeks ago" from an old snapshot helps nobody. */
+  pushedRecently: boolean;
   language: string | null;
 };
 
@@ -56,7 +58,7 @@ function fromSnapshot(): GithubActivity & { ageDays: number } {
     lastPush?: string | null;
     commitsLast30d?: number;
     commitsThisWeek?: number;
-    repos?: Record<string, RepoStats>;
+    repos?: Record<string, Omit<RepoStats, "pushedRecently">>;
   };
   const generated = s.generatedAt ? new Date(s.generatedAt).getTime() : 0;
   return {
@@ -64,7 +66,9 @@ function fromSnapshot(): GithubActivity & { ageDays: number } {
     commitsLast30d: s.commitsLast30d ?? 0,
     commitsThisWeek: s.commitsThisWeek ?? 0,
     isFresh: isFresh(s.lastPush ?? null),
-    repos: s.repos ?? {},
+    repos: Object.fromEntries(
+      Object.entries(s.repos ?? {}).map(([slug, repo]) => [slug, { ...repo, pushedRecently: isFresh(repo.pushedAt) }]),
+    ),
     ageDays: (Date.now() - generated) / 86_400_000,
   };
 }
@@ -118,6 +122,7 @@ async function fetchRepoStats(slug: string): Promise<RepoStats | null> {
       stars: repo.stargazers_count ?? 0,
       forks: repo.forks_count ?? 0,
       pushedAt: repo.pushed_at ?? null,
+      pushedRecently: isFresh(repo.pushed_at ?? null),
       language: repo.language ?? null,
     };
   } catch {

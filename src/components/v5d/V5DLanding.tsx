@@ -397,14 +397,6 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                 Get in touch ↗
               </MagneticBtn>
             </div>
-            <div className="not-for">
-              <span className="lbl">not looking for</span>
-              <span>agency CTO</span>
-              <span>·</span>
-              <span>crypto</span>
-              <span>·</span>
-              <span>ML platforms</span>
-            </div>
             <div className="stat-row stat-row-2">
               <div className="stat">
                 <div className="lbl">Iliard · now</div>
@@ -413,8 +405,8 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               </div>
               <div className="stat">
                 <div className="lbl">Strummy · live</div>
-                <div className="val"><span data-to="2100">2,100</span>+ commits</div>
-                <div className="sub">500+ test files · self-hosted prod db</div>
+                <div className="val"><span data-to="2147">2,147</span> commits</div>
+                <div className="sub">541 test files · self-hosted prod db</div>
               </div>
             </div>
           </section>
@@ -566,7 +558,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                       <div className="meta">
                         <span>{p.year}</span>
                         <span>{p.type}</span>
-                        {repoStats?.pushedAt && (
+                        {repoStats?.pushedAt && repoStats.pushedRecently && (
                           <span title={`last push ${repoStats.pushedAt}`}>
                             ↳ {formatRelative(repoStats.pushedAt)}
                           </span>
@@ -761,7 +753,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                 >
                   <span>Email</span>
                   <span className="href">{EMAIL}</span>
-                  <span className="sla">click to copy</span>
+                  <span className="sla">copy</span>
                 </button>
                 <a
                   href="https://github.com/PiotrRomanczuk"
