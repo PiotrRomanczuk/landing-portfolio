@@ -88,3 +88,30 @@ test("portfolio hero fills the first screen on desktop", async ({ page }) => {
     expect(Math.abs(top - size.height)).toBeLessThanOrEqual(1);
   }
 });
+
+test("portfolio side rails animate in and end fully visible", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) <= 1240, "the rails only exist on wide screens");
+  const parts = page.locator(".gutter-meta > *, .anchors > *, .now-card, .now-card .contrib span, .mark");
+  const settled = () =>
+    parts.evaluateAll((els) =>
+      els.every((el) => {
+        const s = getComputedStyle(el);
+        return s.visibility === "visible" && s.opacity === "1" && s.transform === "none";
+      }),
+    );
+  // Inline styles set by React (cell colours, link spacing) must survive the animation's clean-up.
+  const inline = () =>
+    parts.evaluateAll((els) => els.map((el) => (el as HTMLElement).style.cssText.match(/(background|margin-top)[^;]*/)?.[0] ?? ""));
+  await page.goto("/portfolio");
+  await page.locator('.v5d-root[data-motion="on"]').waitFor({ state: "attached" });
+  expect(await settled()).toBe(false);
+  const before = await inline();
+  expect(before.filter(Boolean).length).toBeGreaterThan(5);
+  await expect.poll(settled, { timeout: 8000 }).toBe(true);
+  expect(await inline()).toEqual(before);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await page.locator('.v5d-root[data-motion="on"]').waitFor({ state: "attached" });
+  expect(await settled()).toBe(true);
+});
