@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/Providers";
@@ -7,26 +6,8 @@ import { GoogleAnalytics } from "@/components/consent/Analytics";
 import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import "./globals.css";
+import { siteFontVariables } from "@/fonts/site";
 import { SITE_URL } from "@/lib/site";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Piotr Romańczuk | Fullstack Engineer",
@@ -95,7 +76,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable} font-sans antialiased selection:bg-primary/30 selection:text-white`}
+        className={`${siteFontVariables} font-sans antialiased selection:bg-primary/30 selection:text-white`}
       >
         <Providers>{children}</Providers>
         <Analytics />
