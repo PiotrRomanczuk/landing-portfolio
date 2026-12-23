@@ -28,10 +28,10 @@ function Shell({ title, host, children }: { title: string; host: string; childre
 
 function Strummy() {
   return (
-    <Shell title="Strummy dashboard" host="strummy.app/dashboard">
+    <Shell title="Strummy dashboard" host="strummy.online/dashboard">
       <div className="mk-row mk-head">
-        <span className="mk-pill">12 students</span>
-        <span className="mk-pill on">€ 1,840 mrr</span>
+        <span className="mk-pill">lessons</span>
+        <span className="mk-pill on">this month · 8</span>
       </div>
       <div className="mk-cal">
         {Array.from({ length: 28 }).map((_, i) => (

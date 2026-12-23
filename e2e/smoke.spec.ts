@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 /**
  * Smoke suite: the critical recruiter-facing flows, no mocks.
- * Runs against the dev server (see playwright.config webServer).
+ * Runs against the dev server locally and the production build in CI (see playwright.config webServer).
  */
 
 test("landing server-renders every project row (fail-open reveals)", async ({ page }) => {
@@ -45,4 +45,22 @@ test("CV PDF is served", async ({ request }) => {
   const res = await request.get("/Romanczuk_Piotr_CV.pdf");
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("pdf");
+});
+
+test("case study counters start at zero and land on the real numbers", async ({ page }) => {
+  await page.goto("/portfolio");
+  const commits = page.locator(".case-count").first();
+  await expect(commits).toHaveText("0");
+  await expect(async () => {
+    await page.mouse.wheel(0, 400);
+    await expect(commits).toHaveText("2,147", { timeout: 200 });
+  }).toPass({ timeout: 20_000 });
+});
+
+test("reduced motion shows the case study and final numbers at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/portfolio");
+  await expect(page.locator(".hero h1")).toBeVisible();
+  await expect(page.locator(".case-count").first()).toHaveText("2,147");
+  await expect(page.locator(".case-panel").last()).toBeVisible();
 });

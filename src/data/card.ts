@@ -11,11 +11,11 @@ export const CONTACT = {
   city: "Warszawa",
 } as const;
 
-/** Set once Vector Digital has its own domain; until then the tile leads to e-mail and shows "coming soon". */
-export const VECTOR_DIGITAL_URL: string | null = null;
+/** Vector Digital's own site (live since 2026-10-18); null brings back the "coming soon" footer and contact-only links. */
+export const VECTOR_DIGITAL_URL: string | null = "https://vectordigital.pl";
 export const STRUMMY_URL = "https://strummy.online";
 /** English tutoring landing + students' lesson notes (lesson-notes project). */
-export const ENGLISH_URL = "https://angielski.romanczuk.online";
+export const ENGLISH_URL = "https://angielskizpiotrem.online";
 /** Guitar lessons landing with Cal.com booking (gitara-lekcje project). */
 export const GUITAR_URL = "https://gitarawarszawa.pl";
 export const GITHUB_URL = "https://github.com/PiotrRomanczuk";
@@ -26,13 +26,15 @@ export const CV_PDF = "/Romanczuk_Piotr_CV.pdf";
 export type CardLink = { label: string; href: string; /** Outlined instead of filled inside the dark lead tile. */ quiet?: boolean };
 
 export type CardTile = {
-  id: "vector" | "portfolio" | "english" | "guitar";
+  id: "vector" | "portfolio" | "strummy" | "english" | "guitar";
   /** Who the tile is for — lets each audience spot "its" tile at a glance. */
   eyebrow: string;
   title: string;
   body: string;
   /** One hard fact shown above the links (fills the portfolio tile, gives recruiters a number). */
   proof?: string;
+  /** Short state line with a dot ("live in production"). */
+  status?: string;
   links: CardLink[];
 };
 
@@ -67,12 +69,14 @@ export type CardCopy = {
   tilesLabel: string;
   langLabel: string;
   city: string;
+  cookieSettings: string;
   soon: string;
   soonText: string;
   title: string;
   description: string;
   lead: CardTile;
   portfolio: CardTile;
+  strummy: CardTile;
   more: CardTile[];
   form: FormCopy;
 };
@@ -104,6 +108,7 @@ export const CARD: Record<Locale, CardCopy> = {
     tilesLabel: "Czym się zajmuję",
     langLabel: "Język",
     city: "Warszawa",
+    cookieSettings: "Ustawienia cookies",
     soon: "Wkrótce",
     soonText: "osobna strona Vector Digital",
     title: "Piotr Romańczuk — wizytówka",
@@ -114,28 +119,36 @@ export const CARD: Record<Locale, CardCopy> = {
       eyebrow: "Dla firm",
       title: "Vector Digital",
       body: "Usprawniamy powtarzalną pracę w małych firmach: wyceny, raporty, faktury, przepisywanie danych między mailem a Excelem. Automatyzacja procesów i wdrożenia AI na narzędziach, które już macie. Prowadzę audyty i wdrożenia.",
-      links: VECTOR_DIGITAL_URL
-        ? [{ label: "Napisz w sprawie audytu", href: VECTOR_DIGITAL_URL }]
-        : [
-            {
-              label: "Napisz na WhatsApp",
-              href: waHref(
-                "Cześć Piotr! Piszę w sprawie audytu procesów (Vector Digital).\nNasza firma robi: …\nNajwięcej czasu zabiera nam: …",
-              ),
-            },
-            { label: "lub e-mailem", href: mailHref("Vector Digital — audyt procesów"), quiet: true },
-          ],
+      links: [
+        ...(VECTOR_DIGITAL_URL ? [{ label: "vectordigital.pl", href: VECTOR_DIGITAL_URL }] : []),
+        {
+          label: "Napisz na WhatsApp",
+          href: waHref(
+            "Cześć Piotr! Piszę w sprawie audytu procesów (Vector Digital).\nNasza firma robi: …\nNajwięcej czasu zabiera nam: …",
+          ),
+          quiet: VECTOR_DIGITAL_URL !== null,
+        },
+        { label: "lub e-mailem", href: mailHref("Vector Digital — audyt procesów"), quiet: true },
+      ],
     },
     portfolio: {
       id: "portfolio",
       eyebrow: "Dla rekruterów",
       title: "Portfolio\u00a0i\u00a0CV",
       body: "Projekty, doświadczenie i CV — po angielsku.",
-      proof: "Strummy · ~25 aktywnych użytkowników dziennie · płacący od 2024",
+      proof: "Strummy · CRM dla nauczycieli gitary · ponad 2100 commitów",
       links: [
         { label: "Zobacz portfolio", href: "/portfolio" },
         { label: "Pobierz CV (PDF)", href: CV_PDF },
       ],
+    },
+    strummy: {
+      id: "strummy",
+      eyebrow: "Mój największy projekt",
+      title: "Strummy",
+      body: "CRM dla nauczycieli gitary: uczniowie, lekcje, repertuar, zadania domowe. Zbudowany i utrzymywany przeze mnie, od bazy po produkcję.",
+      status: "działa na produkcji",
+      links: [{ label: "strummy.online", href: STRUMMY_URL }],
     },
     more: [
       {
@@ -196,6 +209,7 @@ export const CARD: Record<Locale, CardCopy> = {
     tilesLabel: "What I do",
     langLabel: "Language",
     city: "Warsaw",
+    cookieSettings: "Cookie settings",
     soon: "Coming soon",
     soonText: "dedicated Vector Digital site",
     title: "Piotr Romańczuk — business card",
@@ -206,28 +220,36 @@ export const CARD: Record<Locale, CardCopy> = {
       eyebrow: "For businesses",
       title: "Vector Digital",
       body: "We streamline repetitive work in small companies: quotes, reports, invoices, copying data between e-mail and Excel. Process automation and AI built on the tools you already use. I run the audits and implementations.",
-      links: VECTOR_DIGITAL_URL
-        ? [{ label: "Ask about an audit", href: VECTOR_DIGITAL_URL }]
-        : [
-            {
-              label: "Message on WhatsApp",
-              href: waHref(
-                "Hi Piotr! I'm writing about a process audit (Vector Digital).\nOur company does: …\nWhat eats most of our time: …",
-              ),
-            },
-            { label: "or by e-mail", href: mailHref("Vector Digital — process audit"), quiet: true },
-          ],
+      links: [
+        ...(VECTOR_DIGITAL_URL ? [{ label: "vectordigital.pl", href: VECTOR_DIGITAL_URL }] : []),
+        {
+          label: "Message on WhatsApp",
+          href: waHref(
+            "Hi Piotr! I'm writing about a process audit (Vector Digital).\nOur company does: …\nWhat eats most of our time: …",
+          ),
+          quiet: VECTOR_DIGITAL_URL !== null,
+        },
+        { label: "or by e-mail", href: mailHref("Vector Digital — process audit"), quiet: true },
+      ],
     },
     portfolio: {
       id: "portfolio",
       eyebrow: "For recruiters",
       title: "Portfolio\u00a0&\u00a0CV",
       body: "Projects, experience and CV.",
-      proof: "Strummy · ~25 daily active users · paying since 2024",
+      proof: "Strummy · CRM for guitar teachers · 2,100+ commits",
       links: [
         { label: "View portfolio", href: "/portfolio" },
         { label: "Download CV (PDF)", href: CV_PDF },
       ],
+    },
+    strummy: {
+      id: "strummy",
+      eyebrow: "My largest project",
+      title: "Strummy",
+      body: "A CRM for guitar teachers: students, lessons, repertoire, homework. Built and run by me, from the database to production.",
+      status: "live in production",
+      links: [{ label: "strummy.online", href: STRUMMY_URL }],
     },
     more: [
       {

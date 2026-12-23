@@ -3,6 +3,9 @@ import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/Providers";
+import { GoogleAnalytics } from "@/components/consent/Analytics";
+import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
+import { CookieBanner } from "@/components/consent/CookieBanner";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
@@ -26,7 +29,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Piotr Romanczuk | Fullstack Engineer",
+  title: "Piotr Romańczuk | Fullstack Engineer",
   description:
     "Fullstack engineer in Warsaw, Poland. I build and run production web apps end-to-end — Next.js and .NET on top; Linux, monitoring, and CI/CD underneath.",
   keywords: [
@@ -41,9 +44,9 @@ export const metadata: Metadata = {
     ".NET",
     "Warsaw",
   ],
-  authors: [{ name: "Piotr Romanczuk" }],
+  authors: [{ name: "Piotr Romańczuk" }],
   openGraph: {
-    title: "Piotr Romanczuk | Fullstack Engineer",
+    title: "Piotr Romańczuk | Fullstack Engineer",
     description:
       "I make products that survive their first users — and run the infrastructure underneath.",
     type: "website",
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Piotr Romanczuk | Fullstack Engineer",
+    title: "Piotr Romańczuk | Fullstack Engineer",
     description:
       "I make products that survive their first users — and run the infrastructure underneath.",
   },
@@ -75,8 +78,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Piotr Romanczuk",
-              jobTitle: "Software Engineer",
+              name: "Piotr Romańczuk",
+              // ASCII spelling recruiters type into search — ties both to one person.
+              alternateName: "Piotr Romanczuk",
+              jobTitle: "Fullstack Engineer",
               url: SITE_URL,
               email: "mailto:p.romanczuk@gmail.com",
               address: {
@@ -95,6 +100,9 @@ export default function RootLayout({
         <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />
+        <CookieBanner />
+        <GoogleAnalytics />
+        <CloudflareBeacon />
       </body>
     </html>
   );

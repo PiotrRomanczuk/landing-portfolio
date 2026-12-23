@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CARD, CONTACT, GITHUB_URL, IS_VECTOR_SOON, LINKEDIN_URL, mailHref, type Locale } from "@/data/card";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { CardActions } from "./CardActions";
 import { CardMessageForm } from "./CardMessageForm";
+import { CardMotion } from "./CardMotion";
 import { CardTile } from "./CardTile";
 import "./card.css";
 
@@ -36,6 +38,10 @@ export function BusinessCard({ locale }: { locale: Locale }) {
 
   return (
     <div className="card-root" lang={locale}>
+      <CardMotion />
+      <noscript>
+        <style>{".card-root * { visibility: visible !important; animation: none !important; }"}</style>
+      </noscript>
       <div className="card-wrap">
         <header className="card-top">
           <Link className="card-home" href={locale === "pl" ? "/" : "/en"}>
@@ -59,6 +65,7 @@ export function BusinessCard({ locale }: { locale: Locale }) {
             <div className="card-featured">
               <CardTile tile={copy.lead} variant="lead" footer={soon} />
               <CardTile tile={copy.portfolio} variant="portfolio" />
+              <CardTile tile={copy.strummy} variant="strummy" />
             </div>
             <div className="card-more">
               {copy.more.map((tile) => (
@@ -82,6 +89,7 @@ export function BusinessCard({ locale }: { locale: Locale }) {
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>
+          <CookieSettingsButton label={copy.cookieSettings} className="card-cookie" />
         </footer>
       </div>
     </div>
