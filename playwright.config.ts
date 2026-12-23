@@ -1,8 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-// CI tests the production build, the same artefact that ships. `next dev` also failed there on
-// next/font/google: Google sometimes answers with /l/font?kit=…&skey=… URLs that Turbopack rejects
-// ("queries have exactly one entry"). If a build hits this locally, the bad answer is cached: rm -rf .next.
+// CI tests the production build, the same artefact that ships. Fonts are local files (src/fonts),
+// so page builds do not depend on what Google Fonts answers.
 const isCI = !!process.env.CI;
 
 export default defineConfig({
