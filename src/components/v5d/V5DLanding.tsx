@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import "../../app/(main)/v5d.css";
 import "../../app/(main)/v5d-motion.css";
+import "../../app/(main)/v5d-hero.css";
 import contrib from "@/data/github-contrib.json";
 import { MagneticBtn } from "@/components/v5d/MagneticBtn";
 import { CursorReticle } from "@/components/v5d/CursorReticle";
@@ -333,7 +334,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   return (
     <div
       ref={rootRef}
-      className="v5d-root"
+      className="v5d-root v5d-portfolio"
       data-theme={theme}
       style={rootStyle}
     >
@@ -406,16 +407,14 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             </div>
             <div className="stat-row stat-row-2">
               <div className="stat">
+                <div className="lbl">Iliard · now</div>
+                <div className="val">Product Owner</div>
+                <div className="sub">management system · timesheets, invoices, HR</div>
+              </div>
+              <div className="stat">
                 <div className="lbl">Strummy · live</div>
                 <div className="val"><span data-to="2100">2,100</span>+ commits</div>
                 <div className="sub">500+ test files · self-hosted prod db</div>
-              </div>
-              <div className="stat">
-                <div className="lbl">Last GitHub push</div>
-                <div className="val">{formatRelative(activity.lastPush)}</div>
-                <div className="sub">
-                  {activity.commitsLast30d} commits · last 30d
-                </div>
               </div>
             </div>
           </section>
@@ -678,8 +677,13 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                 </h5>
                 <p>
                   Building <b>Strummy</b> toward one goal — running a whole
-                  lesson from inside the app. Last push{" "}
-                  <b>{formatRelative(activity.lastPush)}</b>. Side: re-reading{" "}
+                  lesson from inside the app.{" "}
+                  {activity.isFresh && (
+                    <>
+                      Last push <b>{formatRelative(activity.lastPush)}</b>.{" "}
+                    </>
+                  )}
+                  Side: re-reading{" "}
                   <i>Designing Data-Intensive Applications</i>.
                 </p>
                 <div className="contrib-big">
@@ -687,14 +691,16 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                     <span key={i} style={{ background: accentBg(c.opacity) }} />
                   ))}
                 </div>
-                <div className="contrib-foot">
-                  <span>
-                    {activity.commitsLast30d} commits · last 30d
-                  </span>
-                  <span className="accent-text">
-                    +{activity.commitsThisWeek} this week
-                  </span>
-                </div>
+                {activity.isFresh && (
+                  <div className="contrib-foot">
+                    <span>
+                      {activity.commitsLast30d} commits · last 30d
+                    </span>
+                    <span className="accent-text">
+                      +{activity.commitsThisWeek} this week
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="now-block">
                 <h5>

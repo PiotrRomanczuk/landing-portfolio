@@ -1,0 +1,22 @@
+/* Portfolio — hero that fills the first screen on desktop. Phones keep the compact layout from v5d.css. */
+
+@media (min-width: 901px) {
+  .v5d-root main { --hero-top: 64px; --hero-gap: 56px; padding-top: var(--hero-top); }
+  .v5d-root .hero {
+    /* The case study starts exactly at the fold. */
+    min-height: calc(100svh - var(--hero-top) - var(--hero-gap));
+    display: flex; flex-direction: column;
+    /* Grow left into the empty gutter, up to the case study's left edge (1280px wide, centred). */
+    margin-left: calc(-1 * clamp(0px, (100vw - var(--col)) / 2 - 270px, (1280px - var(--col)) / 2));
+  }
+  .v5d-root .hero + section { margin-top: var(--hero-gap); }
+  .v5d-root .hero > * { flex: none; }
+  /* Auto margins centre the text block in the free space and keep the stats at the bottom. */
+  .v5d-root .hero .status { margin-top: auto; }
+  .v5d-root .hero h1 { font-size: clamp(52px, min(4.1vw, 7.4svh), 92px); line-height: 1.02; }
+  .v5d-root .hero .deck { margin-top: clamp(22px, 3.2svh, 40px); font-size: clamp(16px, 1.05vw, 21px); }
+  .v5d-root .hero .ctas { margin-top: clamp(26px, 3.6svh, 44px); }
+  .v5d-root .hero .not-for { margin-bottom: auto; }
+  .v5d-root .hero .stat { padding: clamp(16px, 2svh, 26px) clamp(18px, 1.5vw, 28px); }
+  .v5d-root .hero .stat .val { font-size: clamp(24px, 1.7vw, 34px); }
+}

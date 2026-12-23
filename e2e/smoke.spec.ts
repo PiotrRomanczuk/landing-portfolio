@@ -77,3 +77,54 @@ test("portfolio opened from a scrolled business card starts at the top", async (
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("portfolio hero fills the first screen on desktop", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) <= 900, "phones keep the compact hero");
+  for (const size of [{ width: 1440, height: 900 }, { width: 1940, height: 1255 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/portfolio");
+    await expect(page.locator("#intro h1")).toBeVisible();
+    const top = await page.locator(".case").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    expect(Math.abs(top - size.height)).toBeLessThanOrEqual(1);
+  }
+});
+
+test("portfolio side rails animate in and end fully visible", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) <= 1240, "the rails only exist on wide screens");
+  const parts = page.locator(".gutter-meta > *, .anchors > *, .now-card, .now-card .contrib span, .mark");
+  const settled = () =>
+    parts.evaluateAll((els) =>
+      els.every((el) => {
+        const s = getComputedStyle(el);
+        return s.visibility === "visible" && s.opacity === "1" && s.transform === "none";
+      }),
+    );
+  // Inline styles set by React (cell colours, link spacing) must survive the animation's clean-up.
+  const inline = () =>
+    parts.evaluateAll((els) => els.map((el) => (el as HTMLElement).style.cssText.match(/(background|margin-top)[^;]*/)?.[0] ?? ""));
+  await page.goto("/portfolio");
+  await page.locator('.v5d-root[data-motion="on"]').waitFor({ state: "attached" });
+  expect(await settled()).toBe(false);
+  const before = await inline();
+  expect(before.filter(Boolean).length).toBeGreaterThan(5);
+  await expect.poll(settled, { timeout: 8000 }).toBe(true);
+  expect(await inline()).toEqual(before);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await page.locator('.v5d-root[data-motion="on"]').waitFor({ state: "attached" });
+  expect(await settled()).toBe(true);
+});
+
+test("portfolio's pre-motion hiding leaves the blog's rails alone", async ({ page }) => {
+  await page.goto("/portfolio");
+  // The blog redirects while it is closed, so its shell (.v5d-root without data-motion) is recreated here.
+  const visibility = await page.evaluate(() => {
+    const shell = document.createElement("div");
+    shell.className = "v5d-root";
+    shell.innerHTML = '<div class="gutter-l-sticky">pr</div>';
+    document.body.append(shell);
+    return getComputedStyle(shell.firstElementChild!).visibility;
+  });
+  expect(visibility).toBe("visible");
+});

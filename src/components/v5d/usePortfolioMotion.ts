@@ -4,6 +4,7 @@ import { useEffect, type RefObject } from "react";
 import { gsap, MOTION_OK, POINTER_OK, ScrollTrigger, useGSAP } from "@/lib/motion/gsap";
 import { caseHorizontal, caseStacked } from "./motion/case";
 import { heroGlow, heroIntro } from "./motion/hero";
+import { railsIntro } from "./motion/rails";
 import { sectionMotion } from "./motion/sections";
 
 const WIDE = "(min-width: 900px) and (min-height: 620px)";
@@ -24,6 +25,7 @@ export function usePortfolioMotion(rootRef: RefObject<HTMLDivElement | null>, la
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         heroIntro(root);
+        railsIntro(root);
         sectionMotion(root);
       });
       mm.add(`${WIDE} and ${MOTION_OK}`, () => caseHorizontal(root));
