@@ -29,7 +29,7 @@ async function loadFont(family: string, weight: number, text: string): Promise<A
 export async function GET(_req: Request, { params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const copy = COPY[lang === "en" ? "en" : "pl"];
-  const photo = await readFile(path.join(process.cwd(), "public/profile.jpg"));
+  const photo = await readFile(path.join(process.cwd(), "public/portrait.jpg"));
   const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
   const [serif, sans, mono] = await Promise.all([
     loadFont("Newsreader", 400, "Piotr Romańczuk"),
@@ -59,10 +59,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ lang: s
             {SITE_HOST}
           </div>
         </div>
-        {/* Satori ignores object-position: crop the portrait (458×800) by hand, head near the top edge. */}
+        {/* Satori ignores object-position: crop the portrait (728×1092) by hand, head near the top edge. */}
         <div style={{ width: 300, height: 300, display: "flex", position: "relative", overflow: "hidden", borderRadius: 150, boxShadow: "0 0 0 1px rgba(26,26,26,.14)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-          <img src={photoSrc} width={300} height={524} alt="" style={{ position: "absolute", top: -14, left: 0 }} />
+          <img src={photoSrc} width={300} height={450} alt="" style={{ position: "absolute", top: -8, left: 0 }} />
         </div>
       </div>
     ),
