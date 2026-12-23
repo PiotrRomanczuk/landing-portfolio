@@ -45,7 +45,7 @@ Add to `.mcp.json` in any repo where you want agents to be able to draft posts (
   "mcpServers": {
     "blog": {
       "command": "node",
-      "args": ["/Users/piotr/Desktop/MainCV/landing-portfolio/mcp/blog-server/dist/index.js"],
+      "args": ["<absolute path to this repo>/mcp/blog-server/dist/index.js"],
       "env": {
         "BLOG_SANITY_PROJECT_ID": "bp7esa39",
         "BLOG_SANITY_WRITE_TOKEN": "<editor-scope-token>",

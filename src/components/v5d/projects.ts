@@ -69,10 +69,6 @@ export const PROJECTS: Project[] = [
     mockId: "stories",
     screenshot: "/projects/IGWebhook.jpg",
     details: {
-      post: {
-        href: "/blog/why-im-rebuilding-on-dotnet",
-        title: "Why I'm rebuilding my Instagram automation on .NET and Angular",
-      },
       about:
         "Internal platform that publishes Instagram Stories at scale through the Meta Graph API. Built around a job queue where every publish is idempotent, retried with backoff, and auditable after the fact.",
       highlights: [
@@ -116,10 +112,6 @@ export const PROJECTS: Project[] = [
     mockId: "homeops",
     metrics: ["4 hosts", "uptime kuma + beszel", "nightly restic → nas"],
     details: {
-      post: {
-        href: "/blog/four-boxes-and-a-pi-homelab-devops-classroom",
-        title: "Four boxes and a Pi: the homelab as a DevOps classroom",
-      },
       about:
         "The platform under everything else: four machines on a Tailscale mesh, monitored from a Raspberry Pi hub, with nightly restic backups to a NAS. When a database, deploy target or GPU box misbehaves, this stack tells me before users do.",
       highlights: [

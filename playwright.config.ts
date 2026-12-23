@@ -1,7 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
-// CI tests the production build: `next dev` cannot resolve next/font/google on the GitHub runners
-// (Turbopack: "next/font/google queries have exactly one entry"), while `next build` can.
+// CI tests the production build, the same artefact that ships. `next dev` also failed there on
+// next/font/google: Google sometimes answers with /l/font?kit=…&skey=… URLs that Turbopack rejects
+// ("queries have exactly one entry"). If a build hits this locally, the bad answer is cached: rm -rf .next.
 const isCI = !!process.env.CI;
 
 export default defineConfig({

@@ -15,19 +15,18 @@ export const CONTACT = {
 export const VECTOR_DIGITAL_URL: string | null = "https://vectordigital.pl";
 export const STRUMMY_URL = "https://strummy.online";
 /** English tutoring landing + students' lesson notes (lesson-notes project). */
-export const ENGLISH_URL = "https://lekcje.romanczuk.online";
+export const ENGLISH_URL = "https://angielskizpiotrem.online";
 /** Guitar lessons landing with Cal.com booking (gitara-lekcje project). */
 export const GUITAR_URL = "https://gitarawarszawa.pl";
 export const GITHUB_URL = "https://github.com/PiotrRomanczuk";
 /** Footer link; hidden while null. */
 export const LINKEDIN_URL: string | null = null;
 export const CV_PDF = "/Romanczuk_Piotr_CV.pdf";
-const HOMELAB_POST = "/blog/four-boxes-and-a-pi-homelab-devops-classroom";
 
 export type CardLink = { label: string; href: string; /** Outlined instead of filled inside the dark lead tile. */ quiet?: boolean };
 
 export type CardTile = {
-  id: "vector" | "portfolio" | "strummy" | "english" | "guitar" | "homelab" | "blog";
+  id: "vector" | "portfolio" | "strummy" | "english" | "guitar";
   /** Who the tile is for — lets each audience spot "its" tile at a glance. */
   eyebrow: string;
   title: string;
@@ -172,20 +171,6 @@ export const CARD: Record<Locale, CardCopy> = {
           { label: "Strummy", href: STRUMMY_URL },
         ],
       },
-      {
-        id: "homelab",
-        eyebrow: "Projekt",
-        title: "Homelab",
-        body: "Domowe serwery: monitoring, kopie zapasowe, własne aplikacje.",
-        links: [{ label: "Jak to zbudowałem", href: HOMELAB_POST }],
-      },
-      {
-        id: "blog",
-        eyebrow: "Pisanie",
-        title: "Blog",
-        body: "Piszę o budowaniu i utrzymywaniu oprogramowania — po angielsku.",
-        links: [{ label: "Czytaj", href: "/blog" }],
-      },
     ],
     form: {
       eyebrow: "Wolisz napisać tutaj?",
@@ -286,20 +271,6 @@ export const CARD: Record<Locale, CardCopy> = {
           { label: "Details & booking (PL)", href: GUITAR_URL },
           { label: "Strummy", href: STRUMMY_URL },
         ],
-      },
-      {
-        id: "homelab",
-        eyebrow: "Project",
-        title: "Homelab",
-        body: "Servers at home: monitoring, backups, self-hosted apps.",
-        links: [{ label: "How I built it", href: HOMELAB_POST }],
-      },
-      {
-        id: "blog",
-        eyebrow: "Writing",
-        title: "Blog",
-        body: "Writing about building and running software.",
-        links: [{ label: "Read", href: "/blog" }],
       },
     ],
     form: {
