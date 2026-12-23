@@ -67,7 +67,7 @@ export function BusinessCard({ locale }: { locale: Locale }) {
               <span className="card-word">{CONTACT.firstName}</span> <span className="card-word">{CONTACT.lastName}</span>
             </h1>
             <div className="card-photo">
-              <Image src="/profile.jpg" alt={fullName} width={458} height={800} sizes="(min-width: 900px) 380px, 180px" priority />
+              <Image src="/portrait.jpg" alt={fullName} width={728} height={1092} sizes="(min-width: 900px) 380px, 180px" priority />
             </div>
             <div className="card-about">
               <p className="card-role">{copy.role}</p>
