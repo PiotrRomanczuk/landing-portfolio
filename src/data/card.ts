@@ -101,9 +101,9 @@ export const IS_VECTOR_SOON = VECTOR_DIGITAL_URL === null;
 
 export const CARD: Record<Locale, CardCopy> = {
   pl: {
-    role: "Inżynier oprogramowania · automatyzacja procesów i AI",
+    role: "Product Owner z\u00a0zapleczem technicznym\u00a0· automatyzacja procesów i AI",
     intro:
-      "Buduję i utrzymuję aplikacje webowe — od kodu po serwer. Pomagam firmom zdjąć z ludzi powtarzalną pracę. Po godzinach uczę angielskiego i gry na gitarze.",
+      "Ustalam, co warto zbudować, a potem potrafię to zbudować i utrzymać. Pomagam firmom zdjąć z ludzi powtarzalną pracę. Po godzinach uczę angielskiego i gry na gitarze.",
     call: "Zadzwoń",
     whatsapp: "Napisz na WhatsApp",
     save: "Zapisz kontakt",
@@ -120,7 +120,7 @@ export const CARD: Record<Locale, CardCopy> = {
     soonText: "osobna strona Vector Digital",
     title: "Piotr Romańczuk — wizytówka",
     description:
-      "Inżynier oprogramowania z Warszawy. Automatyzacja procesów i wdrożenia AI (Vector Digital), portfolio, korepetycje z angielskiego, lekcje gitary.",
+      "Product Owner z zapleczem technicznym, Warszawa. Automatyzacja procesów i wdrożenia AI (Vector Digital), portfolio, korepetycje z angielskiego, lekcje gitary.",
     lead: {
       id: "vector",
       eyebrow: "Dla firm",
@@ -206,9 +206,9 @@ export const CARD: Record<Locale, CardCopy> = {
     },
   },
   en: {
-    role: "Software engineer · process automation & AI",
+    role: "Product Owner with an engineering background\u00a0· process automation & AI",
     intro:
-      "I build and run web applications — from code to server. I help companies take repetitive work off people's plates. After hours I teach English and guitar.",
+      "I work out what is worth building, and I can build and run it too. I help companies take repetitive work off people's plates. After hours I teach English and guitar.",
     call: "Call",
     whatsapp: "Message on WhatsApp",
     save: "Save contact",
@@ -225,7 +225,7 @@ export const CARD: Record<Locale, CardCopy> = {
     soonText: "dedicated Vector Digital site",
     title: "Piotr Romańczuk — business card",
     description:
-      "Software engineer in Warsaw. Process automation and AI implementation (Vector Digital), portfolio, English tutoring, guitar lessons.",
+      "Product Owner with an engineering background, based in Warsaw. Process automation and AI implementation (Vector Digital), portfolio, English tutoring, guitar lessons.",
     lead: {
       id: "vector",
       eyebrow: "For businesses",
