@@ -1,9 +1,10 @@
 import Link from "next/link";
-import type { CardLink, CardTile as Tile } from "@/data/card";
+import type { CardCopy, CardLink, CardTile as Tile } from "@/data/card";
+import { CardVisual } from "./CardVisual";
 
 type Variant = "lead" | "portfolio" | "strummy" | "more";
 
-/** The first number in the proof line counts up on the first visit (CardMotion); the text itself stays whole. */
+/** The first number in the proof line counts up when it scrolls into view (cardScroll); the text itself stays whole. */
 function Proof({ text }: { text: string }) {
   const match = /\d[\d,]*/.exec(text);
   if (!match) return <p className="card-proof">{text}</p>;
@@ -44,41 +45,51 @@ function TileLink({ link, className: base }: { link: CardLink; className: string
 }
 
 /**
- * One destination on the card. "lead" is the dark, filled Vector Digital tile; "portfolio" and "strummy"
- * the two framed tiles under it; "more" the light, ruled entries below them.
+ * One destination on the card: a full-width row between two guitar strings, text on the left and a small
+ * picture on the right. "lead" is the dark Vector Digital row, "more" the two tutoring rows.
  */
-export function CardTile({ tile, variant, footer }: { tile: Tile; variant: Variant; footer?: React.ReactNode }) {
-  const Heading = variant === "more" ? "h3" : "h2";
+export function CardTile({
+  tile,
+  variant,
+  visuals,
+  footer,
+}: {
+  tile: Tile;
+  variant: Variant;
+  visuals: CardCopy["visuals"];
+  footer?: React.ReactNode;
+}) {
   const linkClass = variant === "lead" ? "card-btn" : "card-link";
 
   return (
     <article className={`card-tile ${variant}`} aria-labelledby={`tile-${tile.id}`}>
-      <div className="card-tile-head">
-        <span className="card-eyebrow">{tile.eyebrow}</span>
-        {variant === "portfolio" ? <span className="card-chip">EN</span> : null}
-      </div>
-      <Heading id={`tile-${tile.id}`}>{tile.title}</Heading>
-      <p>{tile.body}</p>
-      {tile.proof ? <Proof text={tile.proof} /> : null}
-      {variant === "strummy" ? (
-        <div className="card-strings" aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((n) => (
-            <span key={n} className={n > 2 ? "card-string wound" : "card-string"} />
-          ))}
+      {variant === "lead" ? <div className="card-sheet" aria-hidden="true" /> : null}
+      <div className="card-row">
+        <div className="card-text">
+          <div className="card-tile-head">
+            <span className="card-eyebrow">{tile.eyebrow}</span>
+            {variant === "portfolio" ? <span className="card-chip">EN</span> : null}
+          </div>
+          <h2 id={`tile-${tile.id}`}>
+            <span>{tile.title}</span>
+          </h2>
+          <p className="card-body">{tile.body}</p>
+          {tile.proof ? <Proof text={tile.proof} /> : null}
+          {tile.status ? (
+            <p className="card-live">
+              <span className="card-live-dot" aria-hidden="true" />
+              {tile.status}
+            </p>
+          ) : null}
+          <div className="card-tile-links">
+            {tile.links.map((link) => (
+              <TileLink key={link.href} link={link} className={linkClass} />
+            ))}
+          </div>
+          {footer}
         </div>
-      ) : null}
-      {tile.status ? (
-        <p className="card-live">
-          <span className="card-live-dot" aria-hidden="true" />
-          {tile.status}
-        </p>
-      ) : null}
-      <div className="card-tile-links">
-        {tile.links.map((link) => (
-          <TileLink key={link.href} link={link} className={linkClass} />
-        ))}
+        <CardVisual id={tile.id} visuals={visuals} />
       </div>
-      {footer}
     </article>
   );
 }

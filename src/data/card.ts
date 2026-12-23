@@ -78,6 +78,13 @@ export type CardCopy = {
   portfolio: CardTile;
   strummy: CardTile;
   more: CardTile[];
+  /** Text inside the decorative pictures next to the tiles (CardVisual). */
+  visuals: {
+    /** Repetitive documents that the Vector Digital picture sorts into a list. */
+    papers: string[];
+    /** Flash cards: word and its counterpart in the other language. */
+    words: [string, string][];
+  };
   form: FormCopy;
 };
 
@@ -154,7 +161,7 @@ export const CARD: Record<Locale, CardCopy> = {
       {
         id: "english",
         eyebrow: "Dla uczniów i rodziców",
-        title: "Korepetycje z angielskiego",
+        title: "Korepetycje z\u00a0angielskiego",
         body: "Lekcje 1:1 online z certyfikatem TEFL, przygotowanie do egzaminów i konkursów. Po każdej lekcji notatka, nowe słówka i ćwiczenia.",
         links: [
           { label: "Strona lekcji", href: ENGLISH_URL },
@@ -172,6 +179,10 @@ export const CARD: Record<Locale, CardCopy> = {
         ],
       },
     ],
+    visuals: {
+      papers: ["Wycena", "Raport", "Faktura", "Dane z maila"],
+      words: [["curious", "ciekawy"], ["fluent", "biegły"], ["to rehearse", "ćwiczyć"]],
+    },
     form: {
       eyebrow: "Wolisz napisać tutaj?",
       title: "Wyślij wiadomość",
@@ -273,6 +284,10 @@ export const CARD: Record<Locale, CardCopy> = {
         ],
       },
     ],
+    visuals: {
+      papers: ["Quote", "Report", "Invoice", "Data from e-mail"],
+      words: [["curious", "ciekawy"], ["fluent", "biegły"], ["to rehearse", "ćwiczyć"]],
+    },
     form: {
       eyebrow: "Prefer to write here?",
       title: "Send a message",

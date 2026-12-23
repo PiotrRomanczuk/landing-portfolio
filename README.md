@@ -13,7 +13,7 @@ Business card and portfolio for Piotr Romanczuk — fullstack engineer (Next.js 
 
 ## What's here
 
-- **Business card** at `/` (Polish) and `/en` — phone, e-mail, "Save contact" (`/kontakt.vcf`, vCard 3.0) and tiles for Vector Digital, portfolio, English tutoring, guitar lessons and Strummy. All copy and contact data live in `src/data/card.ts`; set `VECTOR_DIGITAL_URL` / `STATUS_URL` there once those sites exist. Installable on the iPhone home screen (`manifest.ts`, `apple-icon.tsx`); printable QR in `public/qr-romanczuk-online.svg` (`npm run qr`).
+- **Business card** at `/` (Polish) and `/en` — phone, e-mail, "Save contact" (`/kontakt.vcf`, vCard 3.0) and tiles for Vector Digital, portfolio, English tutoring, guitar lessons and Strummy. All copy and contact data live in `src/data/card.ts`; set `VECTOR_DIGITAL_URL` / `STATUS_URL` there once those sites exist. Five full-width rows sit between six guitar strings that ring under the mouse; each row plays a small GSAP scene on scroll (`cardStrings.ts`, `cardScroll.ts`), all of it off with reduced motion. Installable on the iPhone home screen (`manifest.ts`, `apple-icon.tsx`); printable QR in `public/qr-romanczuk-online.svg` (`npm run qr`).
 - **Portfolio** (`v5d`) at `/portfolio` — editorial/terminal aesthetic with a command palette (`⌘K`), scroll-spy anchor rail, theme persistence, and a Konami code.
 - **Live GitHub stats** — last push, 30-day/7-day contribution counts, and per-repo stars are fetched server-side with hourly ISR (`src/lib/data/github-activity.ts`), so the hero can never show months-stale numbers. A build-time snapshot (`scripts/fetch-github-data.mjs`) is the offline fallback and feeds the contribution heatmaps; a tokenless run refuses to overwrite dense GraphQL data with the public-events view.
 - **Project detail cards** — every work row opens a modal with an extended write-up, highlight bullets, metrics, and links (Esc / backdrop close, scroll lock).
@@ -60,7 +60,7 @@ src/
   app/(card)/          # business card: / (PL) and /en
   app/(main)/          # /portfolio + blog routes, v5d styles
   app/kontakt.vcf/     # vCard download
-  components/card/     # BusinessCard, CardTile, card.css
+  components/card/     # BusinessCard, CardTile, CardVisual, motion (card*.ts), card.css
   data/card.ts         # card copy (PL/EN), contact data, vCard builder
   components/v5d/      # current landing (V5DLanding, ProjectDetail, projects data, Reveal, mocks)
   lib/data/            # github-activity (ISR fetch), github-counts (GraphQL calendar)

@@ -134,3 +134,39 @@ test("card offers no Homelab or Blog tile", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Blog", exact: true })).toHaveCount(0);
   await expect(page.locator(".card-tile.more")).toHaveCount(2);
 });
+
+test("a guitar string rings when the mouse crosses it, and stays still with reduced motion", async ({ page }) => {
+  const string = page.locator(".card-string path").first();
+  const rest = "M0 20 Q50 20 100 20";
+  const cross = async () => {
+    const box = await page.locator(".card-string").first().boundingBox();
+    if (!box) throw new Error("no string on the page");
+    const y = box.y + box.height / 2;
+    await page.mouse.move(150, y - 12);
+    await page.mouse.move(150, y + 12);
+  };
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await cross();
+  await expect(string).toHaveAttribute("d", rest);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await expect(page.locator(".card-root")).toHaveAttribute("data-motion", "on");
+  await expect(async () => {
+    await cross();
+    await expect(string).not.toHaveAttribute("d", rest, { timeout: 200 });
+  }).toPass({ timeout: 10_000 });
+});
+
+test("reduced motion shows every row of the card at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".card-name")).toBeVisible();
+  const tiles = page.locator(".card-tile");
+  await expect(tiles).toHaveCount(5);
+  for (const tile of await tiles.all()) {
+    await expect(tile.locator(".card-body")).toHaveCSS("opacity", "1");
+  }
+});

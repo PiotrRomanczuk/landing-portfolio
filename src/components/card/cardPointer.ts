@@ -1,32 +1,30 @@
 import { gsap } from "@/lib/motion/gsap";
-import { pluck } from "./cardIntro";
+import { strum } from "./cardStrings";
 
-/** Mouse-only extras: a light that follows the cursor over the featured tiles, a slight lean, magnetic buttons. */
-export function bindPointer(root: Element): () => void {
-  const offs: Array<() => void> = [];
+const BASE_WEIGHT = 400;
+
+/** Mouse only: the letters of the name gain weight near the cursor, strings can be strummed, main buttons pull. */
+export function bindPointer(root: Element, chars: HTMLElement[]): () => void {
+  const offs: Array<() => void> = [strum(root)];
   const on = (el: Element, type: string, fn: (e: PointerEvent) => void) => {
     el.addEventListener(type, fn as EventListener);
     offs.push(() => el.removeEventListener(type, fn as EventListener));
   };
 
-  root.querySelectorAll<HTMLElement>(".card-featured .card-tile").forEach((el) => {
-    gsap.set(el, { transformPerspective: 900 });
-    const rotateX = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3" });
-    const rotateY = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3" });
-    on(el, "pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      rotateY((px - 0.5) * 4);
-      rotateX((0.5 - py) * 4);
-      el.style.setProperty("--mx", `${px * 100}%`);
-      el.style.setProperty("--my", `${py * 100}%`);
+  const name = root.querySelector(".card-name");
+  if (name) {
+    const weigh = (weight: (el: HTMLElement) => number) =>
+      chars.forEach((el) => gsap.to(el, { fontWeight: weight(el), duration: 0.45, ease: "power2.out", overwrite: "auto" }));
+    on(name, "pointermove", (e) => {
+      const reach = name.getBoundingClientRect().height * 0.75;
+      weigh((el) => {
+        const r = el.getBoundingClientRect();
+        const distance = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+        return BASE_WEIGHT + 200 * Math.max(0, 1 - distance / reach);
+      });
     });
-    on(el, "pointerleave", () => {
-      rotateX(0);
-      rotateY(0);
-    });
-  });
+    on(name, "pointerleave", () => weigh(() => BASE_WEIGHT));
+  }
 
   root.querySelectorAll<HTMLElement>(".card-action.primary, .card-btn:not(.quiet)").forEach((el) => {
     const x = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3" });
@@ -41,9 +39,6 @@ export function bindPointer(root: Element): () => void {
       y(0);
     });
   });
-
-  const strummy = root.querySelector(".card-tile.strummy");
-  if (strummy) on(strummy, "pointerenter", () => pluck(root));
 
   return () => offs.forEach((off) => off());
 }
