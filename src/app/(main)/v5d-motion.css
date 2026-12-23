@@ -82,7 +82,7 @@
 
 /* Pinned, each panel is a whole window: the content grows with it instead of sitting in a 1280px strip. */
 .v5d-root .case.is-h :is(.case-grid, .case-wide) { max-width: 1600px; }
-.v5d-root .case.is-h .case-eye { font-size: clamp(11px, 0.75vw, 14px); }
+.v5d-root .case.is-h .case-eye { font-size: clamp(12px, 0.75vw, 14px); }
 .v5d-root .case.is-h .case-big { font-size: clamp(56px, min(10vw, 22vh), 200px); }
 .v5d-root .case.is-h .case-h { font-size: clamp(32px, min(4.4vw, 9vh), 88px); }
 .v5d-root .case.is-h .case-lead { font-size: clamp(15.5px, 1.25vw, 24px); }
@@ -91,10 +91,10 @@
 .v5d-root .case.is-h .case-card h4 { font-size: clamp(17px, 1.25vw, 23px); }
 .v5d-root .case.is-h :is(.case-card p, .case-li) { font-size: clamp(14.5px, 1.05vw, 19px); }
 .v5d-root .case.is-h .case-li { padding: clamp(9px, 0.75vw, 14px) 0; }
-.v5d-root .case.is-h .case-li .mono { font-size: clamp(11.5px, 0.8vw, 14px); }
+.v5d-root .case.is-h .case-li .mono { font-size: clamp(12px, 0.8vw, 14px); }
 .v5d-root .case.is-h .case-num { padding: clamp(14px, 2vw, 40px); }
 .v5d-root .case.is-h .case-nv { font-size: clamp(30px, min(4.2vw, 9vh), 84px); }
-.v5d-root .case.is-h .case-nl { font-size: clamp(11px, 0.8vw, 14px); }
+.v5d-root .case.is-h .case-nl { font-size: clamp(12px, 0.8vw, 14px); }
 .v5d-root .case.is-h :is(.case-hard, .case-two) { margin-top: clamp(28px, 2.4vw, 48px); }
 
 /* Each panel gets its own ground, so the sideways trip reads as four rooms rather than one long wall.
