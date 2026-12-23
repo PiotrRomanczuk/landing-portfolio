@@ -9,7 +9,7 @@ export function StackMarquee() {
     <div className="marquee" aria-hidden="true">
       <div className="marquee-inner">
         {[...WORDS, ...WORDS].map((w, i) => (
-          <span className="marquee-word" key={i}>
+          <span className={i < WORDS.length ? "marquee-word" : "marquee-word is-loop"} key={i}>
             {w}
           </span>
         ))}

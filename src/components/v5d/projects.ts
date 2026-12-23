@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
     mockId: "strummy",
     screenshot: "/projects/Strummy.jpg",
     featured: true,
-    metrics: ["2,100+ commits", "500+ test files", "self-hosted prod db"],
+    metrics: ["2,147 commits", "541 test files", "self-hosted prod db"],
     details: {
       about:
         "Full CRM for independent guitar teachers — students, lesson scheduling, a shared song library, assignments and practice tracking. Started as a tool for my own teaching and grew into the largest thing I maintain: 2,100+ commits, 100+ database migrations, and a production Postgres I host myself.",
@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
         "Supabase Postgres with row-level security — every table policy-locked per teacher",
         "Self-hosted Supabase stack on my own hardware behind a Cloudflare Tunnel, with separate dev, test and production databases",
         "LLM agents (OpenRouter + self-hosted Ollama) for lesson planning and content generation",
-        "500+ Jest and Playwright test files; lint, types and tests gate every merge",
+        "541 Jest and Playwright test files; lint, types and tests gate every merge",
         "In flight: running a whole lesson from inside the app",
       ],
     },
