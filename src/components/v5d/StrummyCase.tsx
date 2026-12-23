@@ -63,12 +63,14 @@ export function StrummyCase() {
           <div className="case-grid">
             <div>
               <div className="case-eye case-in">Featured · live SaaS</div>
-              <h2 className="case-big case-in">Strummy</h2>
+              <h2 className="case-big case-in">
+                <span className="case-name">Strummy</span>
+              </h2>
               <p className="case-lead case-in">
                 A CRM for guitar teachers: students, lessons, a shared song library, assignments and practice
                 tracking. It started as a tool for my own teaching and became the largest thing I build and run.
               </p>
-              <div className="case-in">
+              <div className="case-in case-link">
                 <a className="btn ghost" href="https://strummy.online" target="_blank" rel="noopener noreferrer">
                   strummy.online ↗
                 </a>

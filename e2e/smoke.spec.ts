@@ -128,3 +128,38 @@ test("portfolio's pre-motion hiding leaves the blog's rails alone", async ({ pag
   });
   expect(visibility).toBe("visible");
 });
+
+test("case study builds its first panel before it travels sideways", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 900, "phones get the stacked case study");
+  await page.goto("/portfolio");
+  await expect(page.locator(".case.is-h")).toBeVisible();
+  const height = page.viewportSize()!.height;
+  const pinAt = await page.locator(".case").evaluate((el) => {
+    const box = el.closest(".pin-spacer") ?? el;
+    return Math.round(box.getBoundingClientRect().top + window.scrollY);
+  });
+  const state = () =>
+    page.evaluate(() => ({
+      trackX: Math.round(new DOMMatrix(getComputedStyle(document.querySelector(".case-track")!).transform).e),
+      lead: Number(getComputedStyle(document.querySelector(".case-lead")!).opacity),
+    }));
+  const at = (offset: number) => page.evaluate((y) => window.scrollTo(0, y), pinAt + offset * height);
+
+  // Pinned, nothing built yet: only the name is on screen.
+  await at(0);
+  await expect.poll(state).toEqual({ trackX: 0, lead: 0 });
+  // Mid-build the sheet fills top to bottom: a row never shows before the one above it.
+  await at(0.56);
+  await expect
+    .poll(async () => {
+      const rows = await page.locator(".case-spec .case-li").evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)));
+      return rows[0] > 0 && rows[rows.length - 1] < 1 && rows.every((o, i) => i === 0 || o <= rows[i - 1]);
+    })
+    .toBe(true);
+  // End of the hold: the panel is complete and has not moved.
+  await at(0.8);
+  await expect.poll(state).toEqual({ trackX: 0, lead: 1 });
+  // Past the hold it travels.
+  await at(1.4);
+  await expect.poll(async () => (await state()).trackX).toBeLessThan(-200);
+});
