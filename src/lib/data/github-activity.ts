@@ -20,6 +20,8 @@ export type GithubActivity = {
   lastPush: string | null;
   commitsLast30d: number;
   commitsThisWeek: number;
+  /** False when the last push is over 30 days old: months-old numbers are worse than none. */
+  isFresh: boolean;
   repos: Record<string, RepoStats>;
 };
 
@@ -43,6 +45,11 @@ function apiHeaders(): Record<string, string> {
   return headers;
 }
 
+// Decided on the server and passed down, so hydration can never disagree with the HTML.
+function isFresh(lastPush: string | null): boolean {
+  return !!lastPush && Date.now() - new Date(lastPush).getTime() < 30 * 86_400_000;
+}
+
 function fromSnapshot(): GithubActivity & { ageDays: number } {
   const s = snapshot as {
     generatedAt?: string;
@@ -56,6 +63,7 @@ function fromSnapshot(): GithubActivity & { ageDays: number } {
     lastPush: s.lastPush ?? null,
     commitsLast30d: s.commitsLast30d ?? 0,
     commitsThisWeek: s.commitsThisWeek ?? 0,
+    isFresh: isFresh(s.lastPush ?? null),
     repos: s.repos ?? {},
     ageDays: (Date.now() - generated) / 86_400_000,
   };
@@ -139,7 +147,8 @@ export async function getGithubActivity(): Promise<GithubActivity> {
       commitsLast30d = Math.max(commitsLast30d, fallback.commitsLast30d);
       commitsThisWeek = Math.max(commitsThisWeek, fallback.commitsThisWeek);
     }
-    return { lastPush: pushActivity.lastPush, commitsLast30d, commitsThisWeek, repos };
+    const { lastPush } = pushActivity;
+    return { lastPush, commitsLast30d, commitsThisWeek, isFresh: isFresh(lastPush), repos };
   } catch (err) {
     console.warn(`[github-activity] live fetch failed, using snapshot: ${String(err)}`);
     return fallback;

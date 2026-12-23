@@ -115,3 +115,16 @@ test("portfolio side rails animate in and end fully visible", async ({ page }) =
   await page.locator('.v5d-root[data-motion="on"]').waitFor({ state: "attached" });
   expect(await settled()).toBe(true);
 });
+
+test("portfolio's pre-motion hiding leaves the blog's rails alone", async ({ page }) => {
+  await page.goto("/portfolio");
+  // The blog redirects while it is closed, so its shell (.v5d-root without data-motion) is recreated here.
+  const visibility = await page.evaluate(() => {
+    const shell = document.createElement("div");
+    shell.className = "v5d-root";
+    shell.innerHTML = '<div class="gutter-l-sticky">pr</div>';
+    document.body.append(shell);
+    return getComputedStyle(shell.firstElementChild!).visibility;
+  });
+  expect(visibility).toBe("visible");
+});

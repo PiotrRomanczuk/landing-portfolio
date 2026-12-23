@@ -6,8 +6,9 @@
    never flashes before its intro. If the script never arrives, the zero-length animation shows it after 2.5 s. */
 @keyframes v5d-show { to { visibility: visible; } }
 @media (prefers-reduced-motion: no-preference) {
-  .v5d-root:not([data-motion]) .hero > :not(.hero-glow),
-  .v5d-root:not([data-motion]) :is(.gutter-l-sticky, .gutter-r-sticky) {
+  /* .v5d-portfolio: this sheet outlives a client-side move to the blog, whose rails nothing would reveal. */
+  .v5d-portfolio:not([data-motion]) .hero > :not(.hero-glow),
+  .v5d-portfolio:not([data-motion]) :is(.gutter-l-sticky, .gutter-r-sticky) {
     visibility: hidden;
     animation: v5d-show 0s linear 2.5s forwards;
   }

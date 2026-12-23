@@ -95,10 +95,6 @@ function formatRelative(iso: string | null): string {
   return `${weeks}w ago`;
 }
 
-function isRecent(iso: string | null, days: number): boolean {
-  return !!iso && Date.now() - new Date(iso).getTime() < days * 86_400_000;
-}
-
 const SMALL_CONTRIB = contrib.days.slice(-12 * 7).map((d) => ({
   opacity: [0, 0.25, 0.55, 0.9][d.intensity] ?? 0,
 }));
@@ -326,9 +322,6 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
     }
   };
 
-  // The API fallback is a checked-in snapshot; months-old numbers are worse than none.
-  const activityIsFresh = isRecent(activity.lastPush, 30);
-
   const accentBg = (opacity: number) =>
     opacity === 0
       ? undefined
@@ -341,7 +334,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   return (
     <div
       ref={rootRef}
-      className="v5d-root"
+      className="v5d-root v5d-portfolio"
       data-theme={theme}
       style={rootStyle}
     >
@@ -685,7 +678,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                 <p>
                   Building <b>Strummy</b> toward one goal — running a whole
                   lesson from inside the app.{" "}
-                  {activityIsFresh && (
+                  {activity.isFresh && (
                     <>
                       Last push <b>{formatRelative(activity.lastPush)}</b>.{" "}
                     </>
@@ -698,7 +691,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                     <span key={i} style={{ background: accentBg(c.opacity) }} />
                   ))}
                 </div>
-                {activityIsFresh && (
+                {activity.isFresh && (
                   <div className="contrib-foot">
                     <span>
                       {activity.commitsLast30d} commits · last 30d
