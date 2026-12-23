@@ -1,15 +1,16 @@
 import { gsap, SplitText } from "@/lib/motion/gsap";
 
-/** Splits the name into letters and fixes their widths, so a letter can get bolder without pushing the others. */
+/** Splits the name into letters. The heading carries the full name as its label, so they need no extra ARIA. */
 export function splitName(root: Element): HTMLElement[] {
-  // The heading carries the full name as its label, so the letters need no extra ARIA.
-  const split = SplitText.create(root.querySelectorAll(".card-word"), { type: "chars", aria: "none" });
-  const chars = split.chars as HTMLElement[];
+  return SplitText.create(root.querySelectorAll(".card-word"), { type: "chars", aria: "none" }).chars as HTMLElement[];
+}
+
+/** Fixes the letters' widths, so one can get bolder without pushing the others. Call it once the font is loaded. */
+export function freezeWidths(chars: HTMLElement[]) {
   const widths = chars.map((el) => el.getBoundingClientRect().width / parseFloat(getComputedStyle(el).fontSize));
   chars.forEach((el, i) => {
     el.style.width = `${widths[i]}em`;
   });
-  return chars;
 }
 
 /**

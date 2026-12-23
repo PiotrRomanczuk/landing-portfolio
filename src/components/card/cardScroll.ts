@@ -73,7 +73,7 @@ function words(row: Element) {
 
 /** Guitar: the fingers walk through a short progression once, then change chord whenever the mouse comes back. */
 function chords(row: Element): () => void {
-  const dots = row.querySelectorAll(".cv-dot");
+  const dots = row.querySelectorAll<SVGCircleElement>(".cv-dot");
   const name = row.querySelector(".cv-chord-name");
   const show = (index: number) => {
     const chord = CHORDS[index % CHORDS.length];
@@ -95,13 +95,24 @@ function chords(row: Element): () => void {
   [1, 2, 3, 0].forEach((index, beat) => tl.add(show(index), 0.5 + beat * 1.1));
 
   let current = 0;
+  let change: gsap.core.Timeline | undefined;
   const next = () => {
-    if (!tl.isActive()) show(++current);
+    if (tl.isActive()) return;
+    change?.kill();
+    change = show(++current);
   };
   const box = row.querySelector(".cv-chord");
   box?.addEventListener("pointerenter", next);
   return () => {
     box?.removeEventListener("pointerenter", next);
+    // Hover changes run outside the GSAP context, so put the first chord back by hand.
+    change?.kill();
+    dots.forEach((el, i) => {
+      const { cy, r } = dot(CHORDS[0].frets[i]);
+      el.setAttribute("cy", String(cy));
+      el.setAttribute("r", String(r));
+      el.removeAttribute("style");
+    });
     if (name) name.textContent = CHORDS[0].name;
   };
 }

@@ -1,4 +1,5 @@
 import { gsap } from "@/lib/motion/gsap";
+import { freezeWidths } from "./cardIntro";
 import { strum } from "./cardStrings";
 
 const BASE_WEIGHT = 400;
@@ -13,9 +14,21 @@ export function bindPointer(root: Element, chars: HTMLElement[]): () => void {
 
   const name = root.querySelector(".card-name");
   if (name) {
+    // Measured only with the real font in place; until then the letters keep their natural widths and weight.
+    let isReady = false;
+    let isBound = true;
+    offs.push(() => {
+      isBound = false;
+    });
+    document.fonts.ready.then(() => {
+      if (!isBound) return;
+      freezeWidths(chars);
+      isReady = true;
+    });
     const weigh = (weight: (el: HTMLElement) => number) =>
       chars.forEach((el) => gsap.to(el, { fontWeight: weight(el), duration: 0.45, ease: "power2.out", overwrite: "auto" }));
     on(name, "pointermove", (e) => {
+      if (!isReady) return;
       const reach = name.getBoundingClientRect().height * 0.75;
       weigh((el) => {
         const r = el.getBoundingClientRect();
