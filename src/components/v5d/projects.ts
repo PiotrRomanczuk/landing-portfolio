@@ -47,10 +47,6 @@ export const PROJECTS: Project[] = [
     featured: true,
     metrics: ["2,100+ commits", "500+ test files", "self-hosted prod db"],
     details: {
-      post: {
-        href: "/blog/three-production-lessons-from-shipping-strummy",
-        title: "Three production lessons from shipping Strummy",
-      },
       about:
         "Full CRM for independent guitar teachers — students, lesson scheduling, a shared song library, assignments and practice tracking. Started as a tool for my own teaching and grew into the largest thing I maintain: 2,100+ commits, 100+ database migrations, and a production Postgres I host myself.",
       highlights: [

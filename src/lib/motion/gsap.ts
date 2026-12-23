@@ -11,16 +11,25 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 export const POINTER_OK = `(hover: hover) and (pointer: fine) and ${MOTION_OK}`;
 
-/** Counts `el` up to its `data-to` value, keeping the thousands separator the markup started with. */
+/**
+ * Counts `el` up from 0 to its `data-to` value, keeping the thousands separator the markup started with.
+ * A from() tween on a setter: 0 is written at once, even when the tween is delayed or waits for a scroll
+ * trigger (the final number never flashes first), and reverting the tween puts the final number back.
+ */
 export function countUp(el: HTMLElement, vars: gsap.TweenVars = {}): gsap.core.Tween {
-  const to = Number(el.dataset.to ?? 0);
   const grouped = (el.textContent ?? "").includes(",");
-  const state = { value: 0 };
-  const write = () => {
-    const n = Math.round(state.value);
-    el.textContent = grouped ? n.toLocaleString("en-US") : String(n);
+  let current = Number(el.dataset.to ?? 0);
+  const state = {
+    get value() {
+      return current;
+    },
+    set value(next: number) {
+      current = next;
+      const n = Math.round(next);
+      el.textContent = grouped ? n.toLocaleString("en-US") : String(n);
+    },
   };
-  return gsap.to(state, { value: to, duration: 1.6, ease: "power2.out", onUpdate: write, ...vars });
+  return gsap.from(state, { value: 0, duration: 1.6, ease: "power2.out", ...vars });
 }
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };

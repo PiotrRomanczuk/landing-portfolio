@@ -48,16 +48,9 @@ export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
       ease: "power3.out",
       scrollTrigger: { toggleActions: "play none none reverse", ...trigger },
     });
-    const nums = counts(panel);
-    if (nums.length) {
-      ScrollTrigger.create({
-        trigger: panel,
-        containerAnimation: move,
-        start: "left 60%",
-        once: true,
-        onEnter: () => nums.forEach((el) => countUp(el)),
-      });
-    }
+    counts(panel).forEach((el) =>
+      countUp(el, { scrollTrigger: { trigger: panel, containerAnimation: move, start: "left 60%", once: true } }),
+    );
   });
 
   const shot = sec.querySelector(".case-spec");
@@ -88,9 +81,6 @@ export function caseStacked(root: HTMLElement) {
       ease: "power3.out",
       scrollTrigger: { trigger: panel, start: "top 78%" },
     });
-    const nums = counts(panel);
-    if (nums.length) {
-      ScrollTrigger.create({ trigger: panel, start: "top 70%", once: true, onEnter: () => nums.forEach((el) => countUp(el)) });
-    }
+    counts(panel).forEach((el) => countUp(el, { scrollTrigger: { trigger: panel, start: "top 70%", once: true } }));
   });
 }

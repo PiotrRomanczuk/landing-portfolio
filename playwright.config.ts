@@ -1,5 +1,9 @@
 import { defineConfig } from "@playwright/test";
 
+// CI tests the production build: `next dev` cannot resolve next/font/google on the GitHub runners
+// (Turbopack: "next/font/google queries have exactly one entry"), while `next build` can.
+const isCI = !!process.env.CI;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: false,
@@ -9,10 +13,10 @@ export default defineConfig({
     screenshot: "off",
   },
   webServer: {
-    command: "npm run dev",
+    command: isCI ? "npm run build && npm run start" : "npm run dev",
     url: "http://localhost:3000",
-    reuseExistingServer: true,
-    timeout: 60_000,
+    reuseExistingServer: !isCI,
+    timeout: isCI ? 180_000 : 60_000,
   },
   projects: [
     {
