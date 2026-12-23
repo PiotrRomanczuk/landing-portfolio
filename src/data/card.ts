@@ -27,13 +27,15 @@ const HOMELAB_POST = "/blog/four-boxes-and-a-pi-homelab-devops-classroom";
 export type CardLink = { label: string; href: string; /** Outlined instead of filled inside the dark lead tile. */ quiet?: boolean };
 
 export type CardTile = {
-  id: "vector" | "portfolio" | "english" | "guitar" | "homelab" | "blog";
+  id: "vector" | "portfolio" | "strummy" | "english" | "guitar" | "homelab" | "blog";
   /** Who the tile is for — lets each audience spot "its" tile at a glance. */
   eyebrow: string;
   title: string;
   body: string;
   /** One hard fact shown above the links (fills the portfolio tile, gives recruiters a number). */
   proof?: string;
+  /** Short state line with a dot ("live in production"). */
+  status?: string;
   links: CardLink[];
 };
 
@@ -75,6 +77,7 @@ export type CardCopy = {
   description: string;
   lead: CardTile;
   portfolio: CardTile;
+  strummy: CardTile;
   more: CardTile[];
   form: FormCopy;
 };
@@ -134,11 +137,19 @@ export const CARD: Record<Locale, CardCopy> = {
       eyebrow: "Dla rekruterów",
       title: "Portfolio\u00a0i\u00a0CV",
       body: "Projekty, doświadczenie i CV — po angielsku.",
-      proof: "Strummy · ~25 aktywnych użytkowników dziennie · płacący od 2024",
+      proof: "Strummy · CRM dla nauczycieli gitary · ponad 2100 commitów",
       links: [
         { label: "Zobacz portfolio", href: "/portfolio" },
         { label: "Pobierz CV (PDF)", href: CV_PDF },
       ],
+    },
+    strummy: {
+      id: "strummy",
+      eyebrow: "Mój największy projekt",
+      title: "Strummy",
+      body: "CRM dla nauczycieli gitary: uczniowie, lekcje, repertuar, zadania domowe. Zbudowany i utrzymywany przeze mnie, od bazy po produkcję.",
+      status: "działa na produkcji",
+      links: [{ label: "strummy.online", href: STRUMMY_URL }],
     },
     more: [
       {
@@ -241,11 +252,19 @@ export const CARD: Record<Locale, CardCopy> = {
       eyebrow: "For recruiters",
       title: "Portfolio\u00a0&\u00a0CV",
       body: "Projects, experience and CV.",
-      proof: "Strummy · ~25 daily active users · paying since 2024",
+      proof: "Strummy · CRM for guitar teachers · 2,100+ commits",
       links: [
         { label: "View portfolio", href: "/portfolio" },
         { label: "Download CV (PDF)", href: CV_PDF },
       ],
+    },
+    strummy: {
+      id: "strummy",
+      eyebrow: "My largest project",
+      title: "Strummy",
+      body: "A CRM for guitar teachers: students, lessons, repertoire, homework. Built and run by me, from the database to production.",
+      status: "live in production",
+      links: [{ label: "strummy.online", href: STRUMMY_URL }],
     },
     more: [
       {

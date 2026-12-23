@@ -65,7 +65,7 @@ export const projects: Project[] = [
     name: "Guitar CRM",
     bullets: [
       {
-        text: "Production SaaS serving 20-30 daily active users -- student management, lesson scheduling, practice tracking",
+        text: "Production SaaS for guitar teachers -- student management, lesson scheduling, practice tracking",
         tags: ["fullstack", "frontend", "backend", "devops"],
       },
       {
@@ -81,7 +81,7 @@ export const projects: Project[] = [
         tags: ["fullstack", "frontend", "backend"],
       },
       {
-        text: "9 AI agents (OpenRouter + Ollama) for lesson planning and content generation",
+        text: "AI agents (OpenRouter + Ollama) for lesson planning and content generation",
         tags: ["backend", "fullstack"],
       },
       {
@@ -142,8 +142,8 @@ export const projects: Project[] = [
         "Node.js 20",
       ],
     },
-    url: "https://strummy.app",
-    urlLabel: "strummy.app",
+    url: "https://strummy.online",
+    urlLabel: "strummy.online",
     sourceUrl: "github.com/PiotrRomanczuk/guitar-crm",
   },
   {

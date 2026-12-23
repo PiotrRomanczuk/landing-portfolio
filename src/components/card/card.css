@@ -150,8 +150,21 @@ button.card-action { font: inherit; font-weight: 600; font-size: 15px; backgroun
 }
 .card-link:hover { color: var(--ink); }
 
-.card-tile.lead, .card-tile.portfolio { border-radius: 8px; }
-.card-tile.lead { flex: 2 1 380px; padding: clamp(24px, 2.6cqi, 36px); background: var(--fbg); color: var(--fink); border: 1px solid var(--fbd); }
+.card-tile.lead, .card-tile.portfolio, .card-tile.strummy { border-radius: 8px; }
+/* Featured tiles carry a light that follows the cursor (--mx / --my are set by CardMotion on mouse devices). */
+.card-featured .card-tile { position: relative; overflow: hidden; --glow: color-mix(in oklab, var(--acc) 14%, transparent); }
+.card-featured .card-tile > * { position: relative; }
+.card-featured .card-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
+}
+@media (hover: hover) and (pointer: fine) { .card-featured .card-tile:hover::before { opacity: 1; } }
+.card-tile.lead { --glow: color-mix(in oklab, var(--facc) 20%, transparent); flex: 1 1 100%; padding: clamp(24px, 2.6cqi, 36px); background: var(--fbg); color: var(--fink); border: 1px solid var(--fbd); }
 .card-tile.lead .card-eyebrow { color: var(--facc); }
 .card-tile.lead h2 { font-size: clamp(34px, 3.4cqi, 46px); line-height: 1; letter-spacing: -0.02em; }
 .card-tile.lead p { margin-top: 16px; font-size: 16px; color: var(--fmut); max-width: 52ch; }
@@ -178,11 +191,18 @@ button.card-action { font: inherit; font-weight: 600; font-size: 15px; backgroun
 .card-soon strong { font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fink); }
 .card-soon-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--facc); }
 
-.card-tile.portfolio { flex: 1 1 240px; padding: clamp(24px, 2.6cqi, 32px); background: var(--surf); border: 1px solid var(--sbd); }
-.card-tile.portfolio h2 { font-size: clamp(28px, 2.6cqi, 34px); line-height: 1.05; }
-.card-tile.portfolio p { margin-top: 12px; }
+.card-tile:is(.portfolio, .strummy) { flex: 1 1 240px; padding: clamp(24px, 2.6cqi, 32px); background: var(--surf); border: 1px solid var(--sbd); }
+.card-tile:is(.portfolio, .strummy) h2 { font-size: clamp(28px, 2.6cqi, 34px); line-height: 1.05; }
+.card-tile:is(.portfolio, .strummy) p { margin-top: 12px; }
 .card-tile.portfolio .card-proof { margin-top: auto; padding-top: 20px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink); }
-.card-tile.portfolio .card-tile-links { margin-top: 8px; }
+.card-tile:is(.portfolio, .strummy) .card-tile-links { margin-top: 8px; }
+
+.card-count { font-variant-numeric: tabular-nums; }
+.card-strings { display: flex; flex-direction: column; gap: 9px; margin: 20px 0 4px; }
+.card-string { height: 1px; background: var(--ink); opacity: 0.5; transform-origin: left center; }
+.card-string.wound { height: 2px; opacity: 0.75; }
+.card-tile.strummy .card-live { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--mut); }
+.card-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); flex: none; }
 
 .card-more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 36px; margin-top: 12px; }
 .card-tile.more { border-top: 1px solid var(--rule); padding: 20px 0 12px; }
@@ -242,13 +262,15 @@ button.card-action { font: inherit; font-weight: 600; font-size: 15px; backgroun
 .card-foot .card-cookie { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 .card-foot .card-cookie:hover { color: var(--acc); }
 
-/* Motion — the profile + contact render instantly (they are what a QR scan is for, and the LCP);
-   only the tiles rise, briefly. Static "coming soon" dot: motion would spotlight what isn't ready. */
-@keyframes card-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Motion (GSAP, CardMotion.tsx). Photo, role, intro and the contact buttons are never hidden: they are what
+   a QR scan is for. The rest waits, hidden, for CardMotion to take over (data-motion="on"); if the script
+   never arrives, the zero-length animation shows everything after 2.5 s. No JS at all: see <noscript>. */
+@keyframes card-show { to { visibility: visible; } }
 @media (prefers-reduced-motion: no-preference) {
-  .card-tile.lead { animation: card-rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .card-tile.portfolio { animation: card-rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both; }
-  .card-more { animation: card-rise 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both; }
+  .card-root:not([data-motion]) :is(.card-name, .card-tile, .card-form, .card-foot) {
+    visibility: hidden;
+    animation: card-show 0s linear 2.5s forwards;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .card-root * { transition: none !important; }
