@@ -257,7 +257,7 @@ const body: BodyChild[] = [
     span(
       " for the same commit range. None of them caught anything different. They burned build minutes, race-conditioned each other on Vercel's “current deployment” pointer, and meant the URL ",
     ),
-    span("strummy.app", ["code"]),
+    span("strummy.online", ["code"]),
     span(" could be serving any of three commits depending on which build won."),
   ),
 
@@ -288,7 +288,7 @@ const body: BodyChild[] = [
     ),
     span("workflow_dispatch", ["code"]),
     span(" from the Actions UI — one click, one build, one canonical commit on "),
-    span("strummy.app", ["code"]),
+    span("strummy.online", ["code"]),
     span(". Build minutes dropped to a quarter of where they were. The URL means what it says."),
   ),
   p(

@@ -40,17 +40,13 @@ export const PROJECTS: Project[] = [
     type: "saas",
     year: 2024,
     status: "shipping",
-    live: "strummy.app",
+    live: "strummy.online",
     repo: "github.com/PiotrRomanczuk/guitar-crm",
     mockId: "strummy",
     screenshot: "/projects/Strummy.jpg",
     featured: true,
     metrics: ["~25 dau", "paying since 2024", "stripe billing"],
     details: {
-      post: {
-        href: "/blog/three-production-lessons-from-shipping-strummy",
-        title: "Three production lessons from shipping Strummy",
-      },
       about:
         "Full CRM for independent guitar teachers — students, lesson scheduling, a shared song library, and Stripe subscriptions. Started as a tool for one teacher; it has had paying users since 2024 and ~25 people in it daily.",
       highlights: [
@@ -73,10 +69,6 @@ export const PROJECTS: Project[] = [
     mockId: "stories",
     screenshot: "/projects/IGWebhook.jpg",
     details: {
-      post: {
-        href: "/blog/why-im-rebuilding-on-dotnet",
-        title: "Why I'm rebuilding my Instagram automation on .NET and Angular",
-      },
       about:
         "Internal platform that publishes Instagram Stories at scale through the Meta Graph API. Built around a job queue where every publish is idempotent, retried with backoff, and auditable after the fact.",
       highlights: [
@@ -121,10 +113,6 @@ export const PROJECTS: Project[] = [
     mockId: "homeops",
     metrics: ["4 hosts", "uptime kuma + beszel", "nightly restic → nas"],
     details: {
-      post: {
-        href: "/blog/four-boxes-and-a-pi-homelab-devops-classroom",
-        title: "Four boxes and a Pi: the homelab as a DevOps classroom",
-      },
       about:
         "The platform under everything else: four machines on a Tailscale mesh, monitored from a Raspberry Pi hub, with nightly restic backups to a NAS. When a database, deploy target or GPU box misbehaves, this stack tells me before users do.",
       highlights: [

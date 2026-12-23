@@ -69,12 +69,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="dns-prefetch" href="https://formspree.io" />
-        <link
-          rel="alternate"
-          type="application/atom+xml"
-          title="The Writing Desk — Piotr Romanczuk"
-          href="/blog/rss.xml"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

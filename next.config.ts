@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   // the Vercel alias until romanczuk.online is added to Sanity's CORS origins.
   async redirects() {
     return [
+      // 2026-10-03: personal blog closed — writing moves to the Vector Digital blog (not live yet).
+      // Temporary (307) so the target can switch to the VD blog later. Posts stay in Sanity as an archive.
+      { source: "/blog", destination: "/", permanent: false },
+      { source: "/blog/:path*", destination: "/", permanent: false },
       {
         source: "/:path*",
         has: [{ type: "host" as const, value: "www.romanczuk.online" }],

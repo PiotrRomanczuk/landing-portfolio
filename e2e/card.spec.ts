@@ -66,7 +66,7 @@ test("card pages advertise a share preview image", async ({ page, request }) => 
 
 test("tutoring tiles link to their own landing pages", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /Strona lekcji/ })).toHaveAttribute("href", "https://lekcje.romanczuk.online");
+  await expect(page.getByRole("link", { name: /Strona lekcji/ })).toHaveAttribute("href", "https://angielski.romanczuk.online");
   await expect(page.getByRole("link", { name: /Oferta i zapisy/ })).toHaveAttribute("href", "https://gitarawarszawa.pl");
 });
 
@@ -119,4 +119,11 @@ test("message form is mirrored in English", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByRole("heading", { name: "Send a message" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send" })).toBeVisible();
+});
+
+test("card offers no Homelab or Blog tile", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Homelab" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Blog", exact: true })).toHaveCount(0);
+  await expect(page.locator(".card-tile.more")).toHaveCount(2);
 });

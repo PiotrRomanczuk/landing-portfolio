@@ -29,11 +29,16 @@ test("work filters narrow the list", async ({ page }) => {
   await expect(page.locator(".work-row:not(.hidden)")).toHaveCount(6);
 });
 
-test("a blog post renders with title and body", async ({ page }) => {
-  await page.goto("/blog/three-production-lessons-from-shipping-strummy");
-  await expect(
-    page.getByRole("heading", { level: 1, name: /Three production lessons/ }),
-  ).toBeVisible();
+test("closed blog redirects to the business card", async ({ page }) => {
+  for (const path of ["/blog", "/blog/three-production-lessons-from-shipping-strummy", "/blog/rss.xml"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/$/);
+  }
+});
+
+test("portfolio has no Writing section while the blog is closed", async ({ page }) => {
+  await page.goto("/portfolio");
+  await expect(page.locator("#writing")).toHaveCount(0);
 });
 
 test("CV PDF is served", async ({ request }) => {
