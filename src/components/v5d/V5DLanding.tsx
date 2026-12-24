@@ -5,11 +5,13 @@ import Link from "next/link";
 import "../../app/(main)/v5d.css";
 import "../../app/(main)/v5d-motion.css";
 import "../../app/(main)/v5d-hero.css";
+import "../../app/(main)/v5d-wayfinding.css";
 import contrib from "@/data/github-contrib.json";
 import { MagneticBtn } from "@/components/v5d/MagneticBtn";
 import { CursorReticle } from "@/components/v5d/CursorReticle";
 import { Reveal } from "@/components/v5d/Reveal";
 import { ScrollProgress } from "@/components/v5d/ScrollProgress";
+import { TopNav } from "@/components/v5d/TopNav";
 import { ProjectMock } from "@/components/v5d/ProjectMock";
 import { FluencyTimeline, type FluencyRow } from "@/components/v5d/FluencyTimeline";
 import { ProjectDetail } from "@/components/v5d/ProjectDetail";
@@ -45,10 +47,17 @@ function buildAnchors(hasWriting: boolean) {
   const bases = hasWriting
     ? ["intro", "work", "stack", "writing", "now", "contact"]
     : ["intro", "work", "stack", "now", "contact"];
-  return bases.map((id, i) => ({
+  const numbered = bases.map((id, i) => ({
     id,
     label: `${String(i).padStart(2, "0")} ${id}`,
   }));
+  // The case study has no "§" number of its own, so it sits unnumbered between intro and work.
+  return [numbered[0], { id: "strummy", label: "·· strummy" }, ...numbered.slice(1)];
+}
+
+/** The narrow-screen bar: plain names, and no "intro" since its mark already leads to the top. */
+function buildTopNav(anchors: Array<{ id: string }>) {
+  return anchors.filter((a) => a.id !== "intro").map((a) => ({ id: a.id, label: a.id }));
 }
 
 const KONAMI = [
@@ -114,6 +123,7 @@ const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
 export default function V5DLanding({ posts, activity, stamp }: Props) {
   const hasWriting = posts.length > 0;
   const anchors = useMemo(() => buildAnchors(hasWriting), [hasWriting]);
+  const topNav = useMemo(() => buildTopNav(anchors), [anchors]);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   // Accent override: null lets CSS pick a theme-appropriate accent. Set to a
   // hex string only when overriding (e.g. konami).
@@ -339,6 +349,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
       style={rootStyle}
     >
       <ScrollProgress />
+      <TopNav items={topNav} active={active} />
       <CursorReticle />
 
       <div className="shell">

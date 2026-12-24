@@ -1,0 +1,61 @@
+/* Portfolio — finding your way: the section bar on narrow screens and the case study's progress bar. */
+
+.v5d-root { --nav-h: 0px; }
+.v5d-root .topnav { display: none; }
+
+/* Below 1240px the right-hand rail is gone (see v5d.css); this bar takes over. */
+@media (max-width: 1240px) {
+  .v5d-root { --nav-h: 48px; }
+  .v5d-root .topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 34;
+    display: flex; align-items: stretch; height: var(--nav-h);
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+    font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace; font-size: 12.5px;
+  }
+  .v5d-root .topnav-mark {
+    flex: none; display: grid; place-items: center; width: 56px;
+    font-weight: 700; color: var(--ink); border-right: 1px solid var(--rule);
+  }
+  .v5d-root .topnav-list {
+    display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    /* The fade says there is more to the right. */
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .v5d-root .topnav-list::-webkit-scrollbar { display: none; }
+  .v5d-root .topnav-list a {
+    flex: none; display: flex; align-items: center; padding: 0 14px;
+    color: var(--muted); border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .v5d-root .topnav-list a:last-child { padding-right: 32px; }
+  .v5d-root .topnav-list a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+  /* The bar must not cover what sits at the top of the page, a jump target, or the pinned case study. */
+  .v5d-root main { --hero-top: calc(64px + var(--nav-h)); }
+  .v5d-root section { scroll-margin-top: calc(28px + var(--nav-h)); }
+  /* The left column's logo and details would sit under the bar, and its text no longer fits the
+     narrow column anyway: the bar's mark replaces it. */
+  .v5d-root .gutter-l-sticky { display: none; }
+  /* "Back to the top" means the very top, not the hero's first line. */
+  .v5d-root .hero { scroll-margin-top: 100vh; }
+  .v5d-root .case.is-h .case-head { top: calc(28px + var(--nav-h)); }
+  .v5d-root .case.is-h .case-panel,
+  .v5d-root .case.is-h .case-panel:first-child { padding-top: calc(84px + var(--nav-h)); }
+}
+@media (max-width: 900px) {
+  .v5d-root main { padding-top: calc(36px + var(--nav-h)); }
+}
+@media print {
+  .v5d-root .topnav { display: none; }
+}
+
+/* Case study progress: four segments under the header line, one per panel (caseFill drives --case-p). */
+.v5d-root .case-progress {
+  position: absolute; left: 0; right: 0; top: calc(100% + 12px); height: 2px;
+  background: var(--rule-hi);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 6px), transparent 0); mask-size: 25% 100%;
+}
+.v5d-root .case-progress i {
+  display: block; height: 100%; background: var(--accent);
+  transform-origin: left center; transform: scaleX(var(--case-p, 0));
+}

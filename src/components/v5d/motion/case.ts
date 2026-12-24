@@ -1,5 +1,6 @@
 import { countUp, gsap, ScrollTrigger } from "@/lib/motion/gsap";
 import { caseEntrance, HOLD } from "./caseEntrance";
+import { caseFill } from "./caseProgress";
 import { PANEL_BUILDS } from "./casePanels";
 
 const counts = (panel: Element) => gsap.utils.toArray<HTMLElement>(panel.querySelectorAll(".case-count"));
@@ -32,6 +33,8 @@ export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
     start: "top top",
     end: () => `+=${hold() + distance()}`,
     invalidateOnRefresh: true,
+    onUpdate: (self) =>
+      sec.style.setProperty("--case-p", caseFill(self.progress, hold(), distance(), PANEL_BUILDS.length).toFixed(4)),
   });
   const measure = caseEntrance(sec);
   const onRefreshInit = () => {
@@ -88,6 +91,7 @@ export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
   return () => {
     ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
     sec.style.removeProperty("--case-large");
+    sec.style.removeProperty("--case-p");
     sec.classList.remove("is-h");
     gsap.set(sec, { clearProps: "marginLeft,width" });
     idx.textContent = "01";
