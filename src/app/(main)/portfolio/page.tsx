@@ -7,7 +7,9 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
-  openGraph: { url: `${SITE_URL}/portfolio` },
+  // A page-level openGraph replaces the root's as a whole: type and locale have to be repeated,
+  // the image comes from opengraph-image.tsx next to this file.
+  openGraph: { url: `${SITE_URL}/portfolio`, type: "website", locale: "en_US" },
 };
 
 export default async function Page() {
