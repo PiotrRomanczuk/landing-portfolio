@@ -16,6 +16,11 @@
   --rule-hi: rgba(255, 255, 255, 0.14);
   --accent: #f5b453;
   --green: #22c55e;
+  /* Faint fills that flip with the theme (v5d-theme.css): empty activity cells, chips, code samples. */
+  --tint-cell: rgba(255, 255, 255, 0.04);
+  --tint-cell-big: rgba(255, 255, 255, 0.05);
+  --tint-chip: rgba(255, 255, 255, 0.04);
+  --tint-code: rgba(0, 0, 0, 0.18);
   --col: 720px;
 
   background: var(--bg);
@@ -26,23 +31,6 @@
   line-height: 1.55;
   min-height: 100vh;
   transition: --accent 0.6s ease;
-}
-
-/* The theme sits on <html data-v5d-theme> (see components/v5d/theme.ts). :where() keeps the weight these rules
-   had as .v5d-root[data-theme="light"]; .v5d-portfolio leaves the always-dark blog shell alone. */
-:where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio {
-  --bg: #f6f5f1;
-  --surface: #ffffff;
-  --card: #fafaf6;
-  --card-hi: #f0efe9;
-  --ink: #15171b;
-  --ink-soft: #2d3038;
-  --muted: #5e6168;
-  --faint: #a4a7ae;
-  --rule: rgba(0, 0, 0, 0.08);
-  --rule-hi: rgba(0, 0, 0, 0.14);
-  /* #a05612 → 4.95:1 on bg, passes WCAG AA for normal text */
-  --accent: #a05612;
 }
 
 .v5d-root * { box-sizing: border-box; }
@@ -184,9 +172,8 @@
 }
 .v5d-root .contrib span {
   width: 8px; height: 8px; border-radius: 2px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--tint-cell);
 }
-:where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio .contrib span { background: rgba(0, 0, 0, 0.04); }
 
 /* dot */
 .v5d-root .dot {
@@ -226,11 +213,10 @@
 .v5d-root .chip {
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
   font-size: 12px; padding: 3px 7px; border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--tint-chip);
   border: 1px solid var(--rule);
   color: var(--muted);
 }
-:where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio .chip { background: rgba(0, 0, 0, 0.03); }
 
 button.v5d-root .pill,
 .v5d-root button.pill { cursor: pointer; background: transparent; }
@@ -535,12 +521,11 @@ button.v5d-root .pill,
 }
 .v5d-root .mk-code {
   margin: 0 0 4px; padding: 6px 8px; border-radius: 4px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--tint-code);
   font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace;
   font-size: 9.5px; line-height: 1.5; color: var(--ink-soft);
   white-space: pre-wrap;
 }
-:where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio .mk-code { background: rgba(0, 0, 0, 0.05); }
 .v5d-root .mk-code .kw { color: var(--accent); }
 .v5d-root .mk-code .dim { color: var(--muted); }
 .v5d-root .mk-hero { margin-bottom: 2px; }
@@ -704,9 +689,8 @@ button.v5d-root .pill,
 }
 .v5d-root .now-block .contrib-big span {
   width: 10px; height: 10px; border-radius: 2px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--tint-cell-big);
 }
-:where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio .now-block .contrib-big span { background: rgba(0, 0, 0, 0.04); }
 .v5d-root .contrib-foot {
   display: flex; justify-content: space-between;
   margin-top: 8px;

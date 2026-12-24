@@ -189,8 +189,8 @@
   }
 }
 
-/* A theme switch changes the colour of every element at once. Eased one by one that is about 1,900 transitions
-   and, in Safari, text that stays unreadable for seconds; switchTheme() cross-fades the page as a whole instead. */
+/* A theme change recolours every element at once. Eased one by one that is about 1,900 transitions and, in
+   Safari, text that stays unreadable for seconds; components/v5d/theme.ts sets this class around the change. */
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {

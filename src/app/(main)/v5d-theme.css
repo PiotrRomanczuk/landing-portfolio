@@ -1,0 +1,48 @@
+/* Portfolio — light theme. Dark is the base palette in v5d.css.
+
+   Two ways in, one palette:
+   1. the visitor's system, in plain CSS: no script, so nothing can arrive late or be undone;
+   2. a choice made with the palette's switch, stored and written on <html data-v5d-theme> by the script in
+      <head> (components/v5d/theme.ts). "dark" there holds the page dark on a light system.
+
+   The two blocks below must stay identical: e2e/startup.spec.ts compares the result. .v5d-portfolio keeps the
+   always-dark blog shell out. */
+
+:where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --card: #fafaf6;
+  --card-hi: #f0efe9;
+  --ink: #15171b;
+  --ink-soft: #2d3038;
+  --muted: #5e6168;
+  --faint: #a4a7ae;
+  --rule: rgba(0, 0, 0, 0.08);
+  --rule-hi: rgba(0, 0, 0, 0.14);
+  /* #a05612 → 4.95:1 on bg, passes WCAG AA for normal text */
+  --accent: #a05612;
+  --tint-cell: rgba(0, 0, 0, 0.04);
+  --tint-cell-big: rgba(0, 0, 0, 0.04);
+  --tint-chip: rgba(0, 0, 0, 0.03);
+  --tint-code: rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: light) {
+  :where(:root:not([data-v5d-theme="dark"])) .v5d-root.v5d-portfolio {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --card: #fafaf6;
+    --card-hi: #f0efe9;
+    --ink: #15171b;
+    --ink-soft: #2d3038;
+    --muted: #5e6168;
+    --faint: #a4a7ae;
+    --rule: rgba(0, 0, 0, 0.08);
+    --rule-hi: rgba(0, 0, 0, 0.14);
+    --accent: #a05612;
+    --tint-cell: rgba(0, 0, 0, 0.04);
+    --tint-cell-big: rgba(0, 0, 0, 0.04);
+    --tint-chip: rgba(0, 0, 0, 0.03);
+    --tint-code: rgba(0, 0, 0, 0.05);
+  }
+}
