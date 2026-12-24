@@ -481,7 +481,7 @@ export const variants: Record<CVVariant, VariantConfig> = {
     ],
     showExpanding: false,
     summary:
-      "Full-stack software engineer with production experience building SaaS applications end-to-end. Delivered 3 production apps with TypeScript, React, Next.js, and Supabase \u2014 including a CRM serving 20\u201330 daily users and an Instagram automation platform with 650+ tests. Hands-on with CI/CD pipelines, Docker, PostgreSQL, and cloud deployments across Vercel and Railway.",
+      "Full-stack software engineer with production experience building SaaS applications end-to-end. Delivered 3 production apps with TypeScript, React, Next.js, and Supabase \u2014 including a CRM for guitar teachers and an Instagram automation platform with 650+ tests. Hands-on with CI/CD pipelines, Docker, PostgreSQL, and cloud deployments across Vercel and Railway.",
   },
   frontend: {
     title: "Frontend Developer",

@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- Source of public/Romanczuk_Piotr_CV.pdf. Edit, then run: node scripts/generate-cv-pdf.mjs -->
+<!-- Source of public/Romanczuk_Piotr_CV.pdf. Edit, then run: node scripts/generate-cv-pdf.mjs (it needs a Chromium: npx playwright install chromium, or CHROMIUM_PATH) and commit the HTML, the PDF and scripts/cv.stamp.json together. -->
 <html lang="en">
 <meta charset="utf-8" />
 <title>Piotr Romanczuk — CV</title>
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; width: 210mm; height: 296mm; padding: 9mm 18mm 8mm; position: relative; color: #374151; font: 9.4px/1.35 "Liberation Sans", Arial, sans-serif; font-size: 9pt; }
+  body { margin: 0; width: 210mm; min-height: 296mm; padding: 9mm 18mm 8mm; display: flex; flex-direction: column; color: #374151; font: 9.4px/1.35 "Liberation Sans", Arial, sans-serif; font-size: 9pt; }
   h1 { margin: 0; color: #1a1a2e; font: bold 25pt/1.1 "Liberation Serif", "Times New Roman", serif; }
   .role { margin: 5px 0 4px; font-size: 11.5pt; letter-spacing: .14em; }
   .contact { margin: 0; padding-bottom: 12px; border-bottom: 1px solid #1f3a52; }
@@ -21,14 +21,16 @@
   small { font-size: 8pt; }
   .job { margin-bottom: 4px; }
   .skills p { margin-bottom: 1px; }
-  footer { position: absolute; bottom: 8mm; color: #6b7280; font-size: 7.5pt; }
+  /* In the flow on purpose: a full page pushes it to page two, which e2e/cv-facts.spec.ts reports. */
+  footer { margin-top: auto; padding-top: 4px; color: #6b7280; font-size: 7.5pt; }
 </style>
+<main>
 <h1>Piotr Romanczuk</h1>
 <p class="role">PRODUCT OWNER · SOFTWARE ENGINEER</p>
 <p class="contact"><a href="mailto:p.romanczuk@gmail.com">p.romanczuk@gmail.com</a> | <a href="tel:+48513602768">+48 513 602 768</a> | Warsaw, Poland | <a href="https://github.com/PiotrRomanczuk">github.com/PiotrRomanczuk</a> | <a href="https://romanczuk.online">romanczuk.online</a></p>
 
 <h2>SUMMARY</h2>
-<p class="summary">Product Owner at Iliard, delivering the company's internal management system from the ground up. Full-stack engineering background with production experience building SaaS applications end-to-end. Delivered 3 production apps with TypeScript, React, Next.js, and Supabase — including a CRM serving 20–30 daily users and an Instagram automation platform with 650+ tests. Hands-on with CI/CD pipelines, Docker, PostgreSQL, and cloud deployments across Vercel and Railway.</p>
+<p class="summary">Product Owner at Iliard, delivering the company's internal management system from the ground up. Full-stack engineering background with production experience building SaaS applications end-to-end. Delivered 3 production apps with TypeScript, React, Next.js, and Supabase — including a CRM for guitar teachers and an Instagram automation platform with 650+ tests. Hands-on with CI/CD pipelines, Docker, PostgreSQL, and cloud deployments across Vercel and Railway.</p>
 
 <h2>EXPERIENCE</h2>
 <div class="job"><time>11.2026 — Present —</time> <h3>Product Owner — Iliard</h3><p>Delivering IMS (Iliard Management System) from the ground up: the internal system for managing the company's timesheets, invoices, and HR. Responsible for the whole product rather than a single module.</p></div>
@@ -41,13 +43,13 @@
 <h2>SELECTED PROJECTS</h2>
 <div class="cols">
   <div>
-    <h3>Guitar CRM (Strummy)</h3> <small>— <a href="https://strummy.vercel.app">strummy.vercel.app</a></small>
+    <h3>Guitar CRM (Strummy)</h3> <small>— <a href="https://strummy.online">strummy.online</a></small>
     <ul>
-      <li>Production SaaS serving 20-30 daily active users -- student management, lesson scheduling, practice tracking</li>
+      <li>Production SaaS for guitar teachers -- student management, lesson scheduling, practice tracking</li>
       <li>5-stage CI/CD pipeline: lint, typecheck, unit tests, build, deploy via GitHub Actions</li>
       <li>Spotify-enriched song library with circuit breaker + 8-strategy fuzzy matching</li>
       <li>Bidirectional Google Calendar sync with SSE streaming</li>
-      <li>9 AI agents (OpenRouter + Ollama) for lesson planning and content generation</li>
+      <li>AI agents (OpenRouter + Ollama) for lesson planning and content generation</li>
       <li>50+ RLS policies, event-driven notification pipeline, 1,100+ tests across 7 device profiles</li>
     </ul>
     <small>TypeScript, Next.js, Supabase, Spotify API, Google Calendar, OpenRouter</small>
@@ -81,5 +83,6 @@
 
 <h2>EDUCATION</h2>
 <p><b>IU University of Applied Sciences</b> <small>— Software Development (in progress)</small></p>
+</main>
 <footer>piotr.romanczuk — 2026</footer>
 </html>
