@@ -26,6 +26,7 @@ import {
   type FilterKey,
 } from "@/components/v5d/projects";
 import type { GithubActivity, RepoStats } from "@/lib/data/github-activity";
+import { formatRelative } from "@/lib/data/relative-time";
 
 export type WritingEntry = {
   date: string;
@@ -41,6 +42,11 @@ type Props = {
   activity: GithubActivity;
   /** Current "mon yyyy" label, computed server-side so it never goes stale. */
   stamp: string;
+  /**
+   * When the server rendered the page, in ms. Whatever is rendered during hydration counts time from it, so the
+   * visitor's clock cannot disagree with the HTML. The live clock and the "ago" labels catch up in an effect.
+   */
+  renderedAt: number;
 };
 
 function buildAnchors(hasWriting: boolean) {
@@ -67,42 +73,28 @@ const KONAMI = [
 ];
 
 const FLUENCY: FluencyRow[] = [
-  { name: "TypeScript", startYear: 2019, endYear: 2026, use: "daily", group: "frontend" },
-  { name: "Next.js / React", startYear: 2021, endYear: 2026, use: "daily", group: "frontend" },
-  { name: "Tailwind", startYear: 2022, endYear: 2026, use: "daily", group: "frontend" },
-  { name: "Node / Bun", startYear: 2020, endYear: 2026, use: "daily", group: "backend" },
-  { name: "Postgres / SQL", startYear: 2019, endYear: 2026, use: "weekly", group: "backend" },
-  { name: "Supabase", startYear: 2024, endYear: 2026, use: "daily", group: "backend" },
-  { name: ".NET / C#", startYear: 2024, endYear: 2026, use: "weekly", group: "backend" },
-  { name: "Angular", startYear: 2025, endYear: 2026, use: "occasional", group: "frontend" },
-  { name: "Python 3", startYear: 2023, endYear: 2026, use: "weekly", group: "backend" },
-  { name: "Docker / Compose", startYear: 2021, endYear: 2026, use: "weekly", group: "infra" },
-  { name: "Linux / systemd", startYear: 2021, endYear: 2026, use: "weekly", group: "infra" },
-  { name: "GitHub Actions (CI)", startYear: 2022, endYear: 2026, use: "weekly", group: "infra" },
-  { name: "Vercel / Fly", startYear: 2022, endYear: 2026, use: "weekly", group: "infra" },
-  { name: "Tailscale / networking", startYear: 2024, endYear: 2026, use: "weekly", group: "infra" },
-  { name: "Monitoring (Kuma · Beszel)", startYear: 2025, endYear: 2026, use: "weekly", group: "infra" },
-  { name: "Claude Code / agents", startYear: 2025, endYear: 2026, use: "daily", group: "ai" },
-  { name: "Copilot / Codex", startYear: 2023, endYear: 2026, use: "daily", group: "ai" },
-  { name: "LLM APIs (OpenRouter · Ollama)", startYear: 2024, endYear: 2026, use: "weekly", group: "ai" },
-  { name: "Playwright", startYear: 2023, endYear: 2026, use: "weekly", group: "testing" },
-  { name: "Vitest / Jest", startYear: 2022, endYear: 2026, use: "daily", group: "testing" },
+  { name: "TypeScript", startYear: 2019, use: "daily", group: "frontend" },
+  { name: "Next.js / React", startYear: 2021, use: "daily", group: "frontend" },
+  { name: "Tailwind", startYear: 2022, use: "daily", group: "frontend" },
+  { name: "Node / Bun", startYear: 2020, use: "daily", group: "backend" },
+  { name: "Postgres / SQL", startYear: 2019, use: "weekly", group: "backend" },
+  { name: "Supabase", startYear: 2024, use: "daily", group: "backend" },
+  { name: ".NET / C#", startYear: 2024, use: "weekly", group: "backend" },
+  { name: "Angular", startYear: 2025, use: "occasional", group: "frontend" },
+  { name: "Python 3", startYear: 2023, use: "weekly", group: "backend" },
+  { name: "Docker / Compose", startYear: 2021, use: "weekly", group: "infra" },
+  { name: "Linux / systemd", startYear: 2021, use: "weekly", group: "infra" },
+  { name: "GitHub Actions (CI)", startYear: 2022, use: "weekly", group: "infra" },
+  { name: "Vercel / Fly", startYear: 2022, use: "weekly", group: "infra" },
+  { name: "Tailscale / networking", startYear: 2024, use: "weekly", group: "infra" },
+  { name: "Monitoring (Kuma · Beszel)", startYear: 2025, use: "weekly", group: "infra" },
+  { name: "Claude Code / agents", startYear: 2025, use: "daily", group: "ai" },
+  { name: "Copilot / Codex", startYear: 2023, use: "daily", group: "ai" },
+  { name: "LLM APIs (OpenRouter · Ollama)", startYear: 2024, use: "weekly", group: "ai" },
+  { name: "Playwright", startYear: 2023, use: "weekly", group: "testing" },
+  { name: "Vitest / Jest", startYear: 2022, use: "daily", group: "testing" },
   { name: "XState", startYear: 2023, endYear: 2024, use: "past", group: "testing" },
 ];
-
-function formatRelative(iso: string | null): string {
-  if (!iso) return "—";
-  const t = new Date(iso).getTime();
-  const diff = Date.now() - t;
-  const mins = Math.round(diff / 60_000);
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.round(mins / 60);
-  if (hrs < 36) return `${hrs}h ago`;
-  const days = Math.round(hrs / 24);
-  if (days < 14) return `${days}d ago`;
-  const weeks = Math.round(days / 7);
-  return `${weeks}w ago`;
-}
 
 const SMALL_CONTRIB = contrib.days.slice(-12 * 7).map((d) => ({
   opacity: [0, 0.25, 0.55, 0.9][d.intensity] ?? 0,
@@ -120,7 +112,7 @@ const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Hi Piotr,\n\nI came across your site and wanted to talk about a role at [company].\n\n— ",
 )}`;
 
-export default function V5DLanding({ posts, activity, stamp }: Props) {
+export default function V5DLanding({ posts, activity, stamp, renderedAt }: Props) {
   const hasWriting = posts.length > 0;
   const anchors = useMemo(() => buildAnchors(hasWriting), [hasWriting]);
   const topNav = useMemo(() => buildTopNav(anchors), [anchors]);
@@ -135,6 +127,8 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   const [cmdQuery, setCmdQuery] = useState("");
   const [cmdSel, setCmdSel] = useState(0);
   const [time, setTime] = useState("");
+  // Starts as the server's render time (the cached page can be days old) and moves to the real time after mount.
+  const [now, setNow] = useState(renderedAt);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const accentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -179,14 +173,16 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   useEffect(() => {
     const tick = () => {
       const t = new Date();
-      const hh = String(t.getUTCHours() + 1).padStart(2, "0");
+      const hh = String((t.getUTCHours() + 1) % 24).padStart(2, "0");
       const mm = String(t.getUTCMinutes()).padStart(2, "0");
       setTime(`${hh}:${mm} cet`);
+      // Whole minutes: the labels change no faster, and this state then changes no more often than the clock.
+      setNow(Math.max(Math.floor(t.getTime() / 60_000) * 60_000, renderedAt));
     };
     tick();
     const i = setInterval(tick, 30000);
     return () => clearInterval(i);
-  }, []);
+  }, [renderedAt]);
 
   // Scroll-spy via IntersectionObserver
   useEffect(() => {
@@ -571,7 +567,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                         <span>{p.type}</span>
                         {repoStats?.pushedAt && repoStats.pushedRecently && (
                           <span title={`last push ${repoStats.pushedAt}`}>
-                            ↳ {formatRelative(repoStats.pushedAt)}
+                            ↳ {formatRelative(repoStats.pushedAt, now)}
                           </span>
                         )}
                         {repoStats && repoStats.stars > 0 && (
@@ -630,7 +626,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               against time so you can see what I&apos;m fluent in <i>now</i>{" "}
               versus what I picked up last week.
             </p>
-            <FluencyTimeline rows={FLUENCY} />
+            <FluencyTimeline rows={FLUENCY} year={new Date(renderedAt).getUTCFullYear()} />
           </section>
 
           {/* WRITING (rendered only when posts exist) */}
@@ -683,7 +679,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
                   lesson from inside the app.{" "}
                   {activity.isFresh && (
                     <>
-                      Last push <b>{formatRelative(activity.lastPush)}</b>.{" "}
+                      Last push <b>{formatRelative(activity.lastPush, now)}</b>.{" "}
                     </>
                   )}
                   Side: re-reading{" "}

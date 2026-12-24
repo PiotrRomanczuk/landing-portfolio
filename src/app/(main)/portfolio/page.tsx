@@ -13,8 +13,10 @@ export const metadata: Metadata = {
 export default async function Page() {
   // Blog closed 2026-10-03 → no Writing section (V5DLanding hides it for an empty list).
   const activity = await getGithubActivity();
-  const stamp = new Date()
+  // One clock reading on the server: hydration reuses it instead of the visitor's clock (see V5DLanding's renderedAt).
+  const now = new Date();
+  const stamp = now
     .toLocaleDateString("en-US", { month: "short", year: "numeric" })
     .toLowerCase();
-  return <V5DLanding posts={[]} activity={activity} stamp={stamp} />;
+  return <V5DLanding posts={[]} activity={activity} stamp={stamp} renderedAt={now.getTime()} />;
 }

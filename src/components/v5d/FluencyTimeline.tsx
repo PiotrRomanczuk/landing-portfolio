@@ -1,16 +1,8 @@
 "use client";
 
-export type FluencyRow = {
-  name: string;
-  startYear: number;
-  endYear: number;
-  use: "daily" | "weekly" | "occasional" | "past";
-  group: "frontend" | "backend" | "infra" | "testing" | "ai";
-};
+import { axisYears, fluencyBar, type FluencyRow } from "@/components/v5d/fluency";
 
-const NOW = new Date().getUTCFullYear();
-const SPAN_START = NOW - 7;
-const SPAN_END = NOW;
+export type { FluencyRow };
 
 const USE_COLOR: Record<FluencyRow["use"], string> = {
   daily: "var(--accent)",
@@ -19,17 +11,14 @@ const USE_COLOR: Record<FluencyRow["use"], string> = {
   past: "var(--faint)",
 };
 
-export function FluencyTimeline({ rows }: { rows: FluencyRow[] }) {
-  const range = SPAN_END - SPAN_START;
-  const years: number[] = [];
-  for (let y = SPAN_START; y <= SPAN_END; y++) years.push(y);
-
+/** `year` is the server's current year, so the browser's clock cannot redraw the chart. */
+export function FluencyTimeline({ rows, year }: { rows: FluencyRow[]; year: number }) {
   return (
     <div className="fluency">
       <div className="fluency-axis" aria-hidden>
         <span className="fluency-axis-label">stack · years shipped</span>
         <div className="fluency-ticks">
-          {years.map((y) => (
+          {axisYears(year).map((y) => (
             <span key={y} className="tick">
               <span className="tick-bar" />
               <span className="tick-lbl">&apos;{String(y).slice(-2)}</span>
@@ -39,29 +28,32 @@ export function FluencyTimeline({ rows }: { rows: FluencyRow[] }) {
       </div>
 
       {rows.map((r) => {
-        const left = ((r.startYear - SPAN_START) / range) * 100;
-        const width = ((r.endYear - r.startYear) / range) * 100;
-        const yrs = r.endYear - r.startYear;
+        const bar = fluencyBar(r, year);
         return (
           <div className="fluency-row" key={r.name} data-use={r.use} data-group={r.group}>
             <div className="fluency-name">
               <span>{r.name}</span>
               <span className="fluency-yrs">
-                {yrs > 0 ? `${yrs} yr${yrs === 1 ? "" : "s"}` : "< 1 yr"}
+                {bar.years > 0 ? `${bar.years} yr${bar.years === 1 ? "" : "s"}` : "< 1 yr"}
               </span>
             </div>
             <div className="fluency-track">
-              <span
-                className="fluency-bar"
-                style={{
-                  left: `${left}%`,
-                  width: `${Math.max(width, 1.5)}%`,
-                  background: USE_COLOR[r.use],
-                }}
-                title={`${r.name} · ${r.startYear}–${r.endYear} · ${r.use}`}
-              />
-              {r.use !== "past" && r.endYear === NOW ? (
-                <span className="fluency-tip" style={{ left: `calc(${left + width}% - 4px)` }} />
+              {bar.visible ? (
+                <span
+                  className="fluency-bar"
+                  style={{
+                    left: `${bar.left}%`,
+                    width: `${bar.width}%`,
+                    background: USE_COLOR[r.use],
+                  }}
+                  title={`${r.name} · ${bar.period} · ${r.use}`}
+                />
+              ) : null}
+              {r.use !== "past" && bar.ongoing ? (
+                <span
+                  className="fluency-tip"
+                  style={{ left: `calc(${bar.left + bar.width}% - 4px)` }}
+                />
               ) : null}
             </div>
             <div className="fluency-use">{r.use}</div>

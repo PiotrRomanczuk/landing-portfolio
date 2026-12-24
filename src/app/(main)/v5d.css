@@ -589,10 +589,13 @@ button.v5d-root .pill,
 .v5d-root .fluency-ticks {
   display: flex; justify-content: space-between;
   position: relative;
+  /* A grid item: without this its labels keep the column wider than the bar tracks below on a phone. */
+  min-width: 0;
 }
+/* Zero-width ticks spread edge to edge, so tick i sits at i/7 of the width: the scale the bars are drawn on. */
 .v5d-root .fluency-ticks .tick {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  flex: 1;
+  flex: none; width: 0;
 }
 .v5d-root .fluency-ticks .tick-bar {
   width: 1px; height: 6px; background: var(--rule-hi);
@@ -1035,7 +1038,8 @@ button.v5d-root .pill,
 .v5d-root .channels .sla { white-space: nowrap; }
 /* Eight year labels do not fit a phone's axis: every other one is enough. */
 @media (max-width: 900px) {
-  .v5d-root .fluency-ticks .tick:nth-child(even) .tick-lbl { visibility: hidden; }
+  /* Every other year, counted so that the last one, the current year, keeps its label. */
+  .v5d-root .fluency-ticks .tick:nth-child(odd) .tick-lbl { visibility: hidden; }
 }
 
 /* ── touch ──────────────────────────────────────────────────── */
