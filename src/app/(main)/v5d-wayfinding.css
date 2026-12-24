@@ -9,8 +9,10 @@
   .v5d-root .topnav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 34;
     display: flex; align-items: stretch; height: var(--nav-h);
-    background: color-mix(in oklab, var(--bg) 82%, transparent);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    /* Opaque enough to read over page text where the blur is missing. */
+    background: color-mix(in oklab, var(--bg) 92%, transparent);
+    /* Unprefixed only: with both written, the build keeps just -webkit- and Chrome and Firefox get no blur. */
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--rule);
     font-family: "JetBrains Mono", var(--font-jetbrains), ui-monospace, monospace; font-size: 12.5px;
   }

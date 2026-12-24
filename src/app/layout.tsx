@@ -5,6 +5,7 @@ import { Providers } from "@/components/Providers";
 import { GoogleAnalytics } from "@/components/consent/Analytics";
 import { CloudflareBeacon } from "@/components/consent/CloudflareBeacon";
 import { CookieBanner } from "@/components/consent/CookieBanner";
+import { THEME_SCRIPT } from "@/components/v5d/theme";
 import "./globals.css";
 import { siteFontVariables } from "@/fonts/site";
 import { SITE_URL } from "@/lib/site";
@@ -53,6 +54,8 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* Before the first paint, so the portfolio never starts in the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="dns-prefetch" href="https://formspree.io" />
         <script
           type="application/ld+json"

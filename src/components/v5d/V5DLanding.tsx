@@ -18,6 +18,7 @@ import { ProjectDetail } from "@/components/v5d/ProjectDetail";
 import { StrummyCase } from "@/components/v5d/StrummyCase";
 import { StackMarquee } from "@/components/v5d/StackMarquee";
 import { usePortfolioMotion } from "@/components/v5d/usePortfolioMotion";
+import { switchTheme } from "@/components/v5d/theme";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import {
   PROJECTS,
@@ -124,7 +125,6 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   const hasWriting = posts.length > 0;
   const anchors = useMemo(() => buildAnchors(hasWriting), [hasWriting]);
   const topNav = useMemo(() => buildTopNav(anchors), [anchors]);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   // Accent override: null lets CSS pick a theme-appropriate accent. Set to a
   // hex string only when overriding (e.g. konami).
   const [accentOverride, setAccentOverride] = useState<string | null>(null);
@@ -142,24 +142,6 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   const konamiIdx = useRef(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
   usePortfolioMotion(rootRef, filter);
-
-  // Theme: respect system preference on first render, persist user override.
-  // setState in an effect is intentional here — we can't read localStorage /
-  // matchMedia on the server, so we hydrate with "dark" and reconcile once.
-  useEffect(() => {
-    const saved = typeof window !== "undefined" ? localStorage.getItem("v5d-theme") : null;
-    if (saved === "light" || saved === "dark") {
-      setTheme(saved);
-      return;
-    }
-    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-    setTheme(prefersLight ? "light" : "dark");
-  }, []);
-
-  const setThemePersist = useCallback((next: "dark" | "light") => {
-    setTheme(next);
-    try { localStorage.setItem("v5d-theme", next); } catch {}
-  }, []);
 
   const openProject = useMemo(
     () => PROJECTS.find((p) => p.num === openNum) ?? null,
@@ -260,7 +242,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
     {
       l: "Toggle theme",
       h: "⇧t",
-      a: () => setThemePersist(theme === "dark" ? "light" : "dark"),
+      a: switchTheme,
     },
     {
       l: "Download CV",
@@ -345,7 +327,6 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
     <div
       ref={rootRef}
       className="v5d-root v5d-portfolio"
-      data-theme={theme}
       style={rootStyle}
     >
       <ScrollProgress />

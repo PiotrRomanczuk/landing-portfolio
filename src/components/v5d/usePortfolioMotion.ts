@@ -8,6 +8,8 @@ import { railsIntro } from "./motion/rails";
 import { sectionMotion } from "./motion/sections";
 
 const WIDE = "(min-width: 900px) and (min-height: 620px)";
+/** The side rails exist from this width up; below it v5d.css and v5d-wayfinding.css set them to display: none. */
+const RAILS = "(min-width: 1241px)";
 const NARROW = `(max-width: 899px) and ${MOTION_OK}, (max-height: 619px) and ${MOTION_OK}`;
 
 /**
@@ -25,9 +27,11 @@ export function usePortfolioMotion(rootRef: RefObject<HTMLDivElement | null>, la
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         heroIntro(root);
-        railsIntro(root);
         sectionMotion(root);
       });
+      // Never tween what has no box. GSAP moves a hidden target under <html> to measure it, once per tween:
+      // 309 moves for the hidden rails, about 20 ms each in Safari's engine, a page frozen for five seconds.
+      mm.add(`${RAILS} and ${MOTION_OK}`, () => railsIntro(root));
       mm.add(`${WIDE} and ${MOTION_OK}`, () => caseHorizontal(root));
       mm.add(NARROW, () => caseStacked(root));
       mm.add(POINTER_OK, () => heroGlow(root));
