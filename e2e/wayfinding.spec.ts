@@ -12,7 +12,7 @@ test("narrow screens get a section bar that jumps to a section and marks it", as
   }
   await expect(bar).toBeVisible();
   // Page text scrolls under the bar: without the blur its labels sit on top of readable text.
-  expect(await bar.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
+  await expect(bar).toHaveCSS("backdrop-filter", /blur/);
   // Nothing at the top of the page hides under the bar.
   const barBottom = await bar.evaluate((el) => el.getBoundingClientRect().bottom);
   expect(await page.locator("#intro .status").evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(barBottom);

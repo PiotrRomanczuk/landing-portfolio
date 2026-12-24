@@ -21,10 +21,11 @@ test("portfolio has no readable text under 12px", async ({ page }) => {
 
 test("the tool strip lists each tool once when it cannot move", async ({ page }) => {
   await page.goto("/portfolio");
-  const words = await page.locator(".marquee-word").evaluateAll((els) =>
-    els.filter((el) => el.getClientRects().length).map((el) => el.textContent),
-  );
-  expect(words.length).toBeGreaterThan(5);
+  const visibleWords = () =>
+    page.locator(".marquee-word").evaluateAll((els) => els.filter((el) => el.getClientRects().length).map((el) => el.textContent));
+  // Polled: when hydration fails React replaces the page's elements, and one read can land in between.
+  await expect.poll(async () => (await visibleWords()).length).toBeGreaterThan(5);
+  const words = await visibleWords();
   expect(new Set(words).size).toBe(words.length);
 });
 

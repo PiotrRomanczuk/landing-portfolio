@@ -35,12 +35,15 @@ test.describe("a stored theme choice", () => {
   test("gives the same light palette as a light system", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/portfolio");
+    // Read once React has settled: a failed hydration replaces the root element, and a detached one has no styles.
+    await hydrated(page);
     const fromSystem = await palette(page);
     expect(fromSystem[0]).toBe("#f6f5f1");
 
     await page.emulateMedia({ colorScheme: "dark" });
     await page.evaluate(() => localStorage.setItem("v5d-theme", "light"));
     await page.reload();
+    await hydrated(page);
     expect(await palette(page)).toEqual(fromSystem);
   });
 
