@@ -57,6 +57,9 @@ export function StrummyCase() {
         <span>
           <span className="case-idx">01</span> / 04
         </span>
+        <span className="case-progress">
+          <i />
+        </span>
       </div>
       <div className="case-track">
         <article className="case-panel">
