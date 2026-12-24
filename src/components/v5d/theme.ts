@@ -1,17 +1,37 @@
 // Portfolio theme. The choice lives on <html data-v5d-theme>, set by an inline script in <head> before the
 // first paint, so the page never starts dark and flips after hydration. React keeps no theme state.
 
-const KEY = "v5d-theme";
+/**
+ * Writes the theme on <html>: the stored choice, else the system's preference.
+ * Self-contained on purpose (no imports, no outer names): its source text is also the inline script.
+ */
+function applyTheme() {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem("v5d-theme");
+  } catch {}
+  const system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.v5dTheme = stored === "light" || stored === "dark" ? stored : system;
+}
 
-/** Runs in <head> on every full page load: the stored choice, else the system's preference. */
-export const THEME_SCRIPT = `(function(){try{var s=localStorage.getItem("${KEY}");document.documentElement.dataset.v5dTheme=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}catch(e){}})()`;
+/** Runs in <head> on every full page load. */
+export const THEME_SCRIPT = `(${applyTheme.toString()})()`;
+
+/**
+ * Puts the theme back when it is missing. When hydration fails React renders the document again and
+ * strips every attribute it did not write itself from <html>, this one included.
+ */
+export function ensureTheme() {
+  if (!document.documentElement.dataset.v5dTheme) applyTheme();
+}
 
 /** Flips the theme and remembers it. One cross-fade of the page instead of a colour transition per element. */
 export function switchTheme() {
+  ensureTheme();
   const html = document.documentElement;
   const next = html.dataset.v5dTheme === "light" ? "dark" : "light";
   try {
-    localStorage.setItem(KEY, next);
+    localStorage.setItem("v5d-theme", next);
   } catch {}
 
   // globals.css eases every colour change; left on, each element would run its own transition here.

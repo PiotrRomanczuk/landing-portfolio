@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import "../../app/(main)/v5d.css";
 import "../../app/(main)/v5d-motion.css";
@@ -18,7 +18,7 @@ import { ProjectDetail } from "@/components/v5d/ProjectDetail";
 import { StrummyCase } from "@/components/v5d/StrummyCase";
 import { StackMarquee } from "@/components/v5d/StackMarquee";
 import { usePortfolioMotion } from "@/components/v5d/usePortfolioMotion";
-import { switchTheme } from "@/components/v5d/theme";
+import { ensureTheme, switchTheme } from "@/components/v5d/theme";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import {
   PROJECTS,
@@ -142,6 +142,8 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   const konamiIdx = useRef(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
   usePortfolioMotion(rootRef, filter);
+  // Before the paint that follows a mount: see ensureTheme for when the head script's work is gone.
+  useLayoutEffect(ensureTheme, []);
 
   const openProject = useMemo(
     () => PROJECTS.find((p) => p.num === openNum) ?? null,
