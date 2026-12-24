@@ -1,10 +1,13 @@
 import { countUp, gsap, ScrollTrigger } from "@/lib/motion/gsap";
+import { caseEntrance, HOLD } from "./caseEntrance";
+import { PANEL_BUILDS } from "./casePanels";
 
 const counts = (panel: Element) => gsap.utils.toArray<HTMLElement>(panel.querySelectorAll(".case-count"));
 
 /**
- * Wide screens: the case study breaks out of the text column to the full window, pins, and its four
- * panels travel sideways while the page scrolls down.
+ * Wide screens: the case study breaks out of the text column to the full window and pins. Before anything
+ * moves sideways the first panel assembles itself (caseEntrance); then the four panels travel sideways
+ * while the page scrolls down.
  */
 export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
   const sec = root.querySelector<HTMLElement>(".case");
@@ -18,17 +21,32 @@ export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
   const fit = () =>
     gsap.set(sec, { marginLeft: -column.getBoundingClientRect().left, width: document.documentElement.clientWidth });
   fit();
-  ScrollTrigger.addEventListener("refreshInit", fit);
 
   const distance = () => track.scrollWidth - document.documentElement.clientWidth;
+  // Scroll spent on the entrance, with the section pinned and the track still.
+  const hold = () => Math.round(window.innerHeight * HOLD);
+  // Created first, so the triggers below are measured with its pin spacing in place.
+  const pin = ScrollTrigger.create({
+    trigger: sec,
+    pin: true,
+    start: "top top",
+    end: () => `+=${hold() + distance()}`,
+    invalidateOnRefresh: true,
+  });
+  const measure = caseEntrance(sec);
+  const onRefreshInit = () => {
+    fit();
+    measure();
+  };
+  ScrollTrigger.addEventListener("refreshInit", onRefreshInit);
+
   const move = gsap.to(track, {
     x: () => -distance(),
     ease: "none",
     scrollTrigger: {
       trigger: sec,
-      pin: true,
       scrub: 0.7,
-      start: "top top",
+      start: () => pin.start + hold(),
       end: () => `+=${distance()}`,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
@@ -37,17 +55,17 @@ export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
     },
   });
 
+  // Each panel after the first builds in its own way as it slides in.
   gsap.utils.toArray<HTMLElement>(sec.querySelectorAll(".case-panel")).forEach((panel, i) => {
-    const trigger =
-      i === 0 ? { trigger: sec, start: "top 65%" } : { trigger: panel, containerAnimation: move, start: "left 70%" };
-    gsap.from(panel.querySelectorAll(".case-in"), {
-      y: 44,
-      autoAlpha: 0,
-      duration: 0.8,
-      stagger: 0.09,
-      ease: "power3.out",
-      scrollTrigger: { toggleActions: "play none none reverse", ...trigger },
+    // A window of the panel's own journey across the screen, given as where its left edge is.
+    const during = (start: number, end: number): ScrollTrigger.Vars => ({
+      trigger: panel,
+      containerAnimation: move,
+      start: `left ${start}%`,
+      end: `left ${end}%`,
+      scrub: true,
     });
+    PANEL_BUILDS[i]?.(gsap.utils.selector(panel), during);
     counts(panel).forEach((el) =>
       countUp(el, { scrollTrigger: { trigger: panel, containerAnimation: move, start: "left 60%", once: true } }),
     );
@@ -58,12 +76,18 @@ export function caseHorizontal(root: HTMLElement): (() => void) | undefined {
     gsap.to(shot, {
       xPercent: 8,
       ease: "none",
-      scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${window.innerWidth}`, scrub: true },
+      scrollTrigger: {
+        trigger: sec,
+        start: () => pin.start + hold(),
+        end: () => `+=${window.innerWidth}`,
+        scrub: true,
+      },
     });
   }
 
   return () => {
-    ScrollTrigger.removeEventListener("refreshInit", fit);
+    ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
+    sec.style.removeProperty("--case-large");
     sec.classList.remove("is-h");
     gsap.set(sec, { clearProps: "marginLeft,width" });
     idx.textContent = "01";

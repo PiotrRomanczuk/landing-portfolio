@@ -69,10 +69,62 @@
 .v5d-root .case.is-h { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; }
 .v5d-root .case.is-h .case-head { display: flex; }
 .v5d-root .case.is-h .case-track { flex-direction: row; width: max-content; }
+/* caseEntrance: --case-large is how big the name starts, --case-k runs 1 → 0 as it settles into place. */
+.v5d-root .case.is-h .case-name {
+  display: inline-block; transform-origin: left center;
+  transform: scale(calc(1 + (var(--case-large, 1) - 1) * var(--case-k, 0)));
+}
 .v5d-root .case.is-h .case-panel,
 .v5d-root .case.is-h .case-panel:first-child {
   flex: none; width: 100vw; height: 100vh; box-sizing: border-box;
   padding: 84px clamp(20px, 5vw, 64px) 48px; border-top: 0; border-left: 1px solid var(--rule);
+}
+
+/* Pinned, each panel is a whole window: the content grows with it instead of sitting in a 1280px strip. */
+.v5d-root .case.is-h :is(.case-grid, .case-wide) { max-width: 1600px; }
+.v5d-root .case.is-h .case-eye { font-size: clamp(12px, 0.75vw, 14px); }
+.v5d-root .case.is-h .case-big { font-size: clamp(56px, min(10vw, 22vh), 200px); }
+.v5d-root .case.is-h .case-h { font-size: clamp(32px, min(4.4vw, 9vh), 88px); }
+.v5d-root .case.is-h .case-lead { font-size: clamp(15.5px, 1.25vw, 24px); }
+.v5d-root .case.is-h .case-card { padding: clamp(22px, 1.8vw, 34px); }
+.v5d-root .case.is-h .case-cn { font-size: clamp(12px, 0.8vw, 14.5px); }
+.v5d-root .case.is-h .case-card h4 { font-size: clamp(17px, 1.25vw, 23px); }
+.v5d-root .case.is-h :is(.case-card p, .case-li) { font-size: clamp(14.5px, 1.05vw, 19px); }
+.v5d-root .case.is-h .case-li { padding: clamp(9px, 0.75vw, 14px) 0; }
+.v5d-root .case.is-h .case-li .mono { font-size: clamp(12px, 0.8vw, 14px); }
+.v5d-root .case.is-h .case-num { padding: clamp(14px, 2vw, 40px); }
+.v5d-root .case.is-h .case-nv { font-size: clamp(30px, min(4.2vw, 9vh), 84px); }
+.v5d-root .case.is-h .case-nl { font-size: clamp(12px, 0.8vw, 14px); }
+.v5d-root .case.is-h :is(.case-hard, .case-two) { margin-top: clamp(28px, 2.4vw, 48px); }
+
+/* Each panel gets its own ground, so the sideways trip reads as four rooms rather than one long wall.
+   All of it is drawn from the theme tokens, so light and dark follow along. */
+.v5d-root .case.is-h .case-panel { position: relative; isolation: isolate; }
+.v5d-root .case.is-h .case-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* 01: a warm light behind the name. */
+.v5d-root .case.is-h .case-panel:nth-child(1)::before {
+  background:
+    radial-gradient(60% 70% at 18% 58%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 92% 8%, color-mix(in oklab, var(--accent) 6%, transparent), transparent 70%);
+}
+/* 02: graph paper under the figures, fading out towards the edges. */
+.v5d-root .case.is-h .case-panel:nth-child(2) { background: color-mix(in oklab, var(--surface) 55%, var(--card)); }
+.v5d-root .case.is-h .case-panel:nth-child(2)::before {
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: radial-gradient(75% 75% at 70% 50%, #000 20%, transparent 100%);
+}
+/* 03: a raised, tinted slab with a diagonal sheen. */
+.v5d-root .case.is-h .case-panel:nth-child(3) { background: color-mix(in oklab, var(--card) 92%, var(--accent)); }
+.v5d-root .case.is-h .case-panel:nth-child(3)::before {
+  background: linear-gradient(115deg, transparent 35%, color-mix(in oklab, var(--ink) 4%, transparent) 50%, transparent 65%);
+}
+.v5d-root .case.is-h .case-panel:nth-child(3) .case-card { background: var(--surface); }
+/* 04: a dotted ledger. */
+.v5d-root .case.is-h .case-panel:nth-child(4)::before {
+  background: radial-gradient(circle, color-mix(in oklab, var(--ink) 22%, transparent) 1px, transparent 1.6px) 0 0 / 24px 24px;
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
 }
 
 /* Tool strip */
