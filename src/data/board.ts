@@ -3,12 +3,15 @@ import type { Both } from "./locale";
 export type Column = "past" | "now" | "next" | "later";
 export const COLUMNS: Column[] = ["past", "now", "next", "later"];
 
+/** Every id needs a text in both languages (board-copy.ts). */
+export type CardId = "ims" | "strummy" | "vector" | "adminexpol" | "guitar" | "code" | "computers" | "chef" | "billing" | "certificates" | "cards";
+
 /**
  * One card of the board. A card with `from` moves by itself: before that date it stands in "next" or "later", then in
  * "now", and after `to` in "past". A card without dates is a plan: it stands where `today` puts it, only on today's board.
  */
 export type BoardCard = {
-  id: string;
+  id: CardId;
   /** "2015" when only the year is known, "2026-11" when the month is. */
   from?: string;
   to?: string;
@@ -20,7 +23,7 @@ export type BoardCard = {
 export const BOARD_REVIEWED = "2026-12-25";
 
 /** The cards shown large in "now" today, in this order. On a past day it is the newest thing. */
-export const TODAY_LEADS = ["ims", "strummy"];
+export const TODAY_LEADS: CardId[] = ["ims", "strummy"];
 
 /**
  * Sources of the dates: the CV; for Strummy the first commit in its repository (2025-10-26); for Vector Digital the day its

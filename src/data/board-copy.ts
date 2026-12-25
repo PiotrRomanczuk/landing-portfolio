@@ -1,5 +1,5 @@
 import { tidy } from "@/lib/typography";
-import type { Column } from "./board";
+import type { CardId, Column } from "./board";
 import type { Both } from "./locale";
 
 export type CardText = { title: string; body: string; /** Next to the status mark, today. */ state: string; link?: string };
@@ -19,7 +19,7 @@ export type BoardCopy = {
   columns: Record<Column, string>;
   /** What an empty column says. */
   empty: Record<Column, string>;
-  cards: Record<string, CardText>;
+  cards: Record<CardId, CardText>;
 };
 
 export const BOARD: Both<BoardCopy> = tidy({

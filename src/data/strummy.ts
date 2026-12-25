@@ -4,6 +4,8 @@ import type { Both } from "./locale";
 /** x, y, width and height on a screen of 1440 x 900 px. */
 export type Spot = [number, number, number, number];
 
+/** Every id needs a name and a caption in both languages. */
+export type PartId = "students" | "lessons" | "songs" | "assignments" | "theory" | "assistant" | "lesson" | "billing";
 export type PartStatus = "built" | "building" | "waiting";
 export type ScreenId = "dashboard" | "student" | "calendar" | "songs" | "assignments" | "fretboard";
 
@@ -16,7 +18,7 @@ export const STRUMMY_REPO_URL = "https://github.com/PiotrRomanczuk/strummy";
  * The screens come from the README of Strummy's repository (public/screenshots, taken in July 2026 with seed data).
  */
 export type StrummyPart = {
-  id: string;
+  id: PartId;
   status: PartStatus;
   screen?: ScreenId;
   marks?: Spot[];
@@ -41,7 +43,7 @@ export type StrummyCopy = {
   about: string[];
   repo: string;
   /** Name of a part, and what its screen shows (or why there is none). */
-  parts: Record<string, { name: string; shows: string }>;
+  parts: Record<PartId, { name: string; shows: string }>;
   statuses: Record<PartStatus, string>;
   screens: Record<ScreenId, string>;
   /** Under the picture: before anything is chosen, and always. */
