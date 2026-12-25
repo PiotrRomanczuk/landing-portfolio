@@ -13,9 +13,10 @@
 <p>Zbudowana wersja (<code>next build</code>, <code>next start</code>) w Chromium. „Safari” oznacza tu silnik WebKitGTK na Linuksie, Firefox: wersję bez okna.</p>
 <table>
 <tr><th>Obszar</th><th>Wynik</th></tr>
-<tr><td>Testy automatyczne</td><td>238 zaliczonych, 0 błędów, dwa razy: z literami ustawianymi jak w zwykłej przeglądarce i jak na maszynie GitHuba.</td></tr>
-<tr><td>Szybkość na telefonie (Lighthouse)</td><td>Wizytówka 99, portfolio 99, <code>/ims</code> i <code>/cv</code> 100. Stara wizytówka miała 95, stare portfolio 51. Największy element widać na wizytówce po 2,0 s (portret; w starej był to tekst po 0,9 s), w portfolio po 2,1 s (dawniej po 5,1 s). Przeglądarka jest zablokowana przez 40 i 70 ms (dawniej 260 i 2030 ms). Pobiera się 318 i 415 KB (dawniej 565 i 439 KB). Przy ładowaniu nic się nie przesuwa.</td></tr>
+<tr><td>Testy automatyczne</td><td>243 zaliczone, 0 błędów, dwa razy: z literami ustawianymi jak w zwykłej przeglądarce i jak na maszynie GitHuba.</td></tr>
+<tr><td>Szybkość na telefonie (Lighthouse)</td><td>Wizytówka 99, portfolio 98, <code>/ims</code> 99, <code>/cv</code> 100. Stara wizytówka miała 95, stare portfolio 51. Największy element widać na wizytówce po 2,0 s (portret; w starej był to tekst po 0,9 s), w portfolio po 2,1 s (dawniej po 5,1 s). Przeglądarka jest zablokowana przez 40–90 ms na wizytówce i 70–170 ms w portfolio, zależnie od przebiegu (dawniej 260 i 2030 ms). Pobiera się 312 i 406 KB (dawniej 565 i 439 KB). Przy ładowaniu nic się nie przesuwa.</td></tr>
 <tr><td>Szybkość na komputerze</td><td>Wizytówka i portfolio 100.</td></tr>
+<tr><td>Obrazki</td><td>Rysunek i sześć ekranów Strummy są zrobione zawczasu w każdym potrzebnym rozmiarze. Serwer nie wytwarza ich, gdy ktoś czeka na stronę.</td></tr>
 <tr><td>Dostępność (axe-core)</td><td>0 błędów na dziewięciu adresach, na telefonie i komputerze, w 102 stanach: obie strony karty, każdy dzień tablicy, każda część Strummy, otwarty formularz, ustawienia cookies. Kontrast na obrazach narzędzie zostawia do oceny oczami.</td></tr>
 <tr><td>Rozmiary okna</td><td>Dziewięć adresów w 25 rozmiarach od 320 × 568 do 2560 × 1440, portfolio w każdym z siedmiu dni tablicy: 525 widoków, każdy sprawdzony dwa razy (zwykłe litery i jak na maszynie GitHuba). Nic nie przewija się w bok, żaden tekst nie wychodzi poza okno i żadne dwa nie leżą na sobie.</td></tr>
 <tr><td>Wielkość celów pod palcem</td><td>1136 pomiarów w pięciu oknach telefonu i tabletu: każdy link i przycisk odpowiada na co najmniej 44 px.</td></tr>
@@ -30,7 +31,7 @@
 <tr><td>Cookies</td><td>Przed zgodą i po odmowie ani jednego zapytania do Google. Cofnięcie zgody w stopce usuwa cookies Google. Sprawdzone z testowym identyfikatorem.</td></tr>
 <tr><td>Formularz</td><td>Trzy naciśnięcia „Wyślij” dają jedno zapytanie. Serwer odrzuca wiadomości z obcych stron. Wysyłkę zastępowała atrapa, więc nic nie trafiło do skrzynki.</td></tr>
 <tr><td>Firefox i Safari</td><td>Wizytówka, portfolio i CV na telefonie i komputerze: obrót karty, przeciąganie daty, powrót przyciskiem Wstecz.</td></tr>
-<tr><td>Pliki do druku</td><td>Dwie strony 96 × 56 mm, format PDF/X-1a, same farby CMYK. Suma farb najwyżej 298%. Kod QR odczytany programem prowadzi na właściwy adres.</td></tr>
+<tr><td>Pliki do druku</td><td>Dwie strony 96 × 56 mm, format PDF/X-1a, same farby CMYK. Suma farb najwyżej 298%. Kod QR odczytany programem prowadzi na właściwy adres. Ponowny wydruk wychodzi taki sam jak pliki w repozytorium, tak samo CV.</td></tr>
 </table>
 <p>Czytanie PDF-ów i pliki do druku sprawdzono na wcześniejszym wydaniu tej gałęzi. Od tamtej pory te pliki się nie zmieniły.</p>
 <h2>Nie sprawdzono</h2>
