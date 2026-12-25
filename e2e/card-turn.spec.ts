@@ -72,7 +72,8 @@ test("under the hand it stands as far as it was pulled", async ({ page }) => {
   const { left, middle, width } = await placeOf(page);
   await page.mouse.move(left + width * 0.1, middle);
   await page.mouse.down();
-  await page.mouse.move(left + width * 0.6, middle, { steps: 50 });
+  // So fast that the browser tells of two places only: nothing of the way may be lost.
+  await page.mouse.move(left + width * 0.6, middle, { steps: 2 });
   // Half a card across is a quarter of a full turn: the card stands on its edge, once it no longer leans towards the mouse.
   const offEdge = () => card(page).evaluate((leaf) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(leaf.querySelector(".turner")!).transform).m11));
   await expect.poll(offEdge, { intervals: [50] }).toBeLessThan(0.05);

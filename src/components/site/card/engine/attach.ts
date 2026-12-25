@@ -3,6 +3,8 @@ import { createTurner, isEntering } from "./turner";
 
 /** The speed of a push is measured over the last moment of it, in milliseconds. */
 const MOMENT = 90;
+/** So many pixels to the side are still a tap. From there on the card goes with the hand. */
+const SLACK = 4;
 /** Degrees towards a mouse at the edge of the card. */
 const LEAN_UP = 5;
 const LEAN_SIDE = 8;
@@ -38,13 +40,13 @@ export function attachCard(root: HTMLElement): () => void {
     if (!grab) return event.pointerType === "mouse" ? lean(event) : undefined;
     if (!event.isPrimary) return;
     if (!grab.hasMoved) {
-      const across = Math.abs(event.clientX - grab.x);
-      const isScrolling = event.pointerType !== "mouse" && Math.abs(event.clientY - grab.y) >= across;
-      if (across < 4 || isScrolling) return;
+      const across = event.clientX - grab.x;
+      const isScrolling = event.pointerType !== "mouse" && Math.abs(event.clientY - grab.y) >= Math.abs(across);
+      if (Math.abs(across) < SLACK || isScrolling) return;
       leaf.setPointerCapture(event.pointerId);
       turner.leanTo(0, 0);
       turner.hold();
-      grab = { ...grab, x: event.clientX, angle: turner.angle(), hasMoved: true };
+      grab = { ...grab, x: grab.x + Math.sign(across) * SLACK, angle: turner.angle(), hasMoved: true };
       trail = [];
     }
     // The edge of the card stays under the finger: half a card across is half a turn.
