@@ -1,8 +1,8 @@
 /* Going to another page: the new sheet slides over the old one (browsers without view transitions just open it). */
 @view-transition { navigation: auto; }
-@keyframes sheet { from { clip-path: inset(100% 0 0 0); } }
+@keyframes sheet { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 ::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: sheet 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-new(root) { animation: sheet 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
 
 /* The first screen draws itself. <html data-entrance="wait"> holds the start until the fonts are here, "run" plays it
    (see entrance.ts). Text is moved, never hidden. */

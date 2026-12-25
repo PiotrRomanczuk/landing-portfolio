@@ -15,7 +15,8 @@ export function Strike({ children }: { children: ReactNode }) {
         element.classList.add("in");
         reached.disconnect();
       },
-      { rootMargin: "0px 0px -22% 0px" },
+      // Everything above the window counts as reached, also when a fast scroll or a link jumped over it.
+      { rootMargin: "99999px 0px -22% 0px" },
     );
     reached.observe(element);
     return () => reached.disconnect();

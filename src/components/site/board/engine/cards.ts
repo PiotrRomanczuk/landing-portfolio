@@ -15,6 +15,7 @@ export type MovingCard = {
   state: HTMLElement;
   said: string;
   column: Column | null;
+  index: number;
   lead: boolean;
   mode: Mode;
   wait: number;
@@ -33,7 +34,7 @@ export function collectCards(board: HTMLElement): MovingCard[] {
     const state = el?.querySelector<HTMLElement>(".state span");
     if (!el || !title || !state) return [];
     const still = { mode: "rest" as Mode, wait: 0, x: 0, y: 0, scale: 1, vx: 0, vy: 0, vscale: 0 };
-    return [{ data, el, title, state, said: state.textContent ?? "", column: null, lead: false, ...still }];
+    return [{ data, el, title, state, said: state.textContent ?? "", column: null, index: 0, lead: false, ...still }];
   });
 }
 
@@ -48,6 +49,7 @@ export function placeCards(board: HTMLElement, cards: MovingCard[], layout: Layo
       byId.delete(data.id);
       if (list.children[index] !== card.el) list.insertBefore(card.el, list.children[index] ?? null);
       card.column = column;
+      card.index = index;
       card.lead = column === "now" && isLead(data, index, today);
       card.el.classList.toggle("lead", card.lead);
       card.state.textContent = stateAt(data, column, today, card.said, words, locale);

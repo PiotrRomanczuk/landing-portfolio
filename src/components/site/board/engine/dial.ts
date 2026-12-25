@@ -13,13 +13,16 @@ type Options = {
   onMove: (place: number, animate: boolean) => void;
 };
 
-const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+/** From rest to rest; and from a date that is already moving, so that it does not stop in between. */
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 /** The handle: where on the axis it stands, what it says, and how it glides to another day. */
 export function createDial({ track, thumb, line, locale, todayWord, onMove }: Options) {
   const when = thumb.querySelector<HTMLElement>(".when");
   const what = thumb.querySelector<HTMLElement>(".what");
   let place = line.last;
+  let goal = place;
   let frame = 0;
   let room = 0;
 
@@ -44,7 +47,9 @@ export function createDial({ track, thumb, line, locale, todayWord, onMove }: Op
   }
 
   function glide(to: number, milliseconds: number, done?: () => void) {
+    const ease = frame ? easeOut : easeInOut;
     stop();
+    goal = to;
     if (!milliseconds || wantsStill()) {
       set(to);
       done?.();
@@ -70,6 +75,13 @@ export function createDial({ track, thumb, line, locale, todayWord, onMove }: Op
     stop,
     place: () => place,
     isMoving: () => frame !== 0,
+    /** The marked day the date is on its way to, or the nearest one. */
+    heading: () => (frame ? goal : Math.round(place)),
+    /** A date left between two marked days goes to the nearer one. */
+    settle: () => {
+      const nearest = Math.round(place);
+      if (!frame && nearest !== place) glide(nearest, 60 + 300 * Math.abs(nearest - place));
+    },
     /** Reads the sizes again: after a resize, or when the fonts have come. */
     measure: () => {
       room = track.clientWidth - thumb.offsetWidth;

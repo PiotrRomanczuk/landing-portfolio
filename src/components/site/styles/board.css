@@ -12,16 +12,18 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 /* As wide with "Stop" as with "Play from 2015", so the sentence beside it stays where it is. */
 .play { min-width: 10.9em; }
 
-.board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1.15fr) minmax(0, 1.15fr); border-top: var(--rule); border-bottom: var(--rule); }
+.board { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1.15fr) minmax(0, 1.15fr); border-top: var(--rule); border-bottom: var(--rule); }
 .col { padding: clamp(14px, 1.3vw, 28px) clamp(14px, 1.5vw, 32px) clamp(28px, 3vw, 60px); border-left: var(--rule); }
 .col.past { border-left: 0; padding-left: var(--gutter); }
 .col.later { padding-right: var(--gutter); }
-.col.now { background: var(--yellow); }
-.col h3 { margin-bottom: clamp(14px, 1.4vw, 28px); font: 400 clamp(26px, 2.6vw, 54px) / 1 var(--narrow); }
+.col.now { position: relative; }
+/* The yellow of "now" is a sheet of its own, so that its edge can glide (see engine/ground.ts). */
+.sheet { position: absolute; z-index: -1; inset: 0; background: var(--yellow); transform-origin: 0 0; }
+.col h3 { position: relative; margin-bottom: clamp(14px, 1.4vw, 28px); font: 400 clamp(26px, 2.6vw, 54px) / 1 var(--narrow); }
 .col ul { display: grid; gap: clamp(18px, 1.7vw, 34px); }
 .col .none { display: none; }
 .col ul:empty { display: none; }
-.col ul:empty + .none { display: block; color: var(--quiet); }
+.col ul:empty + .none { display: block; color: var(--quiet); animation: appear 0.45s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .reviewed { padding: 14px var(--gutter) 0; font-size: 0.88em; }
 
 .card { position: relative; }
@@ -48,8 +50,10 @@ html:not(.js) .now .card .body { grid-column: 1 / -1; order: 1; }
 .card h4::before { content: ""; position: absolute; z-index: -1; inset: -0.42em auto -0.42em -0.42em; width: calc(var(--span, 100%) + 0.84em); background: var(--ink); opacity: 0; transition: opacity 0.3s; }
 .fly h4 { color: var(--yellow); transition: none; }
 .fly h4::before { opacity: 1; transition: none; }
+.grow h4, .grow h4::before { transition: none; }
 .now .card:not(.lead).fly { border-top-color: transparent; }
-.appear { animation: appear 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* A new card waits until the others have made room for it. */
+.appear { animation: appear 0.45s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes appear { from { opacity: 0; } }
 
 .mark { flex: none; width: 0.78em; height: 0.78em; border: 2px solid currentColor; border-radius: 50%; transform: translateY(0.06em); }
@@ -69,8 +73,10 @@ html:not(.js) .now .card .body { grid-column: 1 / -1; order: 1; }
   .board { grid-template-columns: 1fr; align-content: start; min-height: 0 !important; }
   .col:has(ul:empty):not(:has(.none)) { display: none; }
   .now .card.lead .go, .card .go { margin-block: calc(0.55em - 10px) -10px; padding-block: 10px; }
-  .col, .col.past, .col.later { padding: 14px var(--gutter) 26px; border-top: var(--rule); border-left: 0; }
-  .col.now { order: -3; border-top: 0; }
+  /* The rule between two columns belongs to the heading below it and moves with it. */
+  .col, .col.past, .col.later { padding: 17px var(--gutter) 26px; border-left: 0; }
+  .col:not(.now) h3::before { content: ""; position: absolute; top: -17px; right: calc(var(--gutter) * -1); left: calc(var(--gutter) * -1); height: 3px; background: var(--ink); }
+  .col.now { order: -3; padding-top: 14px; }
   .col.next { order: -2; }
   .col.later { order: -1; }
 }

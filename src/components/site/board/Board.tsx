@@ -28,6 +28,7 @@ export function Board({ locale, today }: { locale: Locale; today: string }) {
       <div className="board">
         {COLUMNS.map((column) => (
           <div key={column} className={`col ${column}`}>
+            {column === "now" ? <i className="sheet" /> : null}
             <h3>{copy.columns[column]}</h3>
             <ul>
               {layout[column].map((card, index) => (

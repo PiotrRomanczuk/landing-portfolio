@@ -20,6 +20,7 @@ export function createTour(button: HTMLButtonElement, dial: Dial, last: number, 
     if (isOn) {
       dial.stop();
       end();
+      dial.settle();
       return;
     }
     isOn = true;

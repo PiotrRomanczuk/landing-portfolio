@@ -4,15 +4,20 @@ import { SITE_HOST, SITE_URL } from "./site";
 
 export const siteViewport: Viewport = { themeColor: "#ffd500", viewportFit: "cover" };
 
+const NAME = "Piotr Romańczuk";
+
 /** What search engines and messengers are told about a page. Every page exists in both languages. */
-export function pageMetadata(locale: Locale, page: PageKey, { title, description }: { title: string; description: string }): Metadata {
+export function pageMetadata(locale: Locale, page: PageKey, copy: { title: string; description: string }): Metadata {
   const { pl, en } = PATHS[page];
+  const { description } = copy;
+  // A tab or a search result has to say whose page it is.
+  const title = copy.title.includes(NAME) ? copy.title : `${copy.title}, ${NAME}`;
   const image = { url: `/og/${locale}`, width: 1200, height: 630, alt: title };
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    authors: [{ name: "Piotr Romańczuk" }],
+    authors: [{ name: NAME }],
     alternates: { canonical: PATHS[page][locale], languages: { pl, en, "x-default": pl } },
     openGraph: {
       title,

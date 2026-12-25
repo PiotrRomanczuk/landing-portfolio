@@ -29,7 +29,7 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
   if (lastStop) lastStop.textContent = formatAt(line.today, locale);
 
   const cards = collectCards(board);
-  const flight = createFlight(cards);
+  const flight = createFlight(board, cards);
   let shown = "";
 
   function arrange(place: number, animate: boolean) {
@@ -71,9 +71,8 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
     run: () => dial.glide(line.last, 1700),
     skip: () => dial.set(line.last, false),
   });
-  function halt() {
+  function takeOver() {
     stopEntrance();
-    dial.stop();
     tour.end();
     thumb!.classList.remove("nudge");
   }
@@ -82,14 +81,15 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
     stopEntrance();
     tour.toggle();
   }, { signal });
-  listenToHands({ track, thumb, dial, last: line.last, lift, halt, signal });
+  listenToHands({ track, thumb, dial, last: line.last, lift, takeOver, signal });
 
   let width = window.innerWidth;
   window.addEventListener("resize", () => {
     if (window.innerWidth === width) return;
     width = window.innerWidth;
     const wasOnItsWay = stopEntrance() || dial.isMoving();
-    halt();
+    takeOver();
+    dial.stop();
     fit();
     if (wasOnItsWay) dial.set(line.last, false);
   }, { signal });
@@ -108,8 +108,10 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
   return () => {
     listening.abort();
     met.disconnect();
-    halt();
+    takeOver();
+    dial.stop();
     flight.stop();
+    flight.settle();
     dial.set(line.last, false);
     board.style.minHeight = "";
     thumb.style.transform = "";
