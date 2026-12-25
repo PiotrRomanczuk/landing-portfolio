@@ -1,40 +1,45 @@
-import { test, expect } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { onDesktopOnly } from "./helpers/once";
+import { ALL_PAGES, LOST, openDetails } from "./helpers/pages";
 
 /**
- * Polish letters live in separate latin-ext files (src/fonts). They only load when the font-family typed
- * in the *Ext call matches the name of the latin const; a mismatch falls back to Arial without a build error.
+ * Polish letters live in separate latin-ext files (src/fonts/gothic.ts). They are used only when the family name typed there
+ * matches the name of the latin const; a mismatch falls back to a system font, without any error in the build.
+ * So Chrome is asked which fonts it has really drawn the letters with.
  */
-const pages = [
-  { path: "/", variables: ["--font-inter", "--font-jetbrains", "--font-newsreader", "--font-instrument"] },
-  { path: "/portfolio", variables: ["--font-inter", "--font-jetbrains", "--font-newsreader"] },
-];
+const FAMILIES = ["Special Gothic", "Special Gothic Condensed One", "Special Gothic Expanded One"];
 
-for (const { path, variables } of pages) {
-  test(`Polish letters use the site fonts on ${path}`, async ({ page }) => {
-    await page.goto(path);
-    for (const variable of variables) {
-      const loaded = await page.evaluate(async (name) => {
-        // The variables are set by a class on <body> or on the card layout wrapper.
-        const host = [...document.querySelectorAll<HTMLElement>("body, body *")].find((el) =>
-          getComputedStyle(el).getPropertyValue(name),
-        );
-        if (!host) return `${name} is not set`;
-        const family = getComputedStyle(host).getPropertyValue(name).split(",")[0].replace(/["']/g, "").trim();
-
-        const probe = document.createElement("span");
-        probe.style.fontFamily = `var(${name})`;
-        probe.textContent = "łąęśż";
-        host.append(probe);
-        probe.getBoundingClientRect(); // forces layout, which starts the font download
-        await document.fonts.ready;
-        probe.remove();
-
-        return [...document.fonts].some(
-          (face) =>
-            face.family.replace(/["']/g, "") === family && /U\+0?100-/i.test(face.unicodeRange) && face.status === "loaded",
-        );
-      }, variable);
-      expect(loaded, `latin-ext file for ${variable}`).toBe(true);
-    }
+/** Name of the font and some text drawn with it, for every element that holds text. */
+async function drawnFonts(page: Page) {
+  const chrome = await page.context().newCDPSession(page);
+  await chrome.send("DOM.enable");
+  await chrome.send("CSS.enable");
+  const texts = await page.evaluate(() => {
+    const holders = [...document.body.querySelectorAll("*")].filter((element) => [...element.childNodes].some((node) => node instanceof Text && node.data.trim()));
+    holders.forEach((element) => element.setAttribute("data-letters", ""));
+    return holders.map((element) => element.textContent!.trim().slice(0, 40));
   });
+  const { root } = await chrome.send("DOM.getDocument");
+  const { nodeIds } = await chrome.send("DOM.querySelectorAll", { nodeId: root.nodeId, selector: "body [data-letters]" });
+  const answers = await Promise.all(nodeIds.map((nodeId) => chrome.send("CSS.getPlatformFontsForNode", { nodeId })));
+  await chrome.detach();
+  return answers.flatMap(({ fonts }, index) => fonts.map(({ familyName, isCustomFont }) => ({ font: isCustomFont ? familyName : `${familyName} of the system`, text: texts[index] })));
 }
+
+test("every letter, Polish ones too, is drawn with the site's own typefaces", async ({ page }) => {
+  onDesktopOnly();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const used = new Set<string>();
+  for (const path of [...ALL_PAGES.map(({ path }) => path), LOST]) {
+    await page.goto(path);
+    await openDetails(page);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    let drawn: Awaited<ReturnType<typeof drawnFonts>> = [];
+    // Chrome loses sight of a card that the page moves in the same moment: then it is asked again.
+    await expect(async () => void (drawn = await drawnFonts(page))).toPass();
+    expect(drawn.filter(({ font }) => !FAMILIES.includes(font)), path).toEqual([]);
+    drawn.forEach(({ font }) => used.add(font));
+  }
+  // The question itself has to work: Chrome has named all three widths of the family.
+  expect([...used].sort()).toEqual(FAMILIES);
+});
