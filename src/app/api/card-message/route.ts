@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isEmail, parseCardMessage } from "@/lib/card-message";
 import { SITE_HOST } from "@/lib/site";
 
-/** Messages from the business card land in the same Formspree inbox as the portfolio contact form. */
+/** The form under "Let's talk" ends in the owner's inbox through Formspree. This is the only way there from the site. */
 const FORMSPREE_URL = "https://formspree.io/f/mnjbeoje";
 
 const TOPIC_LABEL = {
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      _subject: `Wizytówka (${lang.toUpperCase()}): ${TOPIC_LABEL[topic]}`,
+      _subject: `${SITE_HOST} (${lang.toUpperCase()}): ${TOPIC_LABEL[topic]}`,
       topic: TOPIC_LABEL[topic],
       name: name || "—",
       contact,
