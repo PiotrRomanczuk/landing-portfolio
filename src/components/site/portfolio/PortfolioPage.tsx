@@ -2,7 +2,7 @@ import type { Locale } from "@/data/locale";
 import { todayInWarsaw } from "@/lib/board/time";
 import { entranceScript } from "@/lib/motion/entrance";
 import { Board } from "../board/Board";
-import { ConsentStrip } from "../consent/ConsentStrip";
+import { ConsentPart } from "../consent/ConsentPart";
 import { PersonData } from "../frame/PersonData";
 import { SitePage } from "../frame/SitePage";
 import { Strummy } from "../strummy/Strummy";
@@ -20,13 +20,11 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
       <SitePage locale={locale} page="portfolio">
         <Hero locale={locale} />
         <Board locale={locale} today={todayInWarsaw()} />
-        {/* The consent strip sticks to the window only within this part. */}
-        <div>
+        <ConsentPart locale={locale}>
           <Strummy locale={locale} />
           <DecisionLog locale={locale} />
           <Others locale={locale} />
-          <ConsentStrip locale={locale} />
-        </div>
+        </ConsentPart>
         <Talk locale={locale} />
       </SitePage>
     </>

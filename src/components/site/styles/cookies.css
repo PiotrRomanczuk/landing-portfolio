@@ -5,7 +5,7 @@
 .cookies .btn { min-height: 46px; }
 /* What the keyboard or a script brings into view there stops above the strip. Not a padding of the whole page: with one, the
    keyboard could not reach the end of a first screen without scrolling it away. */
-main :has(> .cookies) > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 160px; }
+.asking > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 160px; }
 /* Asked again in the footer, the question stands in its own frame under the button that opened it. */
 .foot .again { flex-basis: 100%; }
 .foot .cookies { position: static; padding-bottom: 14px; border: var(--rule); font-weight: 450; }
@@ -13,12 +13,12 @@ main :has(> .cookies) > :not(.cookies) :is(a, button, figure) { scroll-margin-bo
 @media (max-width: 860px) {
   .cookies .choice { flex: 1 1 100%; }
   .cookies .btn { flex: 1; }
-  main :has(> .cookies) > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 190px; }
+  .asking > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 190px; }
 }
 /* In a low window the strip would take most of it. */
 @media (max-height: 480px) {
   .cookies { position: static; }
-  main :has(> .cookies) > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 0; }
+  .asking > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 0; }
 }
 @media print {
   .cookies { display: none; }

@@ -8,6 +8,7 @@ import { SHEET } from "@/data/sheet";
 import { turnButton } from "./helpers/card";
 import { onDesktopOnly } from "./helpers/once";
 import { CARD, PORTFOLIO, SITE } from "./helpers/pages";
+import { touching } from "./helpers/words";
 
 /** What opens the site: his card, every way to reach him under it, and further cards for those who came for something else. */
 const ask = (text: string) => `https://wa.me/48513602768?text=${encodeURIComponent(text)}`;
@@ -108,17 +109,7 @@ test("on the cards of the sheet no address runs into the question on WhatsApp", 
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   for (const width of [320, 390, 620, 621, 667, 768, 1080, 1081, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    const touching = await page.locator(".card-sheet .ends:has(a)").evaluateAll((rows) =>
-      rows.flatMap((row) => {
-        const [address, question] = [...row.children].map((part) => {
-          const words = document.createRange();
-          words.selectNodeContents(part);
-          return words.getBoundingClientRect();
-        });
-        return address.right + 8 > question.left && address.bottom > question.top ? [row.textContent] : [];
-      }),
-    );
-    expect(touching, `${width} px`).toEqual([]);
+    expect(await touching(page.locator(".card-sheet .ends:has(a)")), `${width} px`).toEqual([]);
   }
 });
 

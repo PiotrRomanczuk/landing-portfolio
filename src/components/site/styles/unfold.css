@@ -7,9 +7,10 @@
 .unfolds :is(.drawing, .portrait) { view-transition-name: drawing; view-transition-class: part; }
 .unfolds :is(.ways, .axis) { view-transition-name: strip; view-transition-class: part; }
 
-/* With its back up, the card passes that side on. */
-.unfolds:has(.turn[aria-pressed="true"]) :is(.recto, .recto *) { view-transition-name: none; }
-.unfolds:has(.turn[aria-pressed="true"]) .verso { view-transition-name: picture; view-transition-class: part; }
+/* With its back up, the card passes that side on. Written without :has(): one rule with it that ends in a star makes the browser
+   restyle the whole page whenever anything in it is added or removed, so at every day the date passes. */
+.unfolds [data-back] :is(.recto, .recto h1 span, .drawing) { view-transition-name: none; }
+.unfolds [data-back] .verso { view-transition-name: picture; view-transition-class: part; }
 
 /* What was there stays under what comes, and the new text rolls over it, so nothing shines through. */
 @keyframes roll { from { clip-path: inset(0 100% 0 0); } }

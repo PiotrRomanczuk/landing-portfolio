@@ -3,7 +3,7 @@ import { entranceScript } from "@/lib/motion/entrance";
 import "../styles/leaf.css";
 import "../styles/desk.css";
 import "../styles/unfold.css";
-import { ConsentStrip } from "../consent/ConsentStrip";
+import { ConsentPart } from "../consent/ConsentPart";
 import { PersonData } from "../frame/PersonData";
 import { SitePage } from "../frame/SitePage";
 import { Talk } from "../talk/Talk";
@@ -27,11 +27,9 @@ export function CardPage({ locale }: { locale: Locale }) {
           </div>
           <Ways locale={locale} />
         </CardStage>
-        {/* The consent strip sticks to the window only within this part. */}
-        <div>
+        <ConsentPart locale={locale}>
           <CardSheet locale={locale} />
-          <ConsentStrip locale={locale} />
-        </div>
+        </ConsentPart>
         <Talk locale={locale} />
       </SitePage>
     </>

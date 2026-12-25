@@ -18,10 +18,16 @@ export function attachCard(root: HTMLElement): () => void {
 
   const listening = new AbortController();
   const { signal } = listening;
-  const turner = createTurner(turning, (isBack) => button.setAttribute("aria-pressed", String(isBack)));
+  const turner = createTurner(turning, tellSide);
   let grab: { x: number; y: number; angle: number; hasMoved: boolean } | null = null;
   let trail: { at: number; angle: number }[] = [];
   let justDragged = false;
+
+  /** For screen readers on the button, for the styles on the card (unfold.css). */
+  function tellSide(isBack: boolean) {
+    button!.setAttribute("aria-pressed", String(isBack));
+    leaf!.toggleAttribute("data-back", isBack);
+  }
 
   function lean({ clientX, clientY }: PointerEvent) {
     if (wantsStill() || isEntering(turning!)) return;
@@ -83,6 +89,6 @@ export function attachCard(root: HTMLElement): () => void {
   return () => {
     listening.abort();
     turner.stop();
-    button.setAttribute("aria-pressed", "false");
+    tellSide(false);
   };
 }

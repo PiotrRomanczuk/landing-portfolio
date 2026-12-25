@@ -10,7 +10,7 @@ html:not(.js) .talk .hint { visibility: hidden; }
 .talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, var(--room) * 0.1095, 14.375rem); }
 .talk .who { margin-bottom: 1.3em; font-size: clamp(1.125rem, 1.5vw, 1.875rem); font-weight: 600; }
 .copies { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 22px; }
-.copies div { display: flex; align-items: center; gap: 10px; }
+.copies div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
 .copies dt { font-weight: 650; }
 .copies button { min-height: 44px; padding: 0 0.4em; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 @media (hover: hover) {

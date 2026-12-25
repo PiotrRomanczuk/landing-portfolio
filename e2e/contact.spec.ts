@@ -4,6 +4,7 @@ import { UI } from "@/data/ui";
 import { stopClock } from "./helpers/clock";
 import { onDesktopOnly } from "./helpers/once";
 import { PORTFOLIO } from "./helpers/pages";
+import { touching } from "./helpers/words";
 
 /** "Let's talk": the addresses on the clipboard, the contact in the phone, and six strings to pluck. */
 const EMAIL = "p.romanczuk@gmail.com";
@@ -52,6 +53,16 @@ test("when the browser refuses the clipboard, nothing is called copied and the a
   // Looked at once: a few seconds later the button says "copy" again in any case.
   expect(await copyButton(page, UI.pl.emailLabel).textContent()).toContain(UI.pl.copy);
   expect(await page.evaluate(() => getSelection()?.toString().trim())).toBe(EMAIL);
+});
+
+test("with larger letters in a narrow window no address runs under the button that copies it", async ({ page }) => {
+  onDesktopOnly();
+  await page.goto(PORTFOLIO.pl);
+  for (const [width, letters] of [[1440, 24], [390, 16], [390, 20], [390, 24], [320, 24]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addStyleTag({ content: `html { font-size: ${letters}px }` });
+    expect(await touching(page.locator(".copies > div")), `${width} px, letters of ${letters} px`).toEqual([]);
+  }
 });
 
 test("the contact saved in a phone carries name, employer, number, e-mail and site", async ({ request }) => {
