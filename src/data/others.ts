@@ -3,71 +3,65 @@ import { ENGLISH_URL, GUITAR_URL, VECTOR_DIGITAL_URL, WA_TEXT, waHref } from "./
 import type { Both, Locale } from "./locale";
 
 export type OtherLink = { label: string; href: string };
+/** What he offers besides his work as a Product Owner: the page of it, and a ready question on WhatsApp. */
+export type Offer = { id: "vector" | "english" | "guitar"; name: string; text: string; site: OtherLink; ask: OtherLink };
+export type OtherGroup = { id: "firms" | "students"; title: string; offers: Offer[] };
 
-/** Short ways out for visitors who came for something else than a Product Owner. */
-export type OtherGroup = { id: "firms" | "students"; title: string; items: { text: string; links: OtherLink[] }[] };
+const SITES = {
+  vector: { label: "vectordigital.pl", href: VECTOR_DIGITAL_URL },
+  english: { label: "angielskizpiotrem.online", href: ENGLISH_URL },
+  guitar: { label: "gitarawarszawa.pl", href: GUITAR_URL },
+};
 
-const links = (locale: Locale, ask: { audit: string; english: string; guitar: string }) => ({
-  vector: [
-    { label: "vectordigital.pl", href: VECTOR_DIGITAL_URL },
-    { label: ask.audit, href: waHref(WA_TEXT.audit[locale]) },
-  ],
-  english: [
-    { label: "angielskizpiotrem.online", href: ENGLISH_URL },
-    { label: ask.english, href: waHref(WA_TEXT.english[locale]) },
-  ],
-  guitar: [
-    { label: "gitarawarszawa.pl", href: GUITAR_URL },
-    { label: ask.guitar, href: waHref(WA_TEXT.guitar[locale]) },
-  ],
-});
+type OfferText = { name: string; text: string; ask: string };
 
-const pl = links("pl", {
-  audit: "Napisz na WhatsApp w sprawie audytu",
-  english: "Napisz na WhatsApp w sprawie angielskiego",
-  guitar: "Napisz na WhatsApp w sprawie gitary",
-});
-const en = links("en", {
-  audit: "Ask on WhatsApp about an audit",
-  english: "Ask on WhatsApp about English",
-  guitar: "Ask on WhatsApp about guitar",
-});
-
-const TEXT: Both<{ label: string; firms: string; vector: string; students: string; english: string; guitar: string }> = tidy({
+const TEXT: Both<{ label: string; firms: string; students: string } & Record<Offer["id"], OfferText>> = tidy({
   pl: {
     label: "Dla innych gości",
     firms: "Dla firm",
-    vector: "Vector Digital: automatyzacja procesów i AI dla małych firm. Audyty i wdrożenia na zamówienie.",
     students: "Dla uczniów",
-    english: "Angielski: lekcje 1:1 online. Mam certyfikat TEFL.",
-    guitar: "Gitara: lekcje indywidualne w Warszawie, na Pradze-Północ.",
+    vector: {
+      name: "Vector Digital",
+      text: "Automatyzacja procesów i AI dla małych firm. Audyty i wdrożenia na zamówienie.",
+      ask: "Napisz na WhatsApp w sprawie audytu",
+    },
+    english: { name: "Angielski", text: "Lekcje 1:1 online. Mam certyfikat TEFL.", ask: "Napisz na WhatsApp w sprawie angielskiego" },
+    guitar: { name: "Gitara", text: "Lekcje indywidualne w Warszawie, na Pradze-Północ.", ask: "Napisz na WhatsApp w sprawie gitary" },
   },
   en: {
     label: "For other visitors",
     firms: "For companies",
-    vector: "Vector Digital: process automation and AI for small companies. Audits and implementations on request.",
     students: "For students",
-    english: "English: 1:1 lessons online. I hold a TEFL certificate. The site is in Polish.",
-    guitar: "Guitar: one-to-one lessons in Warsaw, Praga-Północ. The site is in Polish.",
+    vector: {
+      name: "Vector Digital",
+      text: "Process automation and AI for small companies. Audits and implementations on request.",
+      ask: "Ask on WhatsApp about an audit",
+    },
+    english: {
+      name: "English",
+      text: "1:1 lessons online. I hold a TEFL certificate. The site is in Polish.",
+      ask: "Ask on WhatsApp about English",
+    },
+    guitar: { name: "Guitar", text: "One-to-one lessons in Warsaw, Praga-Północ. The site is in Polish.", ask: "Ask on WhatsApp about guitar" },
   },
 });
 
-const groups = (locale: Locale, link: ReturnType<typeof links>): OtherGroup[] => {
-  const text = TEXT[locale];
-  return [
-    { id: "firms", title: text.firms, items: [{ text: text.vector, links: link.vector }] },
-    {
-      id: "students",
-      title: text.students,
-      items: [
-        { text: text.english, links: link.english },
-        { text: text.guitar, links: link.guitar },
-      ],
-    },
-  ];
+function offer(locale: Locale, id: Offer["id"]): Offer {
+  const { name, text, ask } = TEXT[locale][id];
+  const topic = id === "vector" ? "audit" : id;
+  return { id, name, text, site: SITES[id], ask: { label: ask, href: waHref(WA_TEXT[topic][locale]) } };
+}
+
+const others = (locale: Locale): { label: string; groups: OtherGroup[] } => {
+  const { label, firms, students } = TEXT[locale];
+  return {
+    label,
+    groups: [
+      { id: "firms", title: firms, offers: [offer(locale, "vector")] },
+      { id: "students", title: students, offers: [offer(locale, "english"), offer(locale, "guitar")] },
+    ],
+  };
 };
 
-export const OTHERS: Both<{ label: string; groups: OtherGroup[] }> = {
-  pl: { label: TEXT.pl.label, groups: groups("pl", pl) },
-  en: { label: TEXT.en.label, groups: groups("en", en) },
-};
+/** Short ways out for visitors who came for something else than a Product Owner. */
+export const OTHERS: Both<ReturnType<typeof others>> = { pl: others("pl"), en: others("en") };

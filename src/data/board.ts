@@ -16,7 +16,7 @@ export type BoardCard = {
   from?: string;
   to?: string;
   today?: Column;
-  /** Where the card leads: the page of IMS, or a section of the home page. */
+  /** Where the card leads: the page of IMS, or a section of the portfolio. */
   link?: "ims" | "strummy" | "firms" | "students";
 };
 

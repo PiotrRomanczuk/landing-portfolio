@@ -1,4 +1,4 @@
-import { hasArrived, pull } from "./spring";
+import { hasArrived, pull } from "@/lib/motion/spring";
 
 type Piece = { el: HTMLElement; isSheet: boolean; height: number; y: number; speed: number };
 

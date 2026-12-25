@@ -32,6 +32,10 @@
   .foot > button:hover { background: var(--ink); color: var(--yellow); }
 }
 
+/* Wide enough for a finger: "CV" is not. */
+@media (pointer: coarse) {
+  .top nav a { justify-content: center; min-width: 44px; }
+}
 @media (max-width: 860px) {
   .top { gap: 4px; }
   .top nav { gap: 0; margin-inline: auto 0; font-size: 16px; }
@@ -47,7 +51,7 @@
   .top, .foot, .skip { display: none !important; }
 }
 
-/* The way back from a page to the home page. Relative, because the tall letters of the heading below reach up into it and
+/* The way back from a page to the one above it. Relative, because the tall letters of the heading below reach up into it and
    would take the taps. */
 .back { display: inline-block; position: relative; padding: 12px 0; font-weight: 650; }
 @media (hover: hover) {

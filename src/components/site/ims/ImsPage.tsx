@@ -7,12 +7,12 @@ import { SitePage } from "../frame/SitePage";
 /** What is known about IMS, and nothing more: the rest waits for Iliard's consent. */
 export function ImsPage({ locale }: { locale: Locale }) {
   const { title, lead, scope, chapters, log, talk } = IMS[locale];
-  const home = PATHS.home[locale];
+  const portfolio = PATHS.portfolio[locale];
   return (
     <SitePage locale={locale} page="ims">
       <section className="band-top">
-        <a className="back" href={home}>
-          {UI[locale].back}
+        <a className="back" href={portfolio}>
+          {UI[locale].toPortfolio}
         </a>
         <h1>{title}</h1>
         <p className="big">{lead}</p>
@@ -38,10 +38,10 @@ export function ImsPage({ locale }: { locale: Locale }) {
             ))}
             {index === chapters.length - 1 ? (
               <div className="actions">
-                <a className="btn solid" href={`${home}#${ANCHORS.decisions[locale]}`}>
+                <a className="btn solid" href={`${portfolio}#${ANCHORS.decisions[locale]}`}>
                   {log}
                 </a>
-                <a className="btn" href={`${home}#${ANCHORS.contact[locale]}`}>
+                <a className="btn" href={`${portfolio}#${ANCHORS.contact[locale]}`}>
                   {talk}
                 </a>
               </div>

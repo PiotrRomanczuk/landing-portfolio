@@ -1,6 +1,6 @@
 import type { Mode, MovingCard } from "./cards";
 import { createGround } from "./ground";
-import { hasArrived, pull } from "./spring";
+import { hasArrived, pull } from "@/lib/motion/spring";
 
 const SCALE_DRAG = 23;
 /** Each next title takes off this many seconds later. A stack closes up at once, or its rows would run into each other. */

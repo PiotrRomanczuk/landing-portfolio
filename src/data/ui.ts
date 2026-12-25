@@ -17,7 +17,9 @@ export type UiCopy = {
   copied: string;
   emailLabel: string;
   phoneLabel: string;
+  /** From a page to the one above it. */
   back: string;
+  toPortfolio: string;
   /** On the page for a wrong address. */
   lost: string;
   footer: { city: string; cookies: string };
@@ -39,6 +41,7 @@ export const UI: Both<UiCopy> = tidy({
     emailLabel: "E-mail",
     phoneLabel: "Telefon",
     back: "Wróć na stronę główną",
+    toPortfolio: "Wróć do portfolio",
     lost: "Tej strony nie ma ani za mną, ani teraz, ani w planach.",
     footer: { city: "Warszawa", cookies: "Ustawienia cookies" },
   },
@@ -57,6 +60,7 @@ export const UI: Both<UiCopy> = tidy({
     emailLabel: "E-mail",
     phoneLabel: "Phone",
     back: "Back to the home page",
+    toPortfolio: "Back to the portfolio",
     lost: "This page isn't done, in progress or planned.",
     footer: { city: "Warsaw", cookies: "Cookie settings" },
   },

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { HERO } from "@/data/hero";
+import { CARD } from "@/data/card";
 
 /** Lets the site be kept on a phone's home screen. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Piotr Romańczuk",
     short_name: "Romańczuk",
-    description: HERO.pl.description,
+    description: CARD.pl.description,
     start_url: "/",
     display: "standalone",
     background_color: "#ffd500",

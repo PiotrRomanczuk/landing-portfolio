@@ -1,12 +1,9 @@
-import { HomePage } from "@/components/site/home/HomePage";
-import { HERO } from "@/data/hero";
+import { CardPage } from "@/components/site/card/CardPage";
+import { CARD } from "@/data/card";
 import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata = pageMetadata("pl", "home", HERO.pl);
+export const metadata = pageMetadata("pl", "card", CARD.pl);
 
-/** The board opens on today's date, so the page is made again every hour. */
-export const revalidate = 3600;
-
-export default function HomePl() {
-  return <HomePage locale="pl" />;
+export default function CardPl() {
+  return <CardPage locale="pl" />;
 }

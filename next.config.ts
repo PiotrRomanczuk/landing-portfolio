@@ -11,8 +11,7 @@ const nextConfig: NextConfig = {
       // Temporary (307) so the target can switch to the VD blog later. Posts stay in Sanity as an archive.
       { source: "/blog", destination: "/", permanent: false },
       { source: "/blog/:path*", destination: "/", permanent: false },
-      // 2026-12-25: one site instead of a card, a portfolio and four CVs. Temporary (307) while the old code is still here.
-      { source: "/portfolio", destination: "/en", permanent: false },
+      // 2026-12-25: one CV in two languages instead of four. Temporary (307) while the old code is still here.
       { source: "/cv/:variant", destination: "/en/cv", permanent: false },
       {
         source: "/:path*",

@@ -9,7 +9,7 @@ export const HERO: Both<HeroCopy> = tidy({
     lead: "Wdrażam od podstaw IMS: wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR.",
     more: "Ustalam, co warto zbudować. Potrafię to też zbudować i utrzymać.",
     portrait: "Rysowany portret Piotra: ogolona głowa, broda, okulary, koszula w czerwoną kratę",
-    title: "Piotr Romańczuk, Product Owner",
+    title: "Portfolio",
     description:
       "Product Owner w Iliard, Warszawa. Wdrażam od podstaw IMS, wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Zobacz, co robię teraz, co będzie dalej i co odłożyłem.",
   },
@@ -18,7 +18,7 @@ export const HERO: Both<HeroCopy> = tidy({
     lead: "I'm delivering IMS from the ground up: the company's internal system for managing timesheets, invoices and HR.",
     more: "I work out what is worth building. I can also build it and keep it running.",
     portrait: "Drawn portrait of Piotr: shaved head, beard, glasses, red plaid shirt",
-    title: "Piotr Romańczuk, Product Owner",
+    title: "Portfolio",
     description:
       "Product Owner at Iliard, Warsaw. I'm delivering IMS from the ground up: the company's internal system for timesheets, invoices and HR. See what I'm doing now, what comes next and what I put off.",
   },

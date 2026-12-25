@@ -1,22 +1,23 @@
 import type { Locale } from "@/data/locale";
 import { todayInWarsaw } from "@/lib/board/time";
-import { ENTRANCE_SCRIPT } from "@/lib/motion/entrance";
+import { entranceScript } from "@/lib/motion/entrance";
 import { Board } from "../board/Board";
 import { ConsentStrip } from "../consent/ConsentStrip";
+import { PersonData } from "../frame/PersonData";
 import { SitePage } from "../frame/SitePage";
 import { Strummy } from "../strummy/Strummy";
 import { Talk } from "../talk/Talk";
 import { DecisionLog } from "./DecisionLog";
 import { Hero } from "./Hero";
 import { Others } from "./Others";
-import { PersonData } from "./PersonData";
+import "../styles/unfold.css";
 
-export function HomePage({ locale }: { locale: Locale }) {
+export function PortfolioPage({ locale }: { locale: Locale }) {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: ENTRANCE_SCRIPT }} />
+      <script dangerouslySetInnerHTML={{ __html: entranceScript({ hasDate: true }) }} />
       <PersonData />
-      <SitePage locale={locale} page="home">
+      <SitePage locale={locale} page="portfolio">
         <Hero locale={locale} />
         <Board locale={locale} today={todayInWarsaw()} />
         {/* The consent strip sticks to the window only within this part. */}

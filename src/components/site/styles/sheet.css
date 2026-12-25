@@ -1,0 +1,81 @@
+/* The sheet of the other cards, 90 x 50 like the large one, each between its crop marks (.cut, see desk.css). */
+.card-sheet { padding: clamp(64px, 8vw, 170px) var(--gutter) clamp(70px, 8vw, 150px); }
+.card-sheet h2 { margin-left: -0.04em; font-size: clamp(2.25rem, 5.1vw, 7rem); }
+.card-sheet .big { margin: 0.5em 0 0; font-size: clamp(1.375rem, 2.3vw, 2.875rem); font-weight: 500; line-height: 1.25; }
+.card-sheet ul { --between: clamp(44px, 4vw, 84px); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--between); margin-top: calc(var(--between) + 10px); }
+
+/* Black, yellow and white in turn. White on a white desk is known by its line. */
+.card-sheet li {
+  --gap: 7px;
+  --len: 14px;
+  --ground: var(--yellow);
+  --roll: var(--ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 90 / 50;
+  padding: clamp(16px, 1.5vw, 32px);
+  background: linear-gradient(var(--roll), var(--roll)) 0 0 / 0 100% no-repeat var(--ground);
+}
+.card-sheet li:nth-child(5n + 1) { --ground: var(--ink); --roll: var(--yellow); color: var(--yellow); }
+.card-sheet li:nth-child(2n + 3):nth-child(-n + 5) { --ground: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
+.card-sheet .who { font-weight: 600; line-height: 1.2; }
+.card-sheet h3 { margin: 0.16em 0 0.3em -0.04em; font: 400 clamp(1.75rem, 2.5vw, 3.375rem) / 1 var(--wide); letter-spacing: -0.03em; }
+.card-sheet h3 + p { font-size: clamp(1rem, 1.15vw, 1.4375rem); line-height: 1.32; }
+.card-sheet .ends { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }
+.card-sheet .ends span { font: 400 clamp(1.3125rem, 1.75vw, 2.375rem) / 1 var(--narrow); }
+
+/* The name is the link, and it covers the whole card. The question on WhatsApp lies above it. */
+.card-sheet h3 a { background: none; color: inherit; text-decoration: none; }
+.card-sheet h3 a::after { content: ""; position: absolute; inset: 0; }
+.card-sheet .ends a { position: relative; z-index: 1; margin: -13px -8px; padding: 13px 8px; font-weight: 600; }
+.card-sheet h3 a:focus-visible { outline: none; box-shadow: none; }
+.card-sheet h3 a:focus-visible::after { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* Under the mouse the ink rolls over the card. */
+@media (hover: hover) {
+  .card-sheet li { transition: background-size 0.32s cubic-bezier(0.7, 0, 0.2, 1), color 0.32s; }
+  .card-sheet li:hover { background-size: 100% 100%; color: var(--ground); }
+  .card-sheet li:nth-child(2n + 3):nth-child(-n + 5):hover { color: var(--yellow); }
+  .card-sheet .ends a:hover { background: none; color: inherit; text-decoration-thickness: 4px; }
+}
+
+/* Themes of high contrast set the colours themselves: the ink must not roll over their letters. */
+@media (forced-colors: active) {
+  .card-sheet li { border: 3px solid CanvasText; background-image: none; }
+}
+
+@media (max-width: 1080px) {
+  .card-sheet ul { grid-template-columns: repeat(2, 1fr); }
+  .card-sheet h3 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+}
+@media (max-width: 620px) {
+  .card-sheet ul { grid-template-columns: 1fr; }
+}
+
+/* It comes from the press in one piece and is cut on the way up the window. Browsers that cannot tie a movement to scrolling
+   show it cut. */
+@supports (animation-timeline: view()) {
+  @keyframes cut { from { translate: var(--x, 0) var(--y, 0); } }
+  @keyframes marks { from, 70% { opacity: 0; } }
+  .card-sheet ul { view-timeline: --sheet; }
+  .card-sheet li { animation: cut ease-in-out both; }
+  .card-sheet li::before { animation: marks linear both; }
+  .card-sheet li, .card-sheet li::before { animation-timeline: --sheet; animation-range: entry 70% cover 52%; }
+  @media (min-width: 1081px) {
+    .card-sheet li:nth-child(3n + 1) { --x: var(--between); }
+    .card-sheet li:nth-child(3n) { --x: calc(var(--between) * -1); }
+    .card-sheet li:nth-child(n + 4) { --y: calc(var(--between) * -1); }
+  }
+  @media (min-width: 621px) and (max-width: 1080px) {
+    .card-sheet li:nth-child(odd) { --x: calc(var(--between) / 2); }
+    .card-sheet li:nth-child(even) { --x: calc(var(--between) / -2); }
+    .card-sheet li:nth-child(n + 3) { --y: calc(var(--between) * -1); }
+    .card-sheet li:nth-child(n + 5) { --y: calc(var(--between) * -2); }
+  }
+  /* One under another, each card is cut off the one above it. */
+  @media (max-width: 620px) {
+    .card-sheet li + li { --y: calc(var(--between) * -1); }
+    .card-sheet li, .card-sheet li::before { animation-timeline: view(); animation-range: entry 30% entry 110%; }
+  }
+}

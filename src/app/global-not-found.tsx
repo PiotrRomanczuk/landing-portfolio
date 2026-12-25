@@ -23,10 +23,10 @@ export default function NotFound() {
         </ul>
         <h1>404</h1>
         <p>
-          {UI.pl.lost} <a href={PATHS.home.pl}>{UI.pl.back}</a>
+          {UI.pl.lost} <a href={PATHS.card.pl}>{UI.pl.back}</a>
         </p>
         <p lang="en">
-          {UI.en.lost} <a href={PATHS.home.en}>{UI.en.back}</a>
+          {UI.en.lost} <a href={PATHS.card.en}>{UI.en.back}</a>
         </p>
       </main>
     </SiteDocument>

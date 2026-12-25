@@ -12,7 +12,7 @@ export type ImsCopy = {
   /** One bar over three areas: the whole product has one owner. */
   scope: { label: string; owner: string; who: string; whole: string; areas: string[] };
   chapters: { title: string; text: string[] }[];
-  /** The two buttons that close the page: the decision log on the home page, and the contact. */
+  /** The two buttons that close the page: the decision log of the portfolio, and its contact. */
   log: string;
   talk: string;
 };

@@ -15,7 +15,7 @@ export function CvPage({ locale }: { locale: Locale }) {
     <SitePage locale={locale} page="cv">
       <div className="cv">
         <div className="cv-bar">
-          <a className="back" href={PATHS.home[locale]}>
+          <a className="back" href={PATHS.card[locale]}>
             {ui.back}
           </a>
           <div className="actions">

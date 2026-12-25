@@ -1,0 +1,31 @@
+/* The card is the first screen of the portfolio in small, and its strip lies where the date axis does. Going from one to the other,
+   the card grows into that screen or shrinks back: "unfolds" is set on both pages for that moment (SiteDocument.tsx). The name
+   and the drawing are the same on both, so they go to their new places by themselves. */
+.unfolds :is(.recto, .hero) { view-transition-name: picture; view-transition-class: part; }
+.unfolds :is(.recto, .hero) h1 span { width: fit-content; view-transition-name: given-name; view-transition-class: part; }
+.unfolds :is(.recto, .hero) h1 span + span { view-transition-name: family-name; }
+.unfolds :is(.drawing, .portrait) { view-transition-name: drawing; view-transition-class: part; }
+.unfolds :is(.ways, .axis) { view-transition-name: strip; view-transition-class: part; }
+
+/* With its back up, the card passes that side on. */
+.unfolds:has(.turn[aria-pressed="true"]) :is(.recto, .recto *) { view-transition-name: none; }
+.unfolds:has(.turn[aria-pressed="true"]) .verso { view-transition-name: picture; view-transition-class: part; }
+
+/* What was there stays under what comes, and the new text rolls over it, so nothing shines through. */
+@keyframes roll { from { clip-path: inset(0 100% 0 0); } }
+@keyframes wipe { to { clip-path: inset(0 0 0 100%); } }
+::view-transition-group(.part) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-old(.part), ::view-transition-new(.part) { height: 100%; animation: none; object-fit: cover; object-position: 0 0; }
+::view-transition-new(picture), ::view-transition-new(strip) { animation: roll 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+/* What has no counterpart, because the back of the card is up, comes and goes in the same way. */
+::view-transition-new(.part):only-child { animation: roll 0.5s cubic-bezier(0.7, 0, 0.2, 1) both; }
+::view-transition-old(.part):only-child { animation: wipe 0.5s cubic-bezier(0.7, 0, 0.2, 1) both; }
+/* The two drawings are cut off at different places on the right, so they agree in height and at the left edge. */
+::view-transition-image-pair(drawing) { overflow: clip; }
+::view-transition-old(drawing), ::view-transition-new(drawing) { width: auto; max-width: none; object-fit: fill; }
+/* Held upright, the card cuts off the left shoulder as well, and the portfolio does not. */
+@media (max-aspect-ratio: 1/1) {
+  @keyframes whole { from { clip-path: inset(0 0 0 22.2%); } to { clip-path: inset(0); } }
+  ::view-transition-image-pair(drawing) { animation: whole 0.5s cubic-bezier(0.7, 0, 0.2, 1) both; }
+  :root:has(.recto)::view-transition-image-pair(drawing) { animation-direction: reverse; }
+}
