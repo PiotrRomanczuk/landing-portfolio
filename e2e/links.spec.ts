@@ -2,13 +2,14 @@ import { expect, test } from "@playwright/test";
 import { WA_TEXT } from "@/data/contact";
 import { OTHERS } from "@/data/others";
 import { onDesktopOnly } from "./helpers/once";
-import { ALL_PAGES, HOME, LOST } from "./helpers/pages";
+import { ALL_PAGES, LOST, PORTFOLIO } from "./helpers/pages";
 
 /** No link leads nowhere, and links out of the site go to the owner's own addresses. */
 test.beforeEach(onDesktopOnly);
 
 const OUTSIDE = [
   "https://romanczuk.online",
+  "https://romanczuk.online/en",
   "https://strummy.online",
   "https://github.com/PiotrRomanczuk",
   "https://github.com/PiotrRomanczuk/strummy",
@@ -44,7 +45,7 @@ test("every link on every page leads somewhere", async ({ page, request }) => {
   expect(targets.size).toBeGreaterThan(20);
 });
 
-for (const [path, locale] of [[HOME.pl, "pl"], [HOME.en, "en"]] as const) {
+for (const [path, locale] of [[PORTFOLIO.pl, "pl"], [PORTFOLIO.en, "en"]] as const) {
   test(`firms and students find their own sites and a message ready to send (${locale})`, async ({ page }) => {
     await page.goto(path);
     const others = page.getByRole("complementary", { name: OTHERS[locale].label });

@@ -3,7 +3,7 @@ import type { Locale } from "@/data/locale";
 import { formatAt } from "@/lib/board/time";
 import { handle } from "./helpers/board";
 import { onDesktopOnly } from "./helpers/once";
-import { ALL_PAGES, HOME, LOST, openDetails } from "./helpers/pages";
+import { ALL_PAGES, LOST, openDetails, PORTFOLIO } from "./helpers/pages";
 
 /** Can it be read and tapped? On every page; the desktop project tries the wide windows, the mobile one the narrow ones. */
 const widths = () => (test.info().project.name === "desktop" ? [1024, 1440, 1940] : [360, 390, 768]);
@@ -61,13 +61,10 @@ test("every page can be read: nothing sticks out of the window, nothing is under
   }
 });
 
-/**
- * Written into the handle one after another, so the test says the same on any day it runs. The year is 2027 and not a later one:
- * from 2028 on the widest dates are up to 3 px too wide in a window of 1024 px. Raise it once the handle has room for them.
- */
-const datesOf2027 = (locale: Locale) => Array.from({ length: 365 }, (_, day) => formatAt(new Date(Date.UTC(2027, 0, 1 + day)).toISOString().slice(0, 10), locale));
+/** Written into the handle one after another, so the test says the same on any day it runs. In this font no year until 2039 is wider than 2030. */
+const datesOf2030 = (locale: Locale) => Array.from({ length: 365 }, (_, day) => formatAt(new Date(Date.UTC(2030, 0, 1 + day)).toISOString().slice(0, 10), locale));
 
-for (const [path, locale] of [[HOME.pl, "pl"], [HOME.en, "en"]] as const) {
+for (const [path, locale] of [[PORTFOLIO.pl, "pl"], [PORTFOLIO.en, "en"]] as const) {
   test(`every date of a year fits into its black handle (${locale})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const width of widths()) {
@@ -85,7 +82,7 @@ for (const [path, locale] of [[HOME.pl, "pl"], [HOME.en, "en"]] as const) {
           return { text, room: (isBeside ? grip.left : slider.getBoundingClientRect().right) - right };
         });
         return rooms.sort((a, b) => a.room - b.room);
-      }, datesOf2027(locale));
+      }, datesOf2030(locale));
       expect.soft(widest.room, `room after "${widest.text}" at ${width} px`).toBeGreaterThanOrEqual(0);
     }
   });

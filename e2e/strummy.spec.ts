@@ -4,7 +4,7 @@ import { STRUMMY, STRUMMY_PARTS, type StrummyPart } from "@/data/strummy";
 import { expectAlive } from "./helpers/board";
 import { stopClock } from "./helpers/clock";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME } from "./helpers/pages";
+import { PORTFOLIO } from "./helpers/pages";
 
 /** The owner's product, part by part: a list, and the real screen of the chosen part. */
 const section = (page: Page) => page.getByRole("region", { name: "Strummy", exact: true });
@@ -14,7 +14,7 @@ const part = (id: string) => STRUMMY_PARTS.find((one) => one.id === id)!;
 
 /** On a phone the picture stands above the list, and both fit on one screen when the end of the list is at its bottom. */
 async function openStrummy(page: Page, locale: Locale = "pl") {
-  await page.goto(HOME[locale]);
+  await page.goto(PORTFOLIO[locale]);
   await expectAlive(page, locale);
   await section(page).getByRole("button").last().evaluate((last) => last.scrollIntoView({ block: "end", behavior: "instant" }));
 }
@@ -123,8 +123,17 @@ test("a mouse that rests on a part opens it, one that only crosses the list does
   expect(await page.evaluate(() => (window as unknown as { marked: string[] }).marked)).toEqual([STRUMMY.pl.parts.songs.name]);
 });
 
+test("a click opens the part it falls on, also when the picture begins above the window", async ({ page }) => {
+  onDesktopOnly();
+  await page.setViewportSize({ width: 1440, height: 780 });
+  await openStrummy(page);
+  await button(page, STRUMMY_PARTS[0]).evaluate((first) => scrollBy({ top: first.getBoundingClientRect().top - 40, behavior: "instant" }));
+  await press(page, part("lesson"));
+  await expectPart(page, part("lesson"));
+});
+
 test("the links lead to the app and to its code", async ({ page }) => {
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expect(section(page).getByRole("link", { name: "strummy.online" })).toHaveAttribute("href", "https://strummy.online");
   await expect(section(page).getByRole("link", { name: STRUMMY.pl.repo })).toHaveAttribute("href", "https://github.com/PiotrRomanczuk/strummy");
 });

@@ -4,7 +4,7 @@ import { BOARD } from "@/data/board-copy";
 import { ANCHORS, type Locale } from "@/data/locale";
 import type { Layout } from "@/lib/board/layout";
 import { formatAt } from "@/lib/board/time";
-import { HOME } from "./pages";
+import { PORTFOLIO } from "./pages";
 
 /**
  * Where every card stands on every marked day: "done | now | next | later", each column from the top. Written down by hand on
@@ -50,7 +50,7 @@ export const isOnItsWay = (page: Page) =>
 
 /** Opens the page at the board. Whoever comes straight to a section gets no entrance, so the date rests from the start. */
 export async function openBoard(page: Page, locale: Locale = "pl") {
-  await page.goto(`${HOME[locale]}#${ANCHORS.board[locale]}`);
+  await page.goto(`${PORTFOLIO[locale]}#${ANCHORS.board[locale]}`);
   await expectAlive(page, locale);
   await expect.poll(() => board(page, locale).evaluate((section) => Math.abs(section.getBoundingClientRect().top))).toBeLessThan(1);
 }

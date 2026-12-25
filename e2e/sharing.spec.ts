@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { onDesktopOnly } from "./helpers/once";
-import { ALL_PAGES, LOST, PAGES, SITE } from "./helpers/pages";
+import { ALL_PAGES, CARD, LOST, PAGES, PORTFOLIO, SITE } from "./helpers/pages";
 
 /** The site seen from outside: in a shared link, in a search engine, on the home screen of a phone. */
 test.beforeEach(onDesktopOnly);
@@ -63,7 +63,7 @@ test("a wrong address stays out of search engines", async ({ page }) => {
   await expect(page.locator("meta[name=robots]:not([content*=noindex])")).toHaveCount(0);
 });
 
-for (const path of ["/", "/en"]) {
+for (const path of [...Object.values(CARD), ...Object.values(PORTFOLIO)]) {
   test(`search engines read who he is on ${path}`, async ({ page }) => {
     await page.goto(path);
     const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);

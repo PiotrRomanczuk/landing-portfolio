@@ -1,16 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 import { BOARD } from "@/data/board-copy";
+import { CARD } from "@/data/card";
 import { CV } from "@/data/cv";
 import { LOG } from "@/data/decisions";
 import { HERO } from "@/data/hero";
 import { IMS } from "@/data/ims";
 import type { Locale } from "@/data/locale";
 import { OTHERS } from "@/data/others";
+import { SHEET } from "@/data/sheet";
 import { STRUMMY } from "@/data/strummy";
 import { TALK } from "@/data/talk";
 import { board, dateInWarsaw, DAYS, expectAlive, handle, mark, readBoard } from "./helpers/board";
 import { stopClock } from "./helpers/clock";
-import { ALL_PAGES, HOME } from "./helpers/pages";
+import { ALL_PAGES, PORTFOLIO } from "./helpers/pages";
 
 /** Nothing depends on scripts or on movement: every sentence can be read, and nothing moves for those who asked for calm. */
 
@@ -22,13 +24,20 @@ const sentences = (copy: unknown): string[] =>
 function whatIsWritten(path: string, locale: Locale): string[] {
   if (path.endsWith("cv")) return sentences({ ...CV[locale], title: undefined });
   if (path.endsWith("ims")) return sentences({ ...IMS[locale], scope: { ...IMS[locale].scope, label: undefined } });
+  const talk = [TALK[locale].title, TALK[locale].who];
+  if (!path.endsWith("portfolio")) {
+    const { role, place, back, ways } = CARD[locale];
+    const { title, intro, cards } = SHEET[locale];
+    const links = [ways.whatsapp, ways.call, ways.email, ways.save, ways.portfolio].map(({ name }) => name);
+    return sentences([role, place, back, links, title, intro, cards.map(({ who, name, text, address }) => [who, name, text, address]), talk]);
+  }
   const { title, cards } = BOARD[locale];
   const { parts, about, repo, source, statuses } = STRUMMY[locale];
   return sentences([
     { role: HERO[locale].role, lead: HERO[locale].lead },
     [title, Object.values(cards).map((card) => card.title), cards.ims.body, cards.strummy.body],
     [about, repo, source, statuses, Object.values(parts).map((part) => part.name)],
-    [LOG[locale], OTHERS[locale].groups, TALK[locale].title, TALK[locale].who],
+    [LOG[locale], OTHERS[locale].groups, talk],
   ]);
 }
 
@@ -45,8 +54,11 @@ async function expectEverySentence(page: Page, path: string, locale: Locale) {
   expect(missing, `not to be read on ${path}`).toEqual([]);
 }
 
-/** Names of the animations that run at this moment. */
-const running = (page: Page) => page.evaluate(() => document.getAnimations().map((animation) => (animation as CSSAnimation).animationName ?? "transition"));
+/** Names of the animations that run at this moment. What only follows the scrolling (the sheet of cards) rests as soon as the page does. */
+const running = (page: Page) =>
+  page.evaluate(() =>
+    document.getAnimations().flatMap((animation) => (animation.timeline instanceof DocumentTimeline ? [(animation as CSSAnimation).animationName ?? "transition"] : [])),
+  );
 
 test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
@@ -62,7 +74,7 @@ test.describe("without scripts", () => {
   test("the board shows today and the links work", async ({ page }) => {
     // Without scripts Playwright cannot try a click again, so the pages must not slide in: that is what this switches off.
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(HOME.pl);
+    await page.goto(PORTFOLIO.pl);
     await expect(handle(page)).toContainText(dateInWarsaw("pl"));
     await expect(page.getByRole("button", { name: BOARD.pl.play })).toBeHidden();
     await board(page).getByRole("link", { name: BOARD.pl.cards.ims.link }).click();
@@ -103,7 +115,7 @@ test.describe("with reduced motion", () => {
   }
 
   test("the board and the parts of Strummy change at once, without a movement", async ({ page }) => {
-    await page.goto(HOME.pl);
+    await page.goto(PORTFOLIO.pl);
     await expectAlive(page);
     await mark(page, 0).click();
     // Looked at once, right after the click, and already done.
@@ -117,11 +129,11 @@ test.describe("with reduced motion", () => {
 test("a page whose scripts never arrive still shows every sentence and today's date", async ({ page }) => {
   await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
   await stopClock(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   // The date waits on 2015 for the entrance. When nobody comes to move it, it gives up waiting.
   const today = handle(page).getByText(dateInWarsaw("pl"));
   await expect(today).toBeHidden();
   await page.clock.runFor(4000);
   await expect(today).toBeVisible();
-  await expectEverySentence(page, HOME.pl, "pl");
+  await expectEverySentence(page, PORTFOLIO.pl, "pl");
 });

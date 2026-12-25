@@ -3,7 +3,7 @@ import { COOKIES } from "@/data/cookies";
 import { UI } from "@/data/ui";
 import { expectAlive } from "./helpers/board";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME } from "./helpers/pages";
+import { PORTFOLIO } from "./helpers/pages";
 
 /**
  * Visits are counted only after a yes. The question exists only on a build with NEXT_PUBLIC_GA_ID, so in CI (without it) the
@@ -22,7 +22,7 @@ async function openWatched(page: Page) {
     asked.push(route.request().url());
     return route.fulfill({ contentType: "text/javascript", body: "" });
   });
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expectAlive(page);
   return asked;
 }

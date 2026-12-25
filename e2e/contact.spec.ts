@@ -3,7 +3,7 @@ import { TALK } from "@/data/talk";
 import { UI } from "@/data/ui";
 import { stopClock } from "./helpers/clock";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME } from "./helpers/pages";
+import { PORTFOLIO } from "./helpers/pages";
 
 /** "Let's talk": the addresses on the clipboard, the contact in the phone, and six strings to pluck. */
 const EMAIL = "p.romanczuk@gmail.com";
@@ -13,7 +13,7 @@ const talk = (page: Page) => page.getByRole("region", { name: TALK.pl.title });
 const copyButton = (page: Page, what: string) => talk(page).getByRole("button", { name: what });
 
 test("the end of the page repeats the ways to get in touch", async ({ page }) => {
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   for (const [name, href] of [[UI.pl.whatsapp, /^https:\/\/wa\.me\/48513602768\?text=./], [UI.pl.email, `mailto:${EMAIL}`], [UI.pl.cv, "/Romanczuk_Piotr_CV_PL.pdf"]] as const) {
     await expect(talk(page).getByRole("link", { name })).toHaveAttribute("href", href);
   }
@@ -24,7 +24,7 @@ test("the end of the page repeats the ways to get in touch", async ({ page }) =>
 test("copy puts the address and the number on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await stopClock(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   for (const [what, value] of [[UI.pl.emailLabel, EMAIL], [UI.pl.phoneLabel, PHONE]] as const) {
     // Two such buttons stand side by side, so the name of each says what it copies.
     await expect(copyButton(page, what)).toHaveAccessibleName(`${UI.pl.copy} ${what}`);
@@ -46,7 +46,7 @@ test("when the browser refuses the clipboard, nothing is called copied and the a
       return refused;
     };
   });
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await copyButton(page, UI.pl.emailLabel).click();
   await page.waitForFunction(() => "wasRefused" in window);
   // Looked at once: a few seconds later the button says "copy" again in any case.
@@ -71,7 +71,7 @@ const strings = (page: Page) => page.locator("svg.strings");
 /** Writes down which strings leave their straight line. */
 async function openStrings(page: Page) {
   await stopClock(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await strings(page).evaluate((drawing) => {
     const rung = new Set<number>();
     Object.assign(window, { rung });

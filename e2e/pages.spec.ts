@@ -1,10 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
-import { IMS } from "@/data/ims";
-import { ANCHORS } from "@/data/locale";
+import { expect, test } from "@playwright/test";
 import { UI } from "@/data/ui";
-import { expectAlive } from "./helpers/board";
 import { onDesktopOnly } from "./helpers/once";
-import { ALL_PAGES, HOME, LOST, SITE } from "./helpers/pages";
+import { ALL_PAGES, LOST, PORTFOLIO, SITE } from "./helpers/pages";
 
 /** Every address people may have: the pages, the way back from a wrong one, and where the old ones lead. */
 test("every page answers in its own language, with its title, his name and one main heading", async ({ page }) => {
@@ -32,7 +29,6 @@ test("from a wrong address there is a way back in both languages", async ({ page
 });
 
 for (const [target, sources] of [
-  ["/en", ["/portfolio"]],
   ["/en/cv", ["/cv/frontend", "/cv/fullstack"]],
   ["/", ["/blog", "/blog/any-old-post", "/blog/tag/react", "/blog/rss.xml"]],
 ] as const) {
@@ -66,43 +62,6 @@ test("the Studio still answers, and search engines are asked to leave it out", a
   }
 });
 
-/** The section stands at the top of the window, or as near to it as the end of the page allows. */
-const expectSection = (page: Page, id: string) =>
-  expect
-    .poll(() =>
-      page.evaluate((id) => {
-        const left = document.documentElement.scrollHeight - innerHeight - scrollY;
-        return Math.abs(Math.round(Math.min(document.getElementById(id)!.getBoundingClientRect().top, left)));
-      }, id),
-    )
-    .toBe(0);
-
-test("a link from another page lands on the section", async ({ page }) => {
-  for (const [from, name, locale, section] of [
-    ["/ims", IMS.pl.log, "pl", "decisions"],
-    ["/en/ims", IMS.en.talk, "en", "contact"],
-  ] as const) {
-    await page.goto(from);
-    await page.getByRole("link", { name }).click();
-    await expect(page).toHaveURL(new RegExp(`#${ANCHORS[section][locale]}$`));
-    // Only now: the board above the section grows when its scripts come.
-    await expectAlive(page, locale);
-    await expectSection(page, ANCHORS[section][locale]);
-  }
-});
-
-test("the menu leads to the sections of the home page", async ({ page }) => {
-  onDesktopOnly();
-  await page.goto(HOME.pl);
-  await expectAlive(page);
-  const { nav, mainNav } = UI.pl;
-  for (const [name, section] of [[nav.board, "board"], ["Strummy", "strummy"], [nav.decisions, "decisions"], [nav.contact, "contact"]] as const) {
-    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await page.getByRole("navigation", { name: mainNav }).getByRole("link", { name, exact: true }).click();
-    await expectSection(page, ANCHORS[section].pl);
-  }
-});
-
 test("a click while the next page is still sliding in is not lost", async ({ page }) => {
   onDesktopOnly();
   // Here one page changes into another for five seconds instead of a blink, so the click comes in the middle.
@@ -113,7 +72,7 @@ test("a click while the next page is still sliding in is not lost", async ({ pag
     addEventListener("pagereveal", ({ viewTransition }) => Object.assign(window, { isSliding: Boolean(viewTransition) }));
   });
   const inMenu = (name: string) => page.getByRole("navigation", { name: UI.pl.mainNav }).getByRole("link", { name, exact: true });
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await inMenu("IMS").click();
   await page.waitForURL("/ims");
   await page.waitForFunction(() => (window as unknown as { isSliding: boolean }).isSliding);
@@ -122,9 +81,25 @@ test("a click while the next page is still sliding in is not lost", async ({ pag
   await expect(page).toHaveURL("/cv");
 });
 
+test("a double click on the language switch does not switch back", async ({ page }) => {
+  onDesktopOnly();
+  for (const pause of [90, 180, 270]) {
+    await page.goto("/ims");
+    const { x, y, width, height } = (await page.getByRole("link", { name: UI.pl.switchTo.label, exact: true }).boundingBox())!;
+    const [left, top] = [x + width / 2, y + height / 2];
+    await page.mouse.click(left, top);
+    // The second half comes while the English page slides in, right over the link that leads back.
+    await page.waitForTimeout(pause);
+    await page.mouse.down({ clickCount: 2 });
+    await page.mouse.up({ clickCount: 2 });
+    await page.waitForTimeout(700);
+    await expect(page, `${pause} ms between the clicks`).toHaveURL("/en/ims");
+  }
+});
+
 test("with the keyboard the first link skips the menu", async ({ page }) => {
   onDesktopOnly();
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: UI.pl.skip })).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("Enter");

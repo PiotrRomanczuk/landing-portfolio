@@ -1,13 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import { UI } from "@/data/ui";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME, PAGES } from "./helpers/pages";
+import { PAGES, PORTFOLIO } from "./helpers/pages";
 
-/** The first screen: who he is and how to reach him. Name, role, phone and e-mail are written out: they never change by accident. */
+/** The first screen of the portfolio: who he is and how to reach him. Name, role, phone and e-mail are written out: they never change by accident. */
 const WHATSAPP = /^https:\/\/wa\.me\/48513602768\?text=/;
 const CV = { pl: "/Romanczuk_Piotr_CV_PL.pdf", en: "/Romanczuk_Piotr_CV.pdf" };
 
-for (const [path, locale, role] of [[HOME.pl, "pl", "Product Owner w Iliard"], [HOME.en, "en", "Product Owner at Iliard"]] as const) {
+for (const [path, locale, role] of [[PORTFOLIO.pl, "pl", "Product Owner w Iliard"], [PORTFOLIO.en, "en", "Product Owner at Iliard"]] as const) {
   const ui = UI[locale];
   /** The buttons of the first screen; the same ones stand again at the end of the page. */
   const button = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).first();
@@ -16,7 +16,7 @@ for (const [path, locale, role] of [[HOME.pl, "pl", "Product Owner w Iliard"], [
   test(`${path} opens with his name and "${role}"`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
-    await expect(page).toHaveTitle("Piotr Romańczuk, Product Owner");
+    await expect(page).toHaveTitle("Portfolio, Piotr Romańczuk");
     await expect(page.getByRole("heading", { level: 1, name: "Piotr Romańczuk", exact: true })).toBeInViewport({ ratio: 1 });
     await expect(page.getByText(role, { exact: true })).toBeInViewport({ ratio: 1 });
   });
@@ -59,7 +59,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1940, height: 125
 
     test("the first screen ends with the dates, exactly at the bottom of the window", async ({ page }) => {
       onDesktopOnly();
-      for (const path of [HOME.pl, HOME.en]) {
+      for (const path of [PORTFOLIO.pl, PORTFOLIO.en]) {
         await page.goto(path);
         const bottom = await page.locator(".axis").evaluate((axis) => Math.round(axis.getBoundingClientRect().bottom));
         expect(bottom, path).toBe(viewport.height);

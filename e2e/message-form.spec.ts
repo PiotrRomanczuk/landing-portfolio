@@ -4,7 +4,7 @@ import { TALK } from "@/data/talk";
 import { parseCardMessage } from "@/lib/card-message";
 import { expectAlive } from "./helpers/board";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME } from "./helpers/pages";
+import { PORTFOLIO } from "./helpers/pages";
 
 /** "Prefer to write here?". The answers of the server are played by the test: nothing here may reach the owner's inbox. */
 const API = "**/api/card-message";
@@ -18,7 +18,7 @@ async function openForm(page: Page, locale: Locale = "pl") {
   // Whatever the server would accept is stopped here, so a broken test cannot send it either.
   await page.route(API, (route) => (parseCardMessage(route.request().postDataJSON()).ok ? route.abort() : route.continue()));
   await page.clock.install();
-  await page.goto(HOME[locale]);
+  await page.goto(PORTFOLIO[locale]);
   await expectAlive(page, locale);
   await page.clock.fastForward(60_000);
   await page.getByText(TALK[locale].form.open).click();
@@ -122,11 +122,11 @@ test("a second click while it is being sent sends nothing more", async ({ page }
 test("a message sent before the scripts arrive does not end up in the address of the page", async ({ page, baseURL }) => {
   onDesktopOnly();
   await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await page.getByText(open).click();
   await fill(page);
   await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: "" }));
   const asked = page.waitForRequest((request) => request.isNavigationRequest());
   await send(page);
-  expect((await asked).url()).toBe(new URL(HOME.pl, baseURL).href);
+  expect((await asked).url()).toBe(new URL(PORTFOLIO.pl, baseURL).href);
 });

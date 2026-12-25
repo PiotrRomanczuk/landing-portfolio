@@ -65,6 +65,10 @@ test("other sites cannot send in his name", async ({ request }) => {
   }
 });
 
+test("there is no other way in: the form of the old portfolio is closed", async ({ request, baseURL }) => {
+  expect((await request.post("/api/contact", { data: fromBot, headers: fromHere(baseURL) })).status()).toBe(404);
+});
+
 test("only JSON is read", async ({ request, baseURL }) => {
   const headers = fromHere(baseURL);
   expect((await request.post(API, { form: { website: "spam" }, headers })).status()).toBe(415);

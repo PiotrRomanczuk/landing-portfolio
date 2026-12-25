@@ -3,7 +3,7 @@ import { BOARD } from "@/data/board-copy";
 import { LOCALES } from "@/data/locale";
 import { board, dateInWarsaw, expectDay, handle, mark, openBoard, readBoard, TODAY } from "./helpers/board";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME } from "./helpers/pages";
+import { PORTFOLIO } from "./helpers/pages";
 
 /** The board in a visitor's hands. Every expectDay also asks that no card is left moved, faded or in two columns. */
 
@@ -106,11 +106,28 @@ test("a screen reader hears the day the date has come to, and what stood under \
   onDesktopOnly();
   const { cards, columns } = BOARD.pl;
   const told = board(page).getByRole("status");
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expectDay(page, TODAY);
   await expect(told, "the entrance is not told").toBeEmpty();
   await handle(page).press("Home");
   await expect(told).toHaveText(`2015. ${columns.now}: ${cards.chef.title}.`);
   await handle(page).press("ArrowRight");
   await expect(told).toHaveText(`2020. ${columns.now}: ${cards.computers.title}.`);
+  // Pulled to the very end, the date already stands on today when it is let go.
+  await carry(page, TODAY + 0.4);
+  await page.mouse.up();
+  await expect(told).toContainText(`${dateInWarsaw("pl")}. ${columns.now}: ${cards.ims.title}`);
+});
+
+test("walking back with the keyboard, the button above the board does not end up under the axis", async ({ page }) => {
+  onDesktopOnly();
+  await openBoard(page);
+  const play = page.getByRole("button", { name: BOARD.pl.play });
+  await board(page).locator(".board a:visible").last().focus();
+  for (let press = 0; press < 12 && !(await play.evaluate((button) => button === document.activeElement)); press++) await page.keyboard.press("Shift+Tab");
+  await expect(play).toBeFocused();
+  // The page glides there.
+  await expect
+    .poll(async () => (await play.boundingBox())!.y - (await page.locator(".axis").boundingBox())!.height, { message: "from the axis to the button" })
+    .toBeGreaterThanOrEqual(0);
 });

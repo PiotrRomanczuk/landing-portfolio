@@ -4,7 +4,7 @@ import { UI } from "@/data/ui";
 import { dateInWarsaw, expectAlive, expectDay, handle, isOnItsWay, TODAY } from "./helpers/board";
 import { stopClock } from "./helpers/clock";
 import { onDesktopOnly } from "./helpers/once";
-import { HOME } from "./helpers/pages";
+import { PORTFOLIO } from "./helpers/pages";
 
 /** On the first visit the date runs from 2015 to today. Whatever happens on the way, it ends today. */
 
@@ -30,7 +30,7 @@ async function expectNoEntrance(page: Page, dates: () => Promise<string[]>) {
 
 test("on the first visit the date runs from 2015 to today", async ({ page }) => {
   const dates = await watchDates(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expectDay(page, TODAY);
   const [asSent, ...run] = await dates();
   expect([asSent, run[0], run.at(-1)]).toEqual([dateInWarsaw("pl"), "2015", dateInWarsaw("pl")]);
@@ -43,8 +43,8 @@ test("it does not play again for whoever comes back from another page", async ({
   onDesktopOnly();
   const dates = await watchDates(page);
   await page.goto("/ims");
-  await page.getByRole("link", { name: UI.pl.back }).click();
-  await page.waitForURL(HOME.pl);
+  await page.getByRole("link", { name: UI.pl.toPortfolio }).click();
+  await page.waitForURL(PORTFOLIO.pl);
   await expectNoEntrance(page, dates);
 
   await page.goto("/ims");
@@ -55,14 +55,14 @@ test("it does not play again for whoever comes back from another page", async ({
 test("it does not play for whoever comes straight to a section", async ({ page }) => {
   onDesktopOnly();
   const dates = await watchDates(page);
-  await page.goto(`${HOME.pl}#${ANCHORS.contact.pl}`);
+  await page.goto(`${PORTFOLIO.pl}#${ANCHORS.contact.pl}`);
   await expectNoEntrance(page, dates);
 });
 
 test("with reduced motion the date stands on today from the start and jumps instead of gliding", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const dates = await watchDates(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expectNoEntrance(page, dates);
   await handle(page).press("Home");
   await expectDay(page, 0);
@@ -70,7 +70,7 @@ test("with reduced motion the date stands on today from the start and jumps inst
 });
 
 test("turning the phone on the way still ends today", async ({ page }) => {
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await isOnItsWay(page);
   const { width, height } = page.viewportSize()!;
   await page.setViewportSize({ width: height, height: width });
@@ -80,7 +80,7 @@ test("turning the phone on the way still ends today", async ({ page }) => {
 test("a visitor who takes the date before it sets off keeps it", async ({ page }) => {
   onDesktopOnly();
   await stopClock(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expectAlive(page);
   await expect(handle(page)).toContainText("2015");
   await handle(page).press("ArrowRight");
@@ -90,7 +90,7 @@ test("a visitor who takes the date before it sets off keeps it", async ({ page }
 
 test("a visitor who takes the date on its way keeps it", async ({ page }) => {
   onDesktopOnly();
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await isOnItsWay(page);
   await handle(page).press("Home");
   await expectDay(page, 0);
@@ -98,7 +98,7 @@ test("a visitor who takes the date on its way keeps it", async ({ page }) => {
 
 test("whoever already reads below the board keeps their place while the date runs above", async ({ page }) => {
   await stopClock(page);
-  await page.goto(HOME.pl);
+  await page.goto(PORTFOLIO.pl);
   await expectAlive(page);
   // On a phone every day is as high as its cards. Chrome makes up for that by itself, Safari does not: so here it is switched off.
   await page.addStyleTag({ content: "* { overflow-anchor: none !important; }" });
