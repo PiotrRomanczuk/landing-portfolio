@@ -15,7 +15,8 @@ export type CvCopy = {
   now: { title: string; entries: CvEntry[] };
   path: { title: string; entries: CvEntry[] };
   skills: { title: string; text: string };
-  learning: { title: string; text: string };
+  /** One fact in each line. */
+  learning: { title: string; lines: string[] };
 };
 
 const STRUMMY_LINK = { label: "strummy.online", href: "https://strummy.online" };
@@ -31,35 +32,35 @@ export const CV: Both<CvCopy> = tidy({
     note: "Jedna strona A4. PDF ma tę samą treść.",
     other: "English version (PDF)",
     now: {
-      title: "Teraz",
+      title: "Doświadczenie",
       entries: [
         {
-          when: "11.2026–dziś",
+          when: "11.2026–obecnie",
           title: "Product Owner, Iliard",
           text: "Wdrażam od podstaw IMS (Iliard Management System): wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Odpowiadam za cały produkt, nie za jeden moduł.",
         },
         {
-          when: "10.2025–dziś",
-          title: "Strummy, własny produkt: CRM dla nauczycieli gitary",
-          text: "Pomysł, projekt, kod i utrzymanie. Działa jako darmowa publiczna beta, prowadzę w nim własnych uczniów. Zbudowane: uczniowie, lekcje i kalendarz, biblioteka utworów, zadania i ćwiczenia, akordy i teoria, asystent AI. W budowie: cała lekcja w aplikacji. Czekają na wydanie: rozliczenia lekcji.",
+          when: "10.2025–obecnie",
+          title: "Strummy, własny produkt",
+          text: "CRM dla nauczycieli gitary: pomysł, projekt, kod i utrzymanie. Działa jako darmowa publiczna beta, prowadzę w nim własnych uczniów. Zbudowane: uczniowie, lekcje i kalendarz, biblioteka utworów, zadania i ćwiczenia, akordy i teoria, asystent AI. W budowie: cała lekcja w aplikacji. Czekają na wydanie: rozliczenia lekcji, przez inFakt zamiast Stripe (decyzja z 11.2026).",
           link: STRUMMY_LINK,
         },
       ],
     },
     path: {
-      title: "Droga",
+      title: "Pozostałe",
       entries: [
-        { when: "01.2026–dziś", title: "Koordynator badań i danych, Adminexpol", text: "Na część etatu: badania rynku i dystrybucja treści." },
-        { when: "2022–dziś", title: "Nauczyciel gitary" },
-        { when: "2021–dziś", title: "Programista, samouk", text: "Aplikacje internetowe od bazy danych po wdrożenie, między innymi Strummy, Stories Automation (relacje na Instagramie) i inborr.pl (najem apartamentu)." },
-        { when: "2020–2022", title: "Sprzedaż komputerów", text: "Doradztwo techniczne przy zestawach na zamówienie." },
+        { when: "01.2026–obecnie", title: "Koordynator badań i danych, Adminexpol", text: "Na część etatu: badania rynku i dystrybucja treści." },
+        { when: "2022–obecnie", title: "Nauczyciel gitary", text: "Po godzinach. Uczę też angielskiego." },
+        { when: "2021–obecnie", title: "Programista, samouk", text: "Aplikacje internetowe od bazy danych po wdrożenie, między innymi Strummy, Stories Automation (relacje na Instagramie) i inborr.pl (najem apartamentu)." },
+        { when: "2020–2022", title: "Sprzedawca komputerów", text: "Doradztwo techniczne przy zestawach na zamówienie." },
         { when: "2015–2020", title: "Kucharz", text: "Polska, Irlandia, Holandia." },
       ],
     },
-    skills: { title: "Zaplecze techniczne", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
+    skills: { title: "Umiejętności techniczne", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
     learning: {
-      title: "Nauka",
-      text: "IU University of Applied Sciences, tworzenie oprogramowania, w trakcie. Certyfikaty PRINCE2 i Scrum: w planie. Polski ojczysty, angielski C1 (IELTS).",
+      title: "Wykształcenie i języki",
+      lines: ["IU University of Applied Sciences, tworzenie oprogramowania, w trakcie.", "Certyfikaty PRINCE2 i Scrum: w planie.", "Polski ojczysty, angielski C1 (IELTS)."],
     },
   },
   en: {
@@ -71,35 +72,35 @@ export const CV: Both<CvCopy> = tidy({
     note: "One A4 page. The PDF has the same content.",
     other: "Wersja polska (PDF)",
     now: {
-      title: "Now",
+      title: "Experience",
       entries: [
         {
-          when: "Nov 2026–now",
+          when: "Nov 2026–present",
           title: "Product Owner, Iliard",
-          text: "Delivering IMS (Iliard Management System) from the ground up: the company's internal system for managing timesheets, invoices and HR. Responsible for the whole product, not for one module.",
+          text: "Delivering IMS (Iliard Management System) from the ground up: the company's internal system for managing timesheets, invoices and HR. Responsible for the whole product, not just one module.",
         },
         {
-          when: "Oct 2025–now",
-          title: "Strummy, my own product: a CRM for guitar teachers",
-          text: "Idea, design, code and operations. Live as a free public beta; I use it with my own students. Built: students, lessons and calendar, song library, assignments and practice, chords and theory, AI assistant. In progress: running a whole lesson in the app. Not released yet: billing for lessons.",
+          when: "Oct 2025–present",
+          title: "Strummy, my own product",
+          text: "A CRM for guitar teachers: idea, design, code and operations. Live as a free public beta; I use it with my own students. Built: students, lessons and calendar, song library, assignments and practice, chords and theory, AI assistant. In progress: running a whole lesson in the app. Not released yet: billing for lessons, through inFakt, a Polish accounting service, instead of Stripe (decided in Nov 2026).",
           link: STRUMMY_LINK,
         },
       ],
     },
     path: {
-      title: "Path",
+      title: "Other roles",
       entries: [
-        { when: "Jan 2026–now", title: "Data & Research Coordinator, Adminexpol", text: "Part-time: market research and content distribution." },
-        { when: "2022–now", title: "Guitar teacher" },
-        { when: "2021–now", title: "Software engineer, self-taught", text: "Web apps from the database to production, among them Strummy, Stories Automation (Instagram stories) and inborr.pl (an apartment rental site)." },
+        { when: "Jan 2026–present", title: "Data & Research Coordinator, Adminexpol", text: "Part-time: market research and content distribution." },
+        { when: "2022–present", title: "Guitar teacher", text: "After hours. I also teach English." },
+        { when: "2021–present", title: "Software engineer, self-taught", text: "Web apps from the database to production, among them Strummy, Stories Automation (Instagram stories) and inborr.pl (an apartment rental site)." },
         { when: "2020–2022", title: "PC sales specialist", text: "Technical advice on custom-built PCs." },
         { when: "2015–2020", title: "Chef", text: "Poland, Ireland, the Netherlands." },
       ],
     },
-    skills: { title: "Engineering", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
+    skills: { title: "Technical skills", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
     learning: {
-      title: "Learning",
-      text: "IU University of Applied Sciences, Software Development, in progress. PRINCE2 and Scrum certificates: planned. Polish native, English C1 (IELTS).",
+      title: "Education and languages",
+      lines: ["IU University of Applied Sciences, Software Development, in progress.", "PRINCE2 and Scrum certificates: planned.", "Polish native, English C1 (IELTS)."],
     },
   },
 });
