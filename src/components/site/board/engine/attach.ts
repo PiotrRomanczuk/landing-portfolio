@@ -43,7 +43,7 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
     if (key === shown) return;
     shown = key;
     const change = () => placeCards(board!, cards, layout, today, words, locale);
-    if (animate && !wantsStill()) return flight.move(change);
+    if (animate && !wantsStill()) return flight.move(change, !dial.isMoving());
     change();
     flight.settle();
   }

@@ -64,7 +64,9 @@ export async function readBoard(page: Page, locale: Locale = "pl") {
     const headings = [...section.querySelectorAll("h3")];
     const cards = headings.map((h3) => [...h3.parentElement!.querySelectorAll<HTMLElement>("[data-id]")]);
     const pieces = [...headings, ...cards.flat(), ...section.querySelectorAll<HTMLElement>("h3 ~ *, h3 ~ ul [data-id] > *")];
-    const restless = pieces.filter((piece) => piece.style.transform || Number(getComputedStyle(piece).opacity) < 1);
+    const isRestless = (piece: HTMLElement) =>
+      piece.style.transform || Number(getComputedStyle(piece).opacity) < 1 || piece.getAnimations().some(({ playState }) => playState === "running");
+    const restless = pieces.filter(isRestless);
     return {
       at,
       says: slider.getAttribute("aria-valuetext"),

@@ -23,20 +23,21 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 .col ul { display: grid; gap: clamp(18px, 1.7vw, 34px); }
 .col .none { display: none; }
 .col ul:empty { display: none; }
-.col ul:empty + .none { display: block; color: var(--quiet); animation: appear 0.45s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.col ul:empty + .none { display: block; color: var(--quiet); animation: uncover 0.4s 0.25s cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
+/* The same way in which a new card comes in (see engine/uncover.ts). */
+@keyframes uncover { from { clip-path: inset(-0.5em calc(100% + 0.5em) -0.5em -0.5em); } to { clip-path: inset(-0.5em); } }
 .reviewed { padding: 14px var(--gutter) 0; font-size: 0.88em; }
 
 .card { position: relative; }
 /* Walking back with the keyboard, a link and the button stop below the axis, not under it. */
 .board a, .play { scroll-margin-top: calc(var(--axis) + 22px); }
-.card h4 { position: relative; isolation: isolate; width: fit-content; transform-origin: 0 0; font: 400 clamp(1.125rem, 1.3vw, 1.6875rem) / 1.14 var(--wide); letter-spacing: -0.015em; text-wrap: balance; transition: color 0.3s; }
+.card h4 { position: relative; isolation: isolate; width: fit-content; transform-origin: 0 0; font: 400 clamp(1.125rem, 1.3vw, 1.6875rem) / 1.14 var(--wide); letter-spacing: -0.015em; text-wrap: balance; }
 /* The title of a small card can be a link: easy to hit with a finger. */
 .card h4 a::after { content: ""; position: absolute; inset: -12px 0; }
 .card p { margin-top: 0.4em; }
 .card .state { display: flex; align-items: baseline; gap: 0.5em; font-weight: 600; }
 /* Tall enough for a finger, and above the title of the next card, which reaches up to it. */
 .card .go { display: none; position: relative; z-index: 1; margin-block: calc(0.55em - 10px) -10px; padding-block: 10px; font-weight: 650; }
-.card > :not(h4) { transition: opacity 0.28s; }
 .past .card, .later .card { color: #333; }
 /* What is still far ahead on a past day says only its name and when it starts, or that day would be the tallest of all. */
 .later .card[data-from] .body { display: none; }
@@ -50,18 +51,13 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 .js .now .card:not(.lead) .body { display: none; }
 html:not(.js) .now .card:not(.lead) .body { flex-basis: 100%; order: 1; }
 
-/* A card on its way to another column carries only its title, as a black plate. */
+/* A card on its way to another column carries only its title, as a black plate. It lands as plain text at once (engine/trip.ts). */
 .fly, .grow { z-index: 4; }
 .fly { z-index: 5; }
-.fly > :not(h4), .grow > :not(h4) { opacity: 0; transition: none; }
-.card h4::before { content: ""; position: absolute; z-index: -1; inset: -0.42em auto -0.42em -0.42em; width: calc(var(--span, 100%) + 0.84em); background: var(--ink); opacity: 0; transition: opacity 0.3s; }
-.fly h4 { color: var(--yellow); transition: none; }
-.fly h4::before { opacity: 1; transition: none; }
-.grow h4, .grow h4::before { transition: none; }
+.fly > :not(h4), .grow > :not(h4) { opacity: 0; }
+.fly h4 { color: var(--yellow); }
+.fly h4::before { content: ""; position: absolute; z-index: -1; inset: -0.42em auto -0.42em -0.42em; width: calc(var(--span, 100%) + 0.84em); background: var(--ink); }
 .now .card:not(.lead).fly { border-top-color: transparent; }
-/* A new card waits until the others have made room for it. */
-.appear { animation: appear 0.45s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@keyframes appear { from { opacity: 0; } }
 
 .mark { flex: none; width: 0.78em; height: 0.78em; border: 2px solid currentColor; border-radius: 50%; transform: translateY(0.06em); }
 .past .mark, .mark.built { background: currentColor; }
