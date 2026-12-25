@@ -38,7 +38,7 @@
 [data-entrance="wait"] .turner { transform: translateZ(calc(var(--thick) / -2)) rotateY(-180deg); }
 [data-entrance="run"] .turner { animation: deal 1s cubic-bezier(0.25, 0.9, 0.3, 1) 0.2s backwards; }
 
-.ways { display: grid; grid-template-columns: repeat(6, 1fr); min-height: var(--axis); padding: 0 var(--gutter); border-top: clamp(5px, 0.55vw, 10px) solid var(--ink); background: var(--yellow); }
+.ways { display: grid; grid-template-columns: repeat(6, minmax(min-content, 1fr)); min-height: var(--axis); padding: 0 var(--gutter); border-top: clamp(5px, 0.55vw, 10px) solid var(--ink); background: var(--yellow); }
 .ways a, .ways button { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: 0 8px 0 12px; border: 0; border-left: var(--rule); background: none; text-align: left; text-decoration: none; }
 .ways b { font: 400 clamp(22px, 2.6vw, 50px) / 1 var(--narrow); }
 .ways span { margin-top: 5px; font-size: clamp(14px, 1.12vw, 22px); font-weight: 550; line-height: 1.15; }
@@ -69,14 +69,14 @@ html:not(.js) .ways { grid-template-columns: repeat(5, 1fr); }
   .ways a, .ways button { min-width: min-content; }
   .ways .email { white-space: nowrap; }
 }
-@media (max-width: 930px), (max-height: 480px) {
+@media (max-width: 990px), (max-height: 480px) {
   .ways { min-height: 62px; }
   .ways a, .ways button { padding: 0 4px 0 10px; }
   .ways span { display: none; }
 }
 /* On a phone the ground is black and shows as the lines between the parts. */
 @media (max-width: 620px) {
-  .ways { grid-template-columns: 1.25fr 1fr 1fr; gap: 3px; padding: 0; background: var(--ink); }
+  .ways { grid-template-columns: 1.35fr 1fr 1fr; gap: 3px; padding: 0; background: var(--ink); }
   .ways a, .ways button { min-height: 60px; padding-left: 12px; border: 0; background: var(--yellow); }
   .ways .whatsapp, .ways .save { padding-left: var(--gutter); }
   html:not(.js) .ways { grid-template-columns: repeat(2, 1fr); }

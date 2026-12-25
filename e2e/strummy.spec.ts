@@ -36,11 +36,12 @@ const seen = (page: Page) =>
     const [pressed, ...others] = strummy.querySelectorAll("button[aria-pressed=true] b");
     const captions = [...strummy.querySelectorAll("[role=status] p")].filter((p) => getComputedStyle(p).visibility === "visible");
     const frame = strummy.querySelector("[data-layer=top]")!.getBoundingClientRect();
-    const middle = document.elementsFromPoint(frame.x + frame.width / 2, frame.y + frame.height / 2);
-    const picture = middle.find((element) => element instanceof HTMLImageElement);
+    // In the middle of what the window shows of the frame.
+    const [top, bottom] = [Math.max(frame.top, 0), Math.min(frame.bottom, innerHeight)];
+    const picture = document.elementsFromPoint(frame.x + frame.width / 2, (top + bottom) / 2).find((element) => element instanceof HTMLImageElement);
     const marks = [...strummy.querySelectorAll("[data-layer=top] .pen")].map((pen) => pen.getBoundingClientRect());
-    const isInside = ({ left, right, top, bottom }: DOMRect) =>
-      left > frame.left - 1 && right < frame.right + 1 && top > frame.top - 1 && bottom < frame.bottom + 1;
+    const isInside = (mark: DOMRect) =>
+      mark.left > frame.left - 1 && mark.right < frame.right + 1 && mark.top > frame.top - 1 && mark.bottom < frame.bottom + 1;
     return {
       pressed: others.length ? "more than one" : pressed?.textContent,
       captions: captions.map((p) => p.textContent),
