@@ -30,7 +30,7 @@ export const TALK: Both<TalkCopy> = tidy({
   pl: {
     strings: "Te linie to struny. Szarpnij.",
     title: "Porozmawiajmy.",
-    who: "Piotr Romańczuk, Product Owner, Warszawa",
+    who: "Piotr Romańczuk, Product\u00a0Owner, Warszawa",
     form: {
       open: "Wolisz napisać tutaj?",
       name: "Imię",
@@ -56,7 +56,7 @@ export const TALK: Both<TalkCopy> = tidy({
   en: {
     strings: "These lines are strings. Pluck one.",
     title: "Let's talk.",
-    who: "Piotr Romańczuk, Product Owner, Warsaw",
+    who: "Piotr Romańczuk, Product\u00a0Owner, Warsaw",
     form: {
       open: "Prefer to write here?",
       name: "Name",

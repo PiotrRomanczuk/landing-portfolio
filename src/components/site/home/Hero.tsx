@@ -41,7 +41,7 @@ export function Hero({ locale }: { locale: Locale }) {
         </a>
       </div>
       <div className="portrait">
-        <Image src={portrait} alt={alt} sizes="(max-width: 860px) 92vw, 50vw" preload />
+        <Image src={portrait} alt={alt} sizes="(max-width: 860px) 92vw, 50vw" preload fetchPriority="high" />
       </div>
     </section>
   );
