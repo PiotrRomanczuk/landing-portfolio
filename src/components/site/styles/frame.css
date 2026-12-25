@@ -37,8 +37,8 @@
   .top nav a { justify-content: center; min-width: 44px; }
 }
 @media (max-width: 860px) {
-  .top { gap: 4px; }
-  .top nav { gap: 0; margin-inline: auto 0; font-size: 16px; }
+  .top { gap: 4px; font-size: 16px; }
+  .top nav { gap: 0; margin-inline: auto 0; }
   .top nav a { justify-content: center; min-width: 44px; padding: 0 5px; }
   .top .wide-only { display: none; }
   .top .brand { font-size: clamp(14.5px, 4.1vw, 16px); }

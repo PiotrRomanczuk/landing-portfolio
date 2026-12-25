@@ -22,7 +22,7 @@ Personal site of Piotr Romańczuk, Product Owner at Iliard, in Polish and Englis
 - **Share pictures** at `/og/pl` and `/og/en`.
 - **Cookie question**: only when `NEXT_PUBLIC_GA_ID` is set. Nothing is loaded from Google before the answer, and the answer can be changed in the footer.
 - **Closed since 2026-10-03: the blog.** `/blog/*` redirects to `/`; the code and the posts in Sanity stay as an archive, readable in the Studio (`/studio`).
-- **Replaced on 2026-12-25: the old card and the old portfolio.** `/portfolio` used to be in English and is now in Polish, with a link to `/en/portfolio`; `/cv/<variant>` redirects to `/en/cv`. The old code (`components/v5d`, `lib/data`, GSAP) is still here until it is removed on purpose.
+- **Replaced: the old card and the old portfolio.** `/portfolio` used to be in English and is now in Polish, with a link to `/en/portfolio`; `/cv/<variant>` redirects to `/en/cv`. The old code (`components/v5d`, `lib/data`, GSAP) is still here until it is removed on purpose.
 
 ## Changing the content
 
