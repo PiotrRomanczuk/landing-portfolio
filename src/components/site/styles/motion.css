@@ -7,10 +7,10 @@
 /* The first screen draws itself. <html data-entrance="wait"> holds the start until the fonts are here, "run" plays it
    (see entrance.ts). Text is moved, never hidden. */
 @keyframes draw { from { transform: scaleX(0); } }
-@keyframes rise { from { transform: translateY(16%); } }
+@keyframes rise { from { transform: translateY(31%); } }
 @keyframes slide { from { transform: translateX(-3.2vw); } }
 [data-entrance="wait"] .hero .rule { transform: scaleX(0); }
-[data-entrance="wait"] .portrait img { transform: translateY(16%); }
+[data-entrance="wait"] .portrait img { transform: translateY(31%); }
 [data-entrance="wait"] .hero h1 span { transform: translateX(-3.2vw); }
 [data-entrance="run"] .hero .rule { transform-origin: 0 50%; animation: draw 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
 [data-entrance="run"] .hero .r2 { animation-delay: 0.12s; }
