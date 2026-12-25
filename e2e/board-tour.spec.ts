@@ -28,6 +28,17 @@ test("Play goes through every day and ends today", async ({ page }) => {
   await expect(page.getByRole("button", { name: play })).toBeVisible();
 });
 
+test("in a small window the button that stops it stays in sight, and what is \"now\" comes into sight", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 553 });
+  await openBoard(page);
+  await page.getByRole("button", { name: play }).click();
+  await expect.poll(async () => (await readBoard(page)).at, { intervals: [50] }).toBe(0);
+  const [axis, button] = await Promise.all([".axis", ".play"].map(async (part) => (await page.locator(part).boundingBox())!));
+  expect(button.y).toBeGreaterThan(axis.y + axis.height);
+  // The card has to land first.
+  await expect(page.locator(".col.now h4").first()).toBeInViewport({ ratio: 1 });
+});
+
 for (const [when, after] of [["on the way back to 2015", "back"], ["on the way to the next day", "next"]] as const) {
   test(`Stop ${when} still ends on a marked day`, async ({ page }) => {
     await openBoard(page);

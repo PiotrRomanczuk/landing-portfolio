@@ -46,8 +46,8 @@
   .hero .lead .more { display: none; }
 }
 
-/* A large phone on its side. */
-@media (min-width: 861px) and (max-width: 1000px) and (max-height: 480px) {
+/* A large phone on its side, and any other window as low as that. */
+@media (min-width: 861px) and (max-height: 480px) {
   .portrait { --pic: min(36vw, 90svh); }
 }
 

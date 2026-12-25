@@ -23,12 +23,15 @@ export function StrummyTour({ copy }: { copy: StrummyCopy }) {
   };
 
   /**
-   * On a phone the picture stands above the list: it comes back into view when a part is chosen. Under a mouse the list has to
-   * stay where it is, or the pointer would stand on another part and choose that one.
+   * In a narrow window the picture stands above the list: it comes back into view when a part is chosen. Under a mouse a list
+   * that moves a little would bring another part under the pointer, and choose that one. So it only moves away altogether, when
+   * nothing of the picture is left to be seen.
    */
   const choose = (part: StrummyPart) => {
     pick(part).then(fetchAll);
-    if (matchMedia("(hover: none)").matches) figure.current?.scrollIntoView({ block: "nearest" });
+    const picture = figure.current!;
+    const isAway = picture.getBoundingClientRect().bottom < 40;
+    if (isAway || matchMedia("(hover: none)").matches) picture.scrollIntoView({ block: "nearest" });
   };
 
   return (
