@@ -11,6 +11,9 @@ import type { ScreenId, Spot, StrummyPart } from "@/data/strummy";
 const SCREENS: Record<ScreenId, StaticImageData> = { dashboard, student, calendar, songs, assignments, fretboard };
 export const SCREEN_IDS = Object.keys(SCREENS) as ScreenId[];
 
+/** As wide as a screen gets when the view moves closer: see --zoom and --cover in strummy.css. */
+const SIZES = "(max-width: 860px) 312vw, 90vw";
+
 type Props = { id: ScreenId; alt: string; layer: "top" | "under" | "off"; part: StrummyPart | null };
 
 /** One real screen: the whole of it, or close up on what the pen marks. */
@@ -23,7 +26,7 @@ export function ProductScreen({ id, alt, layer, part }: Props) {
   return (
     <div className="shot" data-layer={layer} data-screen={id}>
       <div className={`plane ${distance}`} style={{ "--at-x": x / 1440, "--at-y": y / 900 } as CSSProperties}>
-        <Image src={SCREENS[id]} alt={layer === "top" ? alt : ""} sizes="(max-width: 860px) 150vw, 90vw" />
+        <Image src={SCREENS[id]} alt={layer === "top" ? alt : ""} sizes={SIZES} />
         {marks.map(([left, top, width, height]) => (
           <i key={`${part?.id}-${top}`} className="pen" style={{ "--x": left, "--y": top, "--w": width, "--h": height } as CSSProperties} />
         ))}

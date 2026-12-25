@@ -25,11 +25,11 @@
   background: var(--yellow);
   font-weight: 600;
 }
-.foot a, .foot button { display: inline-flex; align-items: center; min-height: 44px; }
-.foot button { padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.foot > a, .foot > button { display: inline-flex; align-items: center; min-height: 44px; }
+.foot > button { padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 @media (hover: hover) {
   .top a:hover { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 3px; }
-  .foot button:hover { background: var(--ink); color: var(--yellow); }
+  .foot > button:hover { background: var(--ink); color: var(--yellow); }
 }
 
 @media (max-width: 860px) {

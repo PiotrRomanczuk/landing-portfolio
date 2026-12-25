@@ -24,6 +24,6 @@
   .entry { grid-template-columns: 1fr; gap: 12px; }
   .entry .product { display: inline; margin-left: 0.6em; }
   .entry dl { margin-top: 6px; }
-  .entry dl div { grid-template-columns: 5.4em minmax(0, 1fr); }
+  .entry dl div { grid-template-columns: 5.8em minmax(0, 1fr); }
   .others { grid-template-columns: 1fr; gap: 34px; }
 }
