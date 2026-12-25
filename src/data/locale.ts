@@ -1,0 +1,22 @@
+export type Locale = "pl" | "en";
+export const LOCALES: Locale[] = ["pl", "en"];
+
+/** The same text in both languages, side by side, so a change in one is hard to forget in the other. */
+export type Both<T = string> = Record<Locale, T>;
+
+/** Addresses of the pages. Every page exists in both languages. */
+export const PATHS = {
+  home: { pl: "/", en: "/en" },
+  ims: { pl: "/ims", en: "/en/ims" },
+  cv: { pl: "/cv", en: "/en/cv" },
+} satisfies Record<string, Both>;
+
+export type PageKey = keyof typeof PATHS;
+
+/** Names of the sections the menu points at. */
+export const ANCHORS = {
+  board: { pl: "tablica", en: "board" },
+  strummy: { pl: "strummy", en: "strummy" },
+  decisions: { pl: "decyzje", en: "decisions" },
+  contact: { pl: "kontakt", en: "contact" },
+} satisfies Record<string, Both>;
