@@ -1,17 +1,14 @@
 import type { MetadataRoute } from "next";
+import { LOCALES, PATHS } from "@/data/locale";
 import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = SITE_URL;
-
-// Blog closed 2026-10-03 (redirects to /), so no /blog, post or tag entries.
+/** Every page in both languages, each pointing at its twin. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: BASE_URL, lastModified: new Date(), priority: 1.0 },
-    { url: `${BASE_URL}/en`, lastModified: new Date(), priority: 0.9 },
-    { url: `${BASE_URL}/portfolio`, lastModified: new Date(), priority: 0.9 },
-    { url: `${BASE_URL}/cv/fullstack`, lastModified: new Date(), priority: 0.8 },
-    { url: `${BASE_URL}/cv/frontend`, lastModified: new Date(), priority: 0.8 },
-    { url: `${BASE_URL}/cv/backend`, lastModified: new Date(), priority: 0.8 },
-    { url: `${BASE_URL}/cv/devops`, lastModified: new Date(), priority: 0.8 },
-  ];
+  const address = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+  return Object.values(PATHS).flatMap((path) =>
+    LOCALES.map((locale) => ({
+      url: address(path[locale]),
+      alternates: { languages: { pl: address(path.pl), en: address(path.en) } },
+    })),
+  );
 }

@@ -1,19 +1,21 @@
-import { CARD, CONTACT } from "./card";
+import { SITE_HOST, SITE_URL } from "@/lib/site";
+import { CONTACT, FULL_NAME } from "./contact";
 
-/** vCard 3.0 — what "Save contact" downloads. */
+/** vCard 3.0: what "Save contact" gives the phone. */
 export function buildVCard(): string {
   const { firstName, lastName, phone, email, city } = CONTACT;
   return [
     "BEGIN:VCARD",
     "VERSION:3.0",
     `N:${lastName};${firstName};;;`,
-    `FN:${firstName} ${lastName}`,
-    `TITLE:${CARD.pl.role.replaceAll("\u00a0", " ")}`,
+    `FN:${FULL_NAME}`,
+    "ORG:Iliard",
+    "TITLE:Product Owner",
     `TEL;TYPE=CELL:${phone}`,
     `EMAIL;TYPE=INTERNET:${email}`,
-    "URL:https://romanczuk.online",
-    `ADR;TYPE=WORK:;;;${city};;;Polska`,
-    "NOTE:Vector Digital · portfolio · korepetycje z angielskiego · lekcje gitary — romanczuk.online",
+    `URL:${SITE_URL}`,
+    `ADR;TYPE=WORK:;;;${city.pl};;;Polska`,
+    `NOTE:Strummy\\, Vector Digital\\, lekcje angielskiego i gitary: ${SITE_HOST}`,
     "END:VCARD",
     "",
   ].join("\r\n");
