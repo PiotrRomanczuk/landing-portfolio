@@ -1,0 +1,58 @@
+/* Contact: six rules that behave like strings, the buttons, and the form behind one line. */
+.talk { position: relative; padding: 0 var(--gutter) clamp(70px, 7vw, 130px); background: var(--yellow); overflow: clip; }
+.strings { display: block; width: calc(100% + 2 * var(--gutter)); height: clamp(150px, 15vw, 270px); margin: 0 calc(var(--gutter) * -1); overflow: visible; cursor: crosshair; touch-action: pan-y; }
+.strings path { fill: none; stroke: var(--ink); vector-effect: non-scaling-stroke; }
+@media (forced-colors: active) {
+  .strings path { stroke: CanvasText; }
+}
+.talk .hint { margin-top: 6px; font-weight: 600; }
+html:not(.js) .talk .hint { visibility: hidden; }
+.talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, var(--room) * 0.1095, 14.375rem); }
+.talk .who { margin-bottom: 1.3em; font-size: clamp(1.125rem, 1.5vw, 1.875rem); font-weight: 600; }
+.copies { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 22px; }
+.copies div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.copies dt { font-weight: 650; }
+.copies button { min-height: 44px; padding: 0 0.4em; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+@media (hover: hover) {
+  .copies button:hover { background: var(--ink); color: var(--yellow); }
+}
+
+.write { margin-top: 26px; }
+html:not(.js) .write, html:not(.js) .copies button { display: none; }
+.write summary { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; font-weight: 650; cursor: pointer; list-style: none; }
+.write summary::-webkit-details-marker { display: none; }
+/* The part after the slash is what screen readers say: nothing. */
+.write summary::before { content: "+"; content: "+" / ""; font: 400 1.5em / 1 var(--narrow); }
+.write[open] summary::before { content: "–"; content: "–" / ""; }
+.write summary span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.write form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px clamp(14px, 1.6vw, 32px); max-width: 1040px; margin-top: 14px; }
+.write label { display: grid; gap: 6px; font-weight: 600; }
+.write .wide { grid-column: 1 / -1; }
+.write input, .write select, .write textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: var(--rule); border-radius: 0; background: var(--paper); font-size: max(16px, 1em); font-weight: 450; }
+.write textarea { min-height: 8em; resize: vertical; }
+.write [aria-invalid="true"] { box-shadow: inset 0 -7px 0 var(--ink); }
+.write .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.write [role="alert"] { flex: 1 1 16em; font-weight: 600; }
+.write [role="alert"]:empty { display: none; }
+.write .route { font-size: 0.88em; }
+.write .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* On a wide window the drawing stands on the rule of the footer, as it does on the date axis in the first screen. It makes room
+   for the open form. Without scripts there is no form, and too little height for the head. On a tablet the buttons need the room. */
+.listener { display: none; }
+@media screen and (min-width: 1200px) {
+  .js .listener { --pic: min(29vw, 36rem); display: block; position: absolute; right: -2vw; bottom: 0; width: var(--pic); height: calc(var(--pic) * 0.7225); overflow: hidden; pointer-events: none; }
+  .listener img { display: block; width: 100%; height: auto; }
+  .js .write[open] + .listener { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk .hint { display: none; }
+}
+@media (max-width: 860px) {
+  .talk h2 { font-size: min(9.5vw, var(--room) * 0.1095); }
+  .talk .actions { display: grid; }
+}
+@media print {
+  .strings, .talk .hint, .write { display: none; }
+}

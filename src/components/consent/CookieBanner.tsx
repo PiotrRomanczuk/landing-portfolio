@@ -1,34 +1,23 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { onConsentBannerOpen, setConsent, useConsent } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-// The card at "/" is Polish; every other route (card /en, portfolio, CV, blog) is English.
-const copy = {
-  pl: {
-    label: "Zgoda na cookies",
-    text: "Używam cookies Google Analytics, żeby wiedzieć, które strony i projekty są czytane. Strona działa tak samo, czy je zaakceptujesz, czy odrzucisz.",
-    accept: "Akceptuję",
-    decline: "Odrzucam",
-  },
-  en: {
-    label: "Cookie consent",
-    text: "I use Google Analytics cookies to see which pages and projects people read. The site works the same whether you accept or decline.",
-    accept: "Accept",
-    decline: "Decline",
-  },
+const t = {
+  label: "Cookie consent",
+  text: "I use Google Analytics cookies to see which pages and projects people read. The site works the same whether you accept or decline.",
+  accept: "Accept",
+  decline: "Decline",
 };
 
 const choice =
   "min-h-11 cursor-pointer rounded-md border border-foreground bg-foreground text-sm font-semibold text-background transition-opacity hover:opacity-85";
 
-/** "Accept" and "Decline" are visually equal, as GDPR guidance expects. */
+/** The question on the old portfolio and blog pages. "Accept" and "Decline" are visually equal, as GDPR guidance expects. */
 export function CookieBanner() {
   const consent = useConsent();
-  const t = copy[usePathname() === "/" ? "pl" : "en"];
   const [isReopened, setIsReopened] = useState(false);
 
   useEffect(() => onConsentBannerOpen(() => setIsReopened(true)), []);

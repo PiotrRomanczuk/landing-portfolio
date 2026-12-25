@@ -1,6 +1,6 @@
-/** Validation for the business-card message form (shared by the API route; the form mirrors the limits). */
+/** Validation for the message form (shared by the API route; the form mirrors the limits). The first topic is the default. */
 
-export const TOPICS = ["vector", "english", "guitar", "job", "other"] as const;
+export const TOPICS = ["job", "vector", "english", "guitar", "other"] as const;
 export type Topic = (typeof TOPICS)[number];
 
 export const LIMITS = { name: 100, contact: 120, message: 2000, messageMin: 5, contactMin: 3 } as const;
@@ -19,6 +19,13 @@ export const isEmail = (value: string) => EMAIL_RE.test(value);
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
+/** The two fields that must be filled in, and which of them are not. */
+export type MustField = "contact" | "message";
+export function tooShort(fields: Record<string, unknown>): MustField[] {
+  const least: Record<MustField, number> = { contact: LIMITS.contactMin, message: LIMITS.messageMin };
+  return (["contact", "message"] as const).filter((name) => text(fields[name]).length < least[name]);
+}
+
 export function parseCardMessage(input: unknown): ParseResult {
   if (typeof input !== "object" || input === null) return { ok: false, reason: "invalid" };
   const raw = input as Record<string, unknown>;
@@ -35,9 +42,8 @@ export function parseCardMessage(input: unknown): ParseResult {
   const isValid =
     topic !== undefined &&
     name.length <= LIMITS.name &&
-    contact.length >= LIMITS.contactMin &&
+    tooShort(raw).length === 0 &&
     contact.length <= LIMITS.contact &&
-    message.length >= LIMITS.messageMin &&
     message.length <= LIMITS.message;
   if (!isValid) return { ok: false, reason: "invalid" };
 

@@ -1,206 +1,124 @@
-import { test, expect } from "@playwright/test";
+import QRCode from "qrcode";
+import { expect, test, type Page } from "@playwright/test";
+import { CARD as COPY } from "@/data/card";
+import CODES from "@/data/card-qr.json";
+import { WA_TEXT } from "@/data/contact";
+import { LOCALES } from "@/data/locale";
+import { SHEET } from "@/data/sheet";
+import { turnButton } from "./helpers/card";
+import { onDesktopOnly } from "./helpers/once";
+import { CARD, PORTFOLIO, SITE } from "./helpers/pages";
+import { touching } from "./helpers/words";
 
-/** Business card at / (PL) and /en: contact actions per device, language switch, vCard, share preview. */
+/** What opens the site: his card, every way to reach him under it, and further cards for those who came for something else. */
+const ask = (text: string) => `https://wa.me/48513602768?text=${encodeURIComponent(text)}`;
+const strip = (page: Page) => page.locator(".ways");
 
-test.describe("touch device (QR scan)", () => {
-  test.use({ hasTouch: true, isMobile: true });
+for (const locale of LOCALES) {
+  const path = CARD[locale];
+  const { place, waysLabel, ways } = COPY[locale];
 
-  test("leads with WhatsApp, offers Call and vCard", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Piotr Romańczuk" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Napisz na WhatsApp/ }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\/48513602768\?text=/);
-    await expect(page.getByRole("link", { name: /Zadzwoń/ })).toHaveAttribute("href", "tel:+48513602768");
-    await expect(page.getByRole("link", { name: /Zapisz kontakt/ })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Kopiuj/ })).toHaveCount(0);
-  });
-
-  test("language switch goes to English and back", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("link", { name: "EN", exact: true }).click();
-    await expect(page).toHaveURL(/\/en$/);
-    await expect(page.getByRole("link", { name: /Save contact/ })).toBeVisible();
-    await expect(page.locator(".card-root")).toHaveAttribute("lang", "en");
-    await page.getByRole("link", { name: "PL", exact: true }).click();
-    await expect(page.getByRole("link", { name: /Zapisz kontakt/ })).toBeVisible();
-  });
-});
-
-test.describe("mouse device (laptop)", () => {
-  test("leads with WhatsApp and copies the address", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("/");
-    await expect(page.getByRole("link", { name: /Zadzwoń/ })).toBeHidden();
-    await expect(page.getByRole("link", { name: /Napisz na WhatsApp/ }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\/48513602768\?text=Cze%C5%9B%C4%87%20Piotr/);
-    await page.getByRole("button", { name: "Kopiuj e-mail" }).click();
-    await expect(page.getByRole("button", { name: /Skopiowano/ })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("p.romanczuk@gmail.com");
-  });
-
-  test("recruiters reach the portfolio and the CV in one click", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("link", { name: /Pobierz CV \(PDF\)/ })).toHaveAttribute("href", "/Romanczuk_Piotr_CV.pdf");
-    await page.getByRole("link", { name: /Zobacz portfolio/ }).click();
-    await expect(page).toHaveURL(/\/portfolio$/);
-    await expect(page.locator(".work-row")).toHaveCount(6);
-  });
-});
-
-test("vCard downloads with phone and e-mail", async ({ request }) => {
-  const res = await request.get("/kontakt.vcf");
-  expect(res.status()).toBe(200);
-  expect(res.headers()["content-type"]).toContain("text/vcard");
-  const body = await res.text();
-  expect(body).toContain("TEL;TYPE=CELL:+48513602768");
-  expect(body).toContain("EMAIL;TYPE=INTERNET:p.romanczuk@gmail.com");
-});
-
-test("card pages advertise a share preview image", async ({ page, request }) => {
-  for (const [path, og] of [["/", "/og/card/pl"], ["/en", "/og/card/en"]]) {
+  test(`${path} opens with his card, and the strip below it leads to him and to the portfolio`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new RegExp(`${og}$`));
-    const res = await request.get(og);
-    expect(res.status()).toBe(200);
-    expect(res.headers()["content-type"]).toContain("image/png");
-  }
-});
-
-test("tutoring tiles link to their own landing pages", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: /Strona lekcji/ })).toHaveAttribute("href", "https://angielskizpiotrem.online");
-  await expect(page.getByRole("link", { name: /Oferta i zapisy/ })).toHaveAttribute("href", "https://gitarawarszawa.pl");
-});
-
-test("Vector Digital links to its own site and drops the coming-soon note", async ({ page }) => {
-  await page.goto("/");
-  const lead = page.locator(".card-tile.lead");
-  await expect(lead.getByRole("link", { name: /vectordigital\.pl/ })).toHaveAttribute("href", "https://vectordigital.pl");
-  await expect(lead.locator(".card-soon")).toHaveCount(0);
-});
-
-test("Vector Digital offers a pre-filled WhatsApp brief and an e-mail fallback", async ({ page }) => {
-  await page.goto("/");
-  const lead = page.locator(".card-tile.lead");
-  const wa = await lead.getByRole("link", { name: /Napisz na WhatsApp/ }).getAttribute("href");
-  expect(decodeURIComponent(wa ?? "")).toContain("audytu procesów (Vector Digital)");
-  await expect(lead.getByRole("link", { name: /lub e-mailem/ })).toHaveAttribute("href", /^mailto:p\.romanczuk@gmail\.com\?subject=/);
-});
-
-/** Message form. Nothing here reaches the inbox: every case is rejected or dropped before the Formspree call. */
-test.describe("message form API", () => {
-  const origin = { Origin: "http://localhost:3000" };
-  const valid = { name: "Test", contact: "test@example.com", topic: "vector", message: "Hello there", lang: "pl", elapsedMs: 5000 };
-
-  test("rejects foreign origins", async ({ request }) => {
-    const res = await request.post("/api/card-message", { data: valid, headers: { Origin: "https://evil.example" } });
-    expect(res.status()).toBe(403);
-  });
-
-  test("rejects invalid input", async ({ request }) => {
-    for (const bad of [{ ...valid, message: "hi" }, { ...valid, contact: "x" }, { ...valid, topic: "nope" }]) {
-      const res = await request.post("/api/card-message", { data: bad, headers: origin });
-      expect(res.status()).toBe(400);
+    await expect(page).toHaveTitle("Piotr Romańczuk, Product Owner");
+    await expect(page.getByRole("heading", { level: 1, name: "Piotr Romańczuk", exact: true })).toBeInViewport({ ratio: 1 });
+    for (const text of ["Product Owner", place]) await expect(page.locator(".recto").getByText(text, { exact: true })).toBeInViewport({ ratio: 1 });
+    const links = page.getByRole("navigation", { name: waysLabel });
+    for (const [{ name }, href] of [
+      [ways.whatsapp, ask(WA_TEXT.general[locale])],
+      [ways.call, "tel:+48513602768"],
+      [ways.email, "mailto:p.romanczuk@gmail.com"],
+      [ways.save, "/kontakt.vcf"],
+      [ways.portfolio, PORTFOLIO[locale]],
+    ] as const) {
+      await expect(links.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+      await expect(links.getByRole("link", { name })).toHaveAttribute("href", href);
     }
   });
 
-  test("drops honeypot and instant submissions silently (looks like success to bots)", async ({ request }) => {
-    for (const spam of [{ ...valid, website: "http://spam.example" }, { ...valid, elapsedMs: 100 }]) {
-      const res = await request.post("/api/card-message", { data: spam, headers: origin });
-      expect(res.status()).toBe(200);
-      expect(await res.json()).toEqual({ ok: true });
-    }
+  test(`the sheet on ${path} has a card for every visitor`, async ({ page }) => {
+    onDesktopOnly();
+    await page.goto(path);
+    const sheet = page.getByRole("region", { name: SHEET[locale].title });
+    const links = await sheet.getByRole("heading", { level: 3 }).getByRole("link").evaluateAll((all) => all.map((link) => `${link.textContent}: ${link.getAttribute("href")}`));
+    const [english, guitar] = locale === "pl" ? ["Angielski", "Gitara"] : ["English", "Guitar"];
+    expect(links).toEqual([
+      `Portfolio: ${PORTFOLIO[locale]}`,
+      `CV: ${locale === "pl" ? "/cv" : "/en/cv"}`,
+      "Vector Digital: https://vectordigital.pl",
+      "Strummy: https://strummy.online",
+      `${english}: https://angielskizpiotrem.online`,
+      `${guitar}: https://gitarawarszawa.pl`,
+    ]);
+    const questions = await sheet.getByRole("link", { name: /WhatsApp/ }).evaluateAll((all) => all.map((link) => link.getAttribute("href")));
+    expect(questions).toEqual([WA_TEXT.audit, WA_TEXT.english, WA_TEXT.guitar].map((text) => ask(text[locale])));
   });
-});
 
-test("message form shows a validation message and keeps the visitor's text", async ({ page }) => {
-  await page.goto("/");
-  const form = page.locator(".card-form");
-  await form.getByLabel("Wiadomość").fill("hi");
-  await form.getByLabel("E-mail lub telefon").fill("x");
-  await page.waitForTimeout(2200); // past the bot timer, so the server validates instead of dropping
-  await form.getByRole("button", { name: "Wyślij" }).click();
-  await expect(form.getByRole("alert")).toContainText("Uzupełnij kontakt i wiadomość");
-  await expect(form.getByLabel("Wiadomość")).toHaveValue("hi");
-});
+  test(`the QR code on the back of the card opens ${path}`, () => {
+    onDesktopOnly();
+    const address = SITE + (path === "/" ? "" : path);
+    const { modules } = QRCode.create(address, { errorCorrectionLevel: "M" });
+    // Every dark run of the drawing ("M4 0h3v1H4z": three squares from column 4 of row 0) put back on its squares.
+    const drawn = new Set<string>();
+    for (const [, column, row, length] of CODES[locale].path.matchAll(/M(\d+) (\d+)h(\d+)v1H\1z/g)) {
+      for (let square = 0; square < Number(length); square++) drawn.add(`${row}:${Number(column) + square}`);
+    }
+    const meant = [...modules.data].flatMap((isDark, at) => (isDark ? [`${Math.floor(at / modules.size)}:${at % modules.size}`] : []));
+    expect([...drawn].sort()).toEqual(meant.sort());
+    expect(CODES[locale]).toMatchObject({ address, size: modules.size });
+  });
+}
 
-test("message form is mirrored in English", async ({ page }) => {
-  await page.goto("/en");
-  await expect(page.getByRole("heading", { name: "Send a message" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Send" })).toBeVisible();
-});
+for (const viewport of [{ width: 1440, height: 900 }, { width: 1940, height: 1255 }, { width: 390, height: 664 }, { width: 768, height: 1024 }]) {
+  test.describe(`in a window of ${viewport.width}x${viewport.height}`, () => {
+    test.use({ viewport });
 
-test("card offers no Homelab or Blog tile", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Homelab" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Blog", exact: true })).toHaveCount(0);
-  await expect(page.locator(".card-tile.more")).toHaveCount(2);
-});
+    test("the card and its strip fill the first screen exactly", async ({ page }) => {
+      onDesktopOnly();
+      for (const path of Object.values(CARD)) {
+        await page.goto(path);
+        const bottom = await strip(page).evaluate((ways) => Math.round(ways.getBoundingClientRect().bottom));
+        expect(bottom, path).toBe(viewport.height);
+      }
+    });
+  });
+}
 
-test("a guitar string rings when the mouse crosses it, and stays still with reduced motion", async ({ page }) => {
-  const string = page.locator(".card-string path").first();
-  const rest = "M0 20 Q50 20 100 20";
-  const cross = async () => {
-    const box = await page.locator(".card-string").first().boundingBox();
-    if (!box) throw new Error("no string on the page");
-    const y = box.y + box.height / 2;
-    await page.mouse.move(150, y - 12);
-    await page.mouse.move(150, y + 12);
-  };
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await cross();
-  await expect(string).toHaveAttribute("d", rest);
-
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.reload();
-  await expect(page.locator(".card-root")).toHaveAttribute("data-motion", "on");
-  await expect(async () => {
-    await cross();
-    await expect(string).not.toHaveAttribute("d", rest, { timeout: 200 });
-  }).toPass({ timeout: 10_000 });
-});
-
-test("reduced motion shows every row of the card at once", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.locator(".card-name")).toBeVisible();
-  const tiles = page.locator(".card-tile");
-  await expect(tiles).toHaveCount(5);
-  for (const tile of await tiles.all()) {
-    await expect(tile.locator(".card-body")).toHaveCSS("opacity", "1");
+test("the strip holds its words in a window of any width", async ({ page }) => {
+  onDesktopOnly();
+  for (const path of Object.values(CARD)) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    for (const width of [320, 390, 620, 621, 768, 861, 931, 1024, 1120, 1121, 1280, 1440, 2560]) {
+      await page.setViewportSize({ width, height: 900 });
+      const outside = await strip(page).evaluate((ways) =>
+        [...ways.querySelectorAll<HTMLElement>("b, span")].flatMap((words) => {
+          const text = document.createRange();
+          text.selectNodeContents(words);
+          return words.offsetParent && text.getBoundingClientRect().right > words.parentElement!.getBoundingClientRect().right ? [words.textContent] : [];
+        }),
+      );
+      expect(outside, `${path}, ${width} px`).toEqual([]);
+    }
   }
 });
 
-test("the name keeps its spacing when the font arrives late", async ({ page }) => {
-  const width = () => page.locator(".card-word").last().evaluate((el) => el.getBoundingClientRect().width);
-  const settle = async () => {
-    await expect(page.locator(".card-root")).toHaveAttribute("data-motion", "on");
-    await page.evaluate(() => document.fonts.ready.then(() => new Promise(requestAnimationFrame)));
-  };
-  await page.goto("/");
-  await settle();
-  const expected = await width();
-
-  await page.route("**/*.woff2", async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    await route.continue();
-  });
-  // A new URL and no HTTP cache (routing turns it off), so the fonts are fetched again.
-  await page.goto("/?slow-fonts", { waitUntil: "commit" });
-  await settle();
-  expect(Math.abs((await width()) - expected)).toBeLessThan(1);
+test("on the cards of the sheet no address runs into the question on WhatsApp", async ({ page }) => {
+  onDesktopOnly();
+  await page.goto(CARD.pl);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  for (const width of [320, 390, 620, 621, 667, 768, 1080, 1081, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await touching(page.locator(".card-sheet .ends:has(a)")), `${width} px`).toEqual([]);
+  }
 });
 
-test("the chord diagram returns to C when reduced motion is switched on", async ({ page }) => {
-  await page.goto("/");
-  const chord = page.locator(".cv-chord");
-  const dots = () => chord.locator(".cv-dot").evaluateAll((els) => els.map((el) => Number(el.getAttribute("cy"))));
-  const rest = await dots();
-  await chord.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(5500); // the progression plays once and ends on C
-  await chord.hover();
-  await expect(chord.locator(".cv-chord-name")).toHaveText("G");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(chord.locator(".cv-chord-name")).toHaveText("C");
-  await expect.poll(dots).toEqual(rest);
+test("the keyboard walks to the end of the strip without scrolling the card away", async ({ page }) => {
+  await page.goto(CARD.pl);
+  const links = strip(page).getByRole("link");
+  await links.first().focus();
+  for (let press = 0; press < 5; press++) await page.keyboard.press("Tab");
+  await expect(links.last()).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(turnButton(page)).toBeInViewport({ ratio: 1 });
 });

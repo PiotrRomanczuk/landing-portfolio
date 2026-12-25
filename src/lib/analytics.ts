@@ -19,9 +19,10 @@ export function track(event: TrackedEvent, params: Record<string, string> = {}) 
 
 /** Maps a clicked link to the event worth reporting, or null for plain navigation. */
 export function eventForHref(href: string): TrackedEvent | null {
-  if (href.startsWith("mailto:") || href.startsWith("tel:")) return "contact_click";
+  if (/^(mailto:|tel:|https:\/\/wa\.me\/)/.test(href)) return "contact_click";
   if (href.endsWith(".vcf")) return "vcard_download";
   if (href.endsWith(".pdf")) return "cv_download";
-  if (/^https?:\/\//.test(href) && !href.includes(window.location.host)) return "outbound_click";
+  // The host itself, not the whole address: a prepared message may mention this site.
+  if (/^https?:\/\//.test(href) && new URL(href).host !== window.location.host) return "outbound_click";
   return null;
 }

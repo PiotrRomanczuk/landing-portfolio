@@ -1,0 +1,51 @@
+/* The business card: a leaf of 90 x 50 mm with two sides, recto and verso. Everything on it is measured in millimetres of the
+   card (--mm, see desk.css), so the card on the screen and the one from the printer are one drawing. --bleed is the
+   paper around it that the printer cuts off. */
+.leaf { --legible: 12px; --edge: calc(5 * var(--mm)); --line: calc(0.45 * var(--mm)) solid; position: relative; width: calc(90 * var(--mm)); height: calc(50 * var(--mm)); }
+.turner { position: relative; width: 100%; height: 100%; }
+.side { position: absolute; inset: calc(var(--bleed) * -1); display: grid; padding: var(--bleed); overflow: hidden; background: var(--yellow); }
+.side > *, .side dl > div { margin-inline: calc(var(--bleed) * -1); padding-inline: calc(var(--edge) + var(--bleed)); }
+.side h1, .side p, .side dt, .side dd { text-wrap: nowrap; }
+
+.recto { grid-template-rows: calc(23 * var(--mm)) calc(10.4 * var(--mm)) 1fr; }
+.recto h1 { padding-top: calc(4.9 * var(--mm)); font-size: calc(8.5 * var(--mm)); line-height: 0.88; letter-spacing: -0.035em; text-indent: -0.05em; }
+.recto h1 span { display: block; }
+.recto p { display: flex; align-items: center; border-top: var(--line) var(--ink); }
+.recto .role { font: 400 calc(4.2 * var(--mm)) / 1 var(--wide); letter-spacing: -0.022em; }
+.recto .where { font: 400 calc(5 * var(--mm)) / 1 var(--narrow); }
+.on-paper { display: none; }
+@media print {
+  .on-screen { display: none; }
+  .on-paper { display: inline; }
+}
+/* The shoulders leave the picture exactly at the edge of the card, as in the hero. Beyond the edges (--cut, --bleed) there is
+   more of it. */
+.drawing { --pic: calc(58 * var(--mm)); --cut: calc(13.5 * var(--mm)); position: absolute; right: 0; bottom: 0; width: calc(var(--pic) - var(--cut) + var(--bleed)); height: calc(var(--pic) * 0.7225 + var(--bleed)); margin: 0; padding: 0; overflow: hidden; }
+.drawing img { display: block; width: var(--pic); max-width: none; height: auto; }
+
+/* On paper the code reaches 3 mm beyond the edge. Its row must not grow with it, or the lines of the two halves do not meet. */
+.verso { grid-template: calc(100% / 3) minmax(0, 1fr) / 1fr calc(34 * var(--mm)); background: var(--ink); color: var(--yellow); }
+.verso dl { display: grid; grid-row: 1 / 3; grid-template-rows: repeat(3, 1fr); margin-right: 0; padding: 0; }
+.verso dl > div, .verso .scan { display: flex; flex-direction: column; justify-content: center; gap: calc(0.7 * var(--mm)); margin-inline: 0; }
+.verso dl > div + div { border-top: var(--line) var(--yellow); }
+.verso dt, .verso .scan span { font-size: max(calc(2.6 * var(--mm)), var(--legible)); font-weight: 600; line-height: 1.15; }
+.verso dd, .verso .scan b { font: 400 calc(5.9 * var(--mm)) / 1 var(--narrow); }
+.verso .scan b { font-size: calc(5 * var(--mm)); line-height: 1.18; }
+.verso .scan, .code { margin-right: calc(var(--bleed) * -1); background: var(--yellow); color: var(--ink); }
+.verso .scan { margin-top: calc(var(--bleed) * -1); padding: var(--bleed) var(--edge) 0; }
+/* The height is written out: Safari takes a percentage from the whole side here, not from the row, and cuts the code off. */
+.code { display: block; width: calc(100% + var(--bleed)); height: calc(100 / 3 * var(--mm) + var(--bleed)); margin-left: 0; padding: calc(4.67 * var(--mm)) calc(5 * var(--mm) + var(--bleed)) calc(4.67 * var(--mm) + var(--bleed)) calc(5 * var(--mm)); border-top: var(--line) var(--ink); fill: currentColor; }
+
+/* Held upright: on a phone, or on any screen that is taller than wide. */
+@container desk (max-aspect-ratio: 1/1) {
+  .leaf { --edge: calc(4 * var(--mm)); width: calc(50 * var(--mm)); height: calc(90 * var(--mm)); }
+  .recto { grid-template-rows: calc(18.4 * var(--mm)) repeat(2, calc(8.8 * var(--mm))) 1fr; }
+  .recto h1 { padding-top: calc(4.5 * var(--mm)); font-size: calc(6.35 * var(--mm)); }
+  .recto .role { font-size: calc(4.6 * var(--mm)); }
+  .drawing { --pic: calc(76 * var(--mm)); --cut: calc(11.7 * var(--mm)); }
+  .verso { grid-template: calc(35.4 * var(--mm)) calc(11.8 * var(--mm)) 1fr / 1fr; }
+  .verso dl { grid-row: auto; }
+  .verso dd { font-size: calc(5.1 * var(--mm)); }
+  .verso .scan { margin-top: 0; padding-top: 0; }
+  .code { height: calc(42.8 * var(--mm)); padding: calc(4.3 * var(--mm)) calc(8 * var(--mm)); }
+}

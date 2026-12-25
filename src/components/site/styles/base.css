@@ -1,0 +1,87 @@
+/* The look of romanczuk.online, "Roadmapa": yellow, black and white, ruled like a timetable. */
+:root {
+  --yellow: #ffd500;
+  --ink: #111;
+  --paper: #fff;
+  --quiet: #4d4d4d;
+  --wide: var(--font-gothic-expanded), "Arial Black", sans-serif;
+  --narrow: var(--font-gothic-condensed), "Arial Narrow", sans-serif;
+  --text: var(--font-gothic), Arial, sans-serif;
+  /* On a phone on its side the text keeps clear of the camera, which can take 62 px on either side. The largest words measure
+     themselves by the room that is left. */
+  --gutter: max(clamp(20px, 4vw, 96px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --room: calc(100vw - 2 * var(--gutter));
+  --top: 60px;
+  --axis: clamp(96px, 8.6vw, 160px);
+  --body: clamp(1.0625rem, 1.28vw, 1.5625rem);
+  --rule: 3px solid var(--ink);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+/* Cards fly in from beyond the edge. Set on both: a rule on the body alone goes to the window, and the page still grows wider. */
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Not while somebody walks with the keyboard: a page still gliding to one link would carry the next one out of sight. */
+html.ready:not(:has(:focus-visible)) { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 450 var(--body) / 1.42 var(--text); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font: 400 1em / 0.95 var(--wide); letter-spacing: -0.03em; overflow-wrap: break-word; }
+p, dd { text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
+main { display: block; outline: none; }
+
+.skip { position: absolute; z-index: 30; top: 0; left: 0; padding: 14px 20px; background: var(--ink); color: var(--yellow); transform: translateY(-110%); }
+.skip:focus { transform: none; }
+
+/* Read aloud, not shown. */
+.for-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 1.35em;
+  border: var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1em / 1.1 var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.16s, color 0.16s;
+}
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translateY(2px); }
+
+/* Only a real mouse hovers: on a phone the colour would stay after a tap. */
+@media (hover: hover) {
+  a:hover { background: var(--ink); color: var(--yellow); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: var(--paper); color: var(--ink); }
+}
+
+/* "Call" and "Save contact" belong to phones; copying an address belongs to a mouse. */
+.touch-only { display: none; }
+@media (pointer: coarse) {
+  .touch-only { display: inline-flex; }
+  .mouse-only { display: none !important; }
+}
+
+@media (max-width: 860px) {
+  :root { --top: 52px; --axis: 108px; }
+}
+@media (max-width: 345px) {
+  :root { --gutter: 14px; }
+}
+/* Themes of high contrast lay a plate under each line of text, which cuts the line above it in tight titles, and drop
+   backgrounds, which the marks of status are made of. */
+@media (forced-colors: active) {
+  h1, h2, .mark { color: CanvasText !important; forced-color-adjust: none; }
+}

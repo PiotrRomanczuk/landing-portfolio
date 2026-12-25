@@ -16,8 +16,8 @@ export function GoogleAnalytics() {
   const isEnabled = Boolean(GA_ID) && consent === "granted";
 
   useEffect(() => {
-    // Consent withdrawn mid-visit: gtag stays in memory but stops writing cookies.
-    if (consent === "denied") window.gtag?.("consent", "update", { analytics_storage: "denied" });
+    // An answer changed mid-visit: gtag is already in memory and has to be told. Without it this does nothing.
+    if (consent !== null) window.gtag?.("consent", "update", { analytics_storage: consent });
   }, [consent]);
 
   useEffect(() => {

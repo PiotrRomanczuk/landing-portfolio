@@ -1,0 +1,69 @@
+{
+  "portrait": {
+    "width": 1456,
+    "height": 1060,
+    "files": {
+      "384": "portrait-384.88a40bdc.webp",
+      "640": "portrait-640.79c01998.webp",
+      "750": "portrait-750.b62e1dd7.webp",
+      "828": "portrait-828.879e64cc.webp",
+      "1080": "portrait-1080.838e6b40.webp",
+      "1200": "portrait-1200.6b656309.webp",
+      "1456": "portrait-1456.e9b35d22.webp"
+    }
+  },
+  "dashboard": {
+    "width": 2880,
+    "height": 1800,
+    "files": {
+      "1200": "dashboard-1200.df3d9e23.webp",
+      "1920": "dashboard-1920.f9e1ae93.webp",
+      "2880": "dashboard-2880.576cc4f8.webp"
+    }
+  },
+  "student": {
+    "width": 2880,
+    "height": 1800,
+    "files": {
+      "1200": "student-1200.6cc80407.webp",
+      "1920": "student-1920.1849a343.webp",
+      "2880": "student-2880.0d950130.webp"
+    }
+  },
+  "calendar": {
+    "width": 2880,
+    "height": 1800,
+    "files": {
+      "1200": "calendar-1200.e8f16009.webp",
+      "1920": "calendar-1920.e9109df8.webp",
+      "2880": "calendar-2880.a3c8e5b8.webp"
+    }
+  },
+  "songs": {
+    "width": 2880,
+    "height": 1800,
+    "files": {
+      "1200": "songs-1200.e7ee4b5d.webp",
+      "1920": "songs-1920.a6db5aa9.webp",
+      "2880": "songs-2880.a81591dd.webp"
+    }
+  },
+  "assignments": {
+    "width": 2880,
+    "height": 1800,
+    "files": {
+      "1200": "assignments-1200.6e7cae9e.webp",
+      "1920": "assignments-1920.0fb04c4a.webp",
+      "2880": "assignments-2880.640ed06d.webp"
+    }
+  },
+  "fretboard": {
+    "width": 2880,
+    "height": 1800,
+    "files": {
+      "1200": "fretboard-1200.3add0c37.webp",
+      "1920": "fretboard-1920.6127c7c1.webp",
+      "2880": "fretboard-2880.db3affae.webp"
+    }
+  }
+}

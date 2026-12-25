@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#2563EB"/>
-  <text x="16" y="22" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">PR</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#ffd500" d="M0 0h64v64H0z"/><path fill="#111" d="M6 44.37V19.63H20.57Q25.55 19.63 28.28 21.77Q31.02 23.92 31.02 28.17Q31.02 32.28 28.28 34.4Q25.55 36.53 20.57 36.53H12.97V44.37ZM20.22 24.79H12.97V31.55H20.22Q22.27 31.55 23.21 30.76Q24.16 29.98 24.16 28.48V28.06Q24.16 26.39 23.21 25.59Q22.27 24.79 20.22 24.79ZM32.56 44.37V19.63H47.82Q52.77 19.63 55.26 21.74Q57.76 23.85 57.76 27.85Q57.76 30.75 56.38 32.66Q55 34.58 52.39 35.52L58 44.37H50.05L45.25 36.43H39.53V44.37ZM47.2 24.79H39.53V31.44H47.2Q50.79 31.44 50.79 28.27V27.92Q50.79 24.79 47.2 24.79Z"/><path fill="#111" d="M0 0h64v6H0zM0 58h64v6H0z"/></svg>

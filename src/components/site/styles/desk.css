@@ -1,0 +1,107 @@
+/* The first screen of romanczuk.online: the card lies on a white desk between its crop marks. The strip under it is built like
+   the date axis of the portfolio and stands where that one does. */
+.table { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--top)); min-height: 300px; border-top: var(--rule); }
+.desk { display: grid; place-items: center; container: desk / size; overflow: clip; background: var(--paper); }
+.leaf { --bleed: 0px; --air: clamp(40px, 13cqh, 104px); --mm: min((100cqw - 2 * var(--gutter)) / 90, (100cqh - var(--air)) / 50, 18px); perspective: calc(400 * var(--mm)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.leaf:active { cursor: grabbing; }
+/* A picture under the pointer would be dragged out of the page instead of the card. */
+.leaf img { pointer-events: none; }
+
+/* Crop marks, around this card and around each one of the sheet (sheet.css). When the card turns, they stay. */
+.cut::before {
+  --out: calc(var(--gap) + var(--len));
+  --mark: linear-gradient(var(--ink), var(--ink));
+  --near: var(--out);
+  --far: calc(100% - var(--out));
+  content: "";
+  position: absolute;
+  inset: calc(var(--out) * -1);
+  background: var(--mark) var(--near) 0, var(--mark) var(--far) 0, var(--mark) var(--near) 100%, var(--mark) var(--far) 100%, var(--mark) 0 var(--near), var(--mark) 0 var(--far), var(--mark) 100% var(--near), var(--mark) 100% var(--far);
+  background-size: 2px var(--len), 2px var(--len), 2px var(--len), 2px var(--len), var(--len) 2px, var(--len) 2px, var(--len) 2px, var(--len) 2px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.leaf { --gap: clamp(6px, 0.8vw, 14px); --len: clamp(10px, 1.9vw, 34px); }
+
+/* Turning. The card is as thick as half a millimetre of itself. The side that turns away gets darker, like paper under a lamp. */
+.js .turner { --thick: calc(0.5 * var(--mm)); transform: translateZ(calc(var(--thick) / -2)); transform-style: preserve-3d; }
+.js .side { transform: translateZ(calc(var(--thick) / 2)); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.js .verso { transform: rotateY(180deg) translateZ(calc(var(--thick) / 2)); }
+.js .side::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: calc(var(--shade, 0) * 0.3); pointer-events: none; }
+/* The edges stand half a pixel outside. Exactly in line with the borders of the sides, Chrome cuts the sides along them, and in a
+   scrolled page pieces of the card are missing. On a card that lies flat nobody sees an edge, so there they are not drawn. */
+.js .turner::before, .js .turner::after { --out: calc(var(--thick) / -2 - 0.5px); content: ""; position: absolute; top: 0; left: var(--out); width: var(--thick); height: 100%; background: var(--ink); opacity: calc(var(--shade, 0) * 40); transform: rotateY(90deg); }
+.js .turner::after { right: var(--out); left: auto; }
+/* The entrance (entrance.ts). It is dealt with the code up and turns over by itself once: this is how the visitor learns that
+   it has another side. */
+@keyframes deal { from { transform: translateZ(calc(var(--thick) / -2)) rotateY(-180deg); } }
+[data-entrance="wait"] .turner { transform: translateZ(calc(var(--thick) / -2)) rotateY(-180deg); }
+[data-entrance="run"] .turner { animation: deal 1s cubic-bezier(0.25, 0.9, 0.3, 1) 0.2s backwards; }
+@keyframes thick { from, to { opacity: 1; } }
+[data-entrance="run"] .turner::before, [data-entrance="run"] .turner::after { animation: thick 1s 0.2s; }
+
+.ways { display: grid; grid-template-columns: repeat(6, minmax(min-content, 1fr)); min-height: var(--axis); padding: 0 var(--gutter); border-top: clamp(5px, 0.55vw, 10px) solid var(--ink); background: var(--yellow); }
+.ways a, .ways button { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: 0 8px 0 12px; border: 0; border-left: var(--rule); background: none; text-align: left; text-decoration: none; }
+.ways b { font: 400 clamp(22px, 2.6vw, 50px) / 1 var(--narrow); }
+.ways span { margin-top: 5px; font-size: clamp(14px, 1.12vw, 22px); font-weight: 550; line-height: 1.15; }
+.ways .portfolio { background: var(--ink); color: var(--yellow); }
+.ways .portfolio span { color: var(--paper); }
+.ways :focus-visible { z-index: 1; }
+@media (hover: hover) {
+  .ways :is(a, button):hover { background: var(--ink); color: var(--yellow); }
+  .ways .portfolio:hover { background: var(--paper); color: var(--ink); }
+  .ways .portfolio:hover span { color: inherit; }
+}
+
+/* Without scripts nothing can be turned, so both sides lie on the desk. */
+html:not(.js) .table { height: auto; }
+html:not(.js) .desk { container-type: inline-size; padding: 40px 0; }
+html:not(.js) .leaf { --mm: min((100cqw - 2 * var(--gutter)) / 90, 8px); height: auto; }
+html:not(.js) .leaf::before, html:not(.js) .turn { display: none; }
+html:not(.js) .turner { display: grid; gap: 28px; height: auto; }
+html:not(.js) .side { position: relative; inset: 0; height: calc(50 * var(--mm)); }
+html:not(.js) .ways { grid-template-columns: repeat(5, 1fr); }
+
+@container desk (max-aspect-ratio: 1/1) {
+  .leaf { --air: clamp(44px, 10cqh, 104px); --mm: min((100cqw - 44px) / 50, (100cqh - var(--air)) / 90, 11px); }
+}
+/* Where equal parts are too narrow for the e-mail address, each is as wide as what it says. */
+@media (max-width: 1120px) {
+  .ways, html:not(.js) .ways { grid-template-columns: repeat(6, auto); }
+  .ways a, .ways button { min-width: min-content; }
+  .ways .email { white-space: nowrap; }
+}
+@media (max-width: 990px), (max-height: 480px) {
+  .ways { min-height: 62px; }
+  .ways a, .ways button { padding: 0 4px 0 10px; }
+  .ways span { display: none; }
+}
+/* On a phone the ground is black and shows as the lines between the parts. */
+@media (max-width: 620px) {
+  .ways { grid-template-columns: 1.35fr 1fr 1fr; gap: 3px; padding: 0; background: var(--ink); }
+  .ways a, .ways button { min-height: 60px; padding-left: 12px; border: 0; background: var(--yellow); }
+  .ways .whatsapp, .ways .save { padding-left: var(--gutter); }
+  html:not(.js) .ways { grid-template-columns: repeat(2, 1fr); }
+  html:not(.js) .ways .portfolio { grid-column: 1 / -1; }
+}
+@media (max-width: 345px) {
+  .ways b { font-size: 20px; }
+}
+/* Themes of high contrast take the colours of the card away, and with them its edges. */
+@media (forced-colors: active) {
+  .side { outline: 2px solid CanvasText; outline-offset: -2px; }
+  .cut::before { --mark: linear-gradient(CanvasText, CanvasText); }
+  .ways { gap: 0; }
+  .ways a, .ways button { border: 1px solid; }
+}
+
+/* On paper: two pages, each one side of the card with 3 mm around it to cut off. npm run card prints it ten times as large,
+   because a browser rounds lines to whole pixels, and then brings it back to size. */
+@media print {
+  @page { size: 96mm 56mm; margin: 0; }
+  .ways, .table ~ *, .cut::before, .turner::before, .turner::after, .side::after { display: none !important; }
+  .table, .desk, .leaf, .turner { display: block; width: auto; height: auto; min-height: 0; padding: 0; border: 0; container: none; perspective: none; transform: none !important; animation: none !important; }
+  .leaf { --mm: 1mm; --bleed: calc(3 * var(--mm)); --legible: 0px; }
+  .side { position: relative; inset: 0; width: calc(96 * var(--mm)); height: calc(56 * var(--mm)); break-after: page; transform: none !important; }
+  .side:last-child { break-after: auto; }
+}
