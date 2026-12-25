@@ -34,7 +34,8 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 .card h4 a::after { content: ""; position: absolute; inset: -12px 0; }
 .card p { margin-top: 0.4em; }
 .card .state { display: flex; align-items: baseline; gap: 0.5em; font-weight: 600; }
-.card .go { display: none; margin-top: 0.55em; font-weight: 650; }
+/* Tall enough for a finger, and above the title of the next card, which reaches up to it. */
+.card .go { display: none; position: relative; z-index: 1; margin-block: calc(0.55em - 10px) -10px; padding-block: 10px; font-weight: 650; }
 .card > :not(h4) { transition: opacity 0.28s; }
 .past .card, .later .card { color: #333; }
 /* What is still far ahead on a past day says only its name and when it starts, or that day would be the tallest of all. */
@@ -79,7 +80,6 @@ html:not(.js) .now .card:not(.lead) .body { flex-basis: 100%; order: 1; }
   /* One column under another: here each day is as high as its cards, unless the date is moving by itself. */
   .tablica:not([data-plays]) .board { min-height: 0 !important; }
   .col:has(ul:empty):not(:has(.none)) { display: none; }
-  .now .card.lead .go, .card .go { margin-block: calc(0.55em - 10px) -10px; padding-block: 10px; }
   /* The rule between two columns belongs to the heading below it and moves with it. */
   .col, .col.past, .col.later { padding: 17px var(--gutter) 26px; border-left: 0; }
   .col:not(.now) h3::before { content: ""; position: absolute; top: -17px; right: calc(var(--gutter) * -1); left: calc(var(--gutter) * -1); height: 3px; background: var(--ink); }

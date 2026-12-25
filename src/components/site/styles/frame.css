@@ -47,8 +47,9 @@
   .top, .foot, .skip { display: none !important; }
 }
 
-/* The way back from a page to the home page. */
-.back { display: inline-block; padding: 12px 0; font-weight: 650; }
+/* The way back from a page to the home page. Relative, because the tall letters of the heading below reach up into it and
+   would take the taps. */
+.back { display: inline-block; position: relative; padding: 12px 0; font-weight: 650; }
 @media (hover: hover) {
   .back:hover { background: none; color: inherit; text-decoration-thickness: 4px; }
 }
