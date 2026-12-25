@@ -24,11 +24,12 @@ export function ProductScreen({ id, alt, layer, part }: Props) {
   const marks = part?.marks ?? [];
   const isAbsent = part !== null && !part.screen;
   const distance = marks.length ? (part?.isFar ? "close far" : "close") : isAbsent ? "absent" : "";
-  const [x, y] = part?.lookAt ?? middleOf(marks);
+  const { zoom, lookAt } = part?.wide ?? {};
+  const view = { ...pointAt("--at", part?.lookAt ?? middleOf(marks)), ...(lookAt && { "--wide-zoom": zoom, ...pointAt("--wide", lookAt) }) };
 
   return (
     <div className="shot" data-layer={layer} data-screen={id}>
-      <div className={`plane ${distance}`} style={{ "--at-x": x / 1440, "--at-y": y / 900 } as CSSProperties}>
+      <div className={`plane ${distance}${lookAt ? " wide" : ""}`} style={view as CSSProperties}>
         <Image src={SCREENS[id]} alt={layer === "top" ? alt : ""} sizes={SIZES} loading={id === STRUMMY_PARTS[0].screen ? "eager" : "lazy"} />
         {marks.map(([left, top, width, height]) => (
           <i key={`${part?.id}-${top}`} className="pen" style={{ "--x": left, "--y": top, "--w": width, "--h": height } as CSSProperties} />
@@ -37,6 +38,8 @@ export function ProductScreen({ id, alt, layer, part }: Props) {
     </div>
   );
 }
+
+const pointAt = (name: string, [x, y]: [number, number]) => ({ [`${name}-x`]: x / 1440, [`${name}-y`]: y / 900 });
 
 function middleOf(marks: Spot[]): [number, number] {
   if (!marks.length) return [720, 450];

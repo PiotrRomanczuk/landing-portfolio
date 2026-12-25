@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import type { Locale } from "@/data/locale";
-import { landOnSection } from "@/lib/motion/landing";
+import { holdSection } from "@/lib/motion/landing";
 import { attachBoard } from "./engine/attach";
 import type { Words } from "./engine/cards";
 
@@ -14,8 +14,9 @@ export function BoardStage({ id, labelledBy, locale, today, words, children }: P
 
   useEffect(() => {
     if (!root.current) return;
+    const land = holdSection();
     const detach = attachBoard(root.current, { locale, serverToday: today, words });
-    landOnSection();
+    land();
     return detach;
   }, [locale, today, words]);
 

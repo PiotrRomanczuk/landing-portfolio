@@ -44,13 +44,17 @@ html:not(.js) .screen .shows { display: none; }
 .shot[data-layer="off"] { display: none; }
 .shot[data-layer="top"] { z-index: 1; animation: sheet 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
 .plane { position: relative; width: calc(var(--cover) * 100%); aspect-ratio: 8 / 5; transform-origin: 0 0; transition: translate 0.9s cubic-bezier(0.6, 0, 0.15, 1), scale 0.9s cubic-bezier(0.6, 0, 0.15, 1), opacity 0.4s; }
-/* --at-x and --at-y: the point to look at, as a share of the screen. The frame never shows what is past the screen's edge. */
+/* --x and --y: the point to look at, as a share of the screen. The frame never shows what is past the screen's edge. */
+.plane { --x: var(--at-x); --y: var(--at-y); }
 .plane.far { --zoom: var(--far-zoom); }
+@media (min-width: 861px) {
+  .plane.wide { --zoom: var(--wide-zoom); --x: var(--wide-x); --y: var(--wide-y); }
+}
 .plane.close {
   scale: var(--zoom);
   translate:
-    clamp((1 / var(--cover) - var(--zoom)) * 100%, (0.5 / var(--cover) - var(--at-x) * var(--zoom)) * 100%, 0%)
-    clamp((1 - var(--zoom)) * 100%, (0.5 - var(--at-y) * var(--zoom)) * 100%, 0%);
+    clamp((1 / var(--cover) - var(--zoom)) * 100%, (0.5 / var(--cover) - var(--x) * var(--zoom)) * 100%, 0%)
+    clamp((1 - var(--zoom)) * 100%, (0.5 - var(--y) * var(--zoom)) * 100%, 0%);
 }
 /* Safari would start the transition of .plane again in the middle of this animation. */
 .shot[data-layer="top"] .plane.close { animation: closer 1s cubic-bezier(0.6, 0, 0.15, 1); transition: opacity 0.4s; }
@@ -67,10 +71,11 @@ html:not(.js) .screen .shows { display: none; }
   height: calc(var(--h) / 9 * 1%);
   background: var(--yellow);
   mix-blend-mode: multiply;
-  transform-origin: 0 50%;
-  animation: draw 0.42s cubic-bezier(0.3, 0.8, 0.2, 1) 0.85s both;
+  animation: mark 0.42s cubic-bezier(0.3, 0.8, 0.2, 1) 0.85s both;
 }
 .pen + .pen { animation-delay: 1.15s; }
+/* Uncovered, not stretched: Safari hides the words under a mark that is being stretched. */
+@keyframes mark { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 /* The picture drives in from the right as the section scrolls into view. */
 @supports (animation-timeline: view()) {

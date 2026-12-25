@@ -21,16 +21,17 @@
 /* The cut-out ends exactly where the shoulders reach the sides of the picture, so no straight cut shows. */
 .portrait {
   --pic: min(49.5vw, calc((100svh - 300px) * 1.2));
+  --cut: 3.4vw;
   position: absolute;
   z-index: 1;
-  right: -3.4vw;
+  right: 0;
   bottom: 0;
-  width: var(--pic);
+  width: calc(var(--pic) - var(--cut));
   height: calc(var(--pic) * 0.7225);
   overflow: hidden;
   pointer-events: none;
 }
-.portrait img { display: block; width: 100%; height: auto; }
+.portrait img { display: block; width: var(--pic); max-width: none; height: auto; }
 
 /* A low window: the name gives way so that the axis stays on the first screen. */
 @media (min-width: 861px) and (max-height: 760px), (min-width: 861px) and (max-height: 1100px) and (min-aspect-ratio: 5/3) {
@@ -43,6 +44,11 @@
 }
 @media (min-width: 861px) and (max-height: 660px) {
   .hero .lead .more { display: none; }
+}
+
+/* A large phone on its side. */
+@media (min-width: 861px) and (max-width: 1000px) and (max-height: 480px) {
+  .portrait { --pic: min(36vw, 90svh); }
 }
 
 /* A portrait tablet has room for a larger drawing. */
@@ -62,7 +68,7 @@
   .hero .btn:not(.wa) { background: transparent; color: var(--ink); }
   .hero .wa { grid-column: 1 / -1; order: -1; min-height: 56px; background: var(--ink); color: var(--paper); }
   .hero .touch-only { order: -1; }
-  .portrait { --pic: 87vw; position: relative; right: 0; margin: 10px calc(var(--gutter) * -1) 0 auto; }
+  .portrait { --pic: 87vw; --cut: 0px; position: relative; margin: 10px calc(var(--gutter) * -1) 0 auto; }
 }
 /* A phone on its side: the drawing is no taller than the window. */
 @media (max-width: 860px) and (max-height: 480px) {

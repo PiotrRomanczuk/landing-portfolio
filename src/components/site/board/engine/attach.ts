@@ -7,6 +7,7 @@ import { collectCards, placeCards, type Words } from "./cards";
 import { listenToHands } from "./controls";
 import { createDial } from "./dial";
 import { createFlight } from "./flight";
+import { liftBoard } from "./lift";
 import { createTour } from "./tour";
 
 /**
@@ -53,12 +54,15 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
   function tell() {
     if (!isVisitors || tour.isOn()) return;
     const now = cards.filter((card) => card.column === "now").sort((a, b) => a.index - b.index);
-    told!.textContent = `${thumb!.querySelector(".when")?.textContent}. ${words.now}: ${now.map((card) => card.title.textContent).join(", ")}.`;
+    const sentence = `${thumb!.querySelector(".when")?.textContent}. ${words.now}: ${now.map((card) => card.title.textContent).join(", ")}.`;
+    if (told!.textContent !== sentence) told!.textContent = sentence;
   }
 
   /** The board keeps the height of its tallest day, so the page below stays still while the date moves. */
   function fit() {
     dial.measure();
+    // Held meanwhile: Safari and Firefox lose the visitor's place in a page that gets shorter even for a moment.
+    root.style.minHeight = `${root.offsetHeight}px`;
     board!.style.minHeight = "";
     let tallest = 0;
     for (let mark = 0; mark <= line.last; mark++) {
@@ -66,14 +70,12 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
       tallest = Math.max(tallest, board!.offsetHeight);
     }
     board!.style.minHeight = `${tallest}px`;
+    root.style.minHeight = "";
     shown = "";
     dial.set(dial.place(), false);
   }
 
-  function lift() {
-    if (board!.getBoundingClientRect().top < window.innerHeight * 0.55) return;
-    window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY, behavior: wantsStill() ? "auto" : "smooth" });
-  }
+  const lift = () => liftBoard({ root, board, track });
 
   /** While the date moves by itself, the board keeps its height on a phone too (board.css): somebody may be reading below. */
   const keepHeight = (isKept: boolean) => root.toggleAttribute("data-plays", isKept);

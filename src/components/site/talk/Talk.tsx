@@ -1,3 +1,5 @@
+import Image from "next/image";
+import portrait from "@/assets/portrait-cut.webp";
 import { CONTACT, CV_PDF, mailHref, telHref, VCARD, WA_TEXT, waHref } from "@/data/contact";
 import { ANCHORS, type Locale } from "@/data/locale";
 import { TALK } from "@/data/talk";
@@ -53,6 +55,9 @@ export function Talk({ locale }: { locale: Locale }) {
         </div>
       </dl>
       <MessageForm copy={form} locale={locale} whatsapp={wa} />
+      <div className="listener">
+        <Image src={portrait} alt="" sizes="(max-width: 1199px) 1px, 29vw" />
+      </div>
     </section>
   );
 }

@@ -22,10 +22,13 @@ export function StrummyTour({ copy }: { copy: StrummyCopy }) {
     intent.current = window.setTimeout(() => pick(part), INTENT_MS);
   };
 
-  /** On a phone the picture stands above the list: it comes back into view when a part is chosen. */
+  /**
+   * On a phone the picture stands above the list: it comes back into view when a part is chosen. Under a mouse the list has to
+   * stay where it is, or the pointer would stand on another part and choose that one.
+   */
   const choose = (part: StrummyPart) => {
     pick(part).then(fetchAll);
-    figure.current?.scrollIntoView({ block: "nearest" });
+    if (matchMedia("(hover: none)").matches) figure.current?.scrollIntoView({ block: "nearest" });
   };
 
   return (

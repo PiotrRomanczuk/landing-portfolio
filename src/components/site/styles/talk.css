@@ -2,6 +2,9 @@
 .talk { position: relative; padding: 0 var(--gutter) clamp(70px, 7vw, 130px); background: var(--yellow); overflow: clip; }
 .strings { display: block; width: calc(100% + 2 * var(--gutter)); height: clamp(150px, 15vw, 270px); margin: 0 calc(var(--gutter) * -1); overflow: visible; cursor: crosshair; touch-action: pan-y; }
 .strings path { fill: none; stroke: var(--ink); vector-effect: non-scaling-stroke; }
+@media (forced-colors: active) {
+  .strings path { stroke: CanvasText; }
+}
 .talk .hint { margin-top: 6px; font-weight: 600; }
 html:not(.js) .talk .hint { visibility: hidden; }
 .talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, 14.375rem); }
@@ -33,6 +36,15 @@ html:not(.js) .write, html:not(.js) .copies button { display: none; }
 .write [role="alert"]:empty { display: none; }
 .write .route { font-size: 0.88em; }
 .write .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* On a wide window the drawing stands on the rule of the footer, as it does on the date axis in the first screen. It makes room
+   for the open form. Without scripts there is no form, and too little height for the head. On a tablet the buttons need the room. */
+.listener { display: none; }
+@media screen and (min-width: 1200px) {
+  .js .listener { --pic: min(29vw, 36rem); display: block; position: absolute; right: -2vw; bottom: 0; width: var(--pic); height: calc(var(--pic) * 0.7225); overflow: hidden; pointer-events: none; }
+  .listener img { display: block; width: 100%; height: auto; }
+  .js .write[open] + .listener { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .talk .hint { display: none; }

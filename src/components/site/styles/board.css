@@ -27,8 +27,8 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 .reviewed { padding: 14px var(--gutter) 0; font-size: 0.88em; }
 
 .card { position: relative; }
-/* Walking back with the keyboard, a link stops below the axis, not under it. */
-.board a { scroll-margin-top: calc(var(--axis) + 22px); }
+/* Walking back with the keyboard, a link and the button stop below the axis, not under it. */
+.board a, .play { scroll-margin-top: calc(var(--axis) + 22px); }
 .card h4 { position: relative; isolation: isolate; width: fit-content; transform-origin: 0 0; font: 400 clamp(1.125rem, 1.3vw, 1.6875rem) / 1.14 var(--wide); letter-spacing: -0.015em; text-wrap: balance; transition: color 0.3s; }
 /* The title of a small card can be a link: easy to hit with a finger. */
 .card h4 a::after { content: ""; position: absolute; inset: -12px 0; }

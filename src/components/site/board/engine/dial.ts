@@ -11,7 +11,7 @@ type Options = {
   todayWord: string;
   /** Called after every step, with the new place. */
   onMove: (place: number, animate: boolean) => void;
-  /** Called when a glide has ended. */
+  /** Called when the date has come to rest on a marked day. */
   onRest: () => void;
 };
 
@@ -83,8 +83,10 @@ export function createDial({ track, thumb, line, locale, todayWord, onMove, onRe
     heading: () => (frame ? goal : Math.round(place)),
     /** A date left between two marked days goes to the nearer one. */
     settle: () => {
+      if (frame) return;
       const nearest = Math.round(place);
-      if (!frame && nearest !== place) glide(nearest, 60 + 300 * Math.abs(nearest - place));
+      if (nearest === place) onRest();
+      else glide(nearest, 60 + 300 * Math.abs(nearest - place));
     },
     /** Reads the sizes again: after a resize, or when the fonts have come. */
     measure: () => {

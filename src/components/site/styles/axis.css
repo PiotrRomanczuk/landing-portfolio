@@ -39,9 +39,10 @@
   will-change: transform;
 }
 .thumb:active { cursor: grabbing; }
-.thumb b { font: 400 clamp(26px, 3.15vw, 60px) / 1 var(--narrow); letter-spacing: -0.012em; white-space: nowrap; }
-/* "25 Dec 2026" is longer than "25.12.2026". */
-.thumb b:lang(en) { font-size: clamp(23px, 2.84vw, 54px); }
+/* As large as the dates beside it, unless the widest date of the years to come, 08.08.2030, would not fit. */
+.thumb b { font: 400 min(clamp(26px, 3.15vw, 60px), 3.759cqw - 5px) / clamp(26px, 3.15vw, 60px) var(--narrow); letter-spacing: -0.012em; white-space: nowrap; }
+/* "20 May 2030" is longer still. */
+.thumb b:lang(en) { font-size: min(clamp(23px, 2.84vw, 54px), 3.459cqw - 4.6px); }
 .thumb .what { color: var(--paper); }
 .thumb:focus-visible { outline-color: var(--paper); outline-offset: -7px; box-shadow: none; }
 .grip { position: absolute; right: 12px; bottom: 17%; width: 10px; height: clamp(13px, 1.1vw, 22px); border: solid var(--yellow); border-width: 0 3px; }
@@ -74,12 +75,13 @@ html:not(.js) .grip { display: none; }
   .stops, .thumb { --tw: 108px; }
   .stops button { width: max(30px, calc((100cqw - 108px) / (var(--n) - 1) - 1px)); padding-left: 3px; }
   .thumb { padding-left: 9px; }
+  .thumb b { font-size: 22px; }
   .grip { right: 6px; width: 7px; }
 }
 @media (max-width: 345px) {
   .stops b { font-size: 13px; }
 }
-@media (max-height: 480px) {
+@media (max-height: 300px) {
   .axis { position: relative; }
 }
 @media (forced-colors: active) {

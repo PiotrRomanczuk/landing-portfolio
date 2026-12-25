@@ -9,7 +9,7 @@
 .entry dl { display: grid; gap: 14px; }
 .entry dl div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 14px; }
 .entry dt { font-weight: 650; }
-.entry del { font-weight: 600; text-decoration: none; }
+.entry del { font-weight: 600; }
 .entry.band { margin: 0 calc(var(--gutter) * -1); padding-inline: var(--gutter); border-bottom: var(--rule); background: var(--yellow); }
 .entry.band a { font-weight: 650; }
 @media (pointer: coarse) {

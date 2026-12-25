@@ -89,7 +89,7 @@ export const BOARD: Both<BoardCopy> = tidy({
     cards: {
       ims: {
         title: "IMS at Iliard",
-        body: "The company's internal system for managing timesheets, invoices and HR. I'm responsible for the whole product, not for one module.",
+        body: "The company's internal system for managing timesheets, invoices and HR. I'm responsible for the whole product, not just one module.",
         state: "{dates}, now being rolled out",
         link: "More about IMS",
       },

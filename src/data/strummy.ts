@@ -25,10 +25,12 @@ export type StrummyPart = {
   lookAt?: [number, number];
   /** The mark and what it is about are far apart: look from a greater distance. */
   isFar?: boolean;
+  /** Another view for a wide window, which has room for more of the screen. */
+  wide?: { zoom: number; lookAt: [number, number] };
 };
 
 export const STRUMMY_PARTS: StrummyPart[] = [
-  { id: "students", status: "built", screen: "student", marks: [[964, 691, 414, 21], [964, 713, 412, 22]] },
+  { id: "students", status: "built", screen: "student", marks: [[964, 691, 414, 21], [964, 713, 412, 22]], wide: { zoom: 1.22, lookAt: [893, 435] } },
   { id: "lessons", status: "built", screen: "calendar", marks: [[918, 609, 128, 60]], lookAt: [840, 490], isFar: true },
   { id: "songs", status: "built", screen: "songs", marks: [[268, 202, 358, 26], [280, 248, 108, 34]], lookAt: [495, 320] },
   { id: "assignments", status: "built", screen: "assignments", marks: [[268, 163, 232, 22]], lookAt: [495, 320] },
