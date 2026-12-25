@@ -6,7 +6,7 @@
 .sheet { width: min(900px, 100%); margin: 0 auto; padding: clamp(22px, 5.6vw, 58px); background: var(--paper); font-size: 0.9688rem; line-height: 1.42; }
 .sheet h1 { font-size: clamp(2.125rem, 6.4vw, 3.875rem); }
 .sheet .role { margin-top: 8px; font: 400 clamp(1.3125rem, 3vw, 1.75rem) / 1.1 var(--wide); letter-spacing: -0.02em; }
-.sheet .reach { display: flex; flex-wrap: wrap; gap: 0 1.6em; margin-top: 10px; font-weight: 600; }
+.sheet .reach { display: flex; flex-wrap: wrap; gap: 0 1.3em; margin-top: 10px; font-weight: 600; }
 .sheet .summary { margin: 20px 0 6px; font-size: 1.125rem; font-weight: 500; line-height: 1.36; }
 .sheet section { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 0 22px; margin-top: 18px; padding-top: 12px; border-top: var(--rule); }
 .sheet h2 { font: 400 1.5rem / 1 var(--narrow); letter-spacing: 0; }
