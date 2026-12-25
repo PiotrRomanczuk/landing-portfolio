@@ -63,7 +63,7 @@ export const BOARD: Both<BoardCopy> = tidy({
       chef: { title: "Kucharz", body: "Polska, Irlandia, Holandia." },
       billing: {
         title: "Strummy: rozliczenia lekcji",
-        body: "Karnety, saldo lekcji i wpłaty są napisane i przetestowane.",
+        body: "Kod karnetów, salda lekcji i wpłat jest napisany i przetestowany.",
         state: "czekają na wydanie",
       },
       certificates: { title: "Certyfikaty PRINCE2 i Scrum", body: "Jeszcze ich nie mam, dlatego stoją tutaj.", state: "w planie" },
@@ -107,7 +107,7 @@ export const BOARD: Both<BoardCopy> = tidy({
       chef: { title: "Chef", body: "Poland, Ireland, the Netherlands." },
       billing: {
         title: "Strummy: billing for lessons",
-        body: "Lesson packages, balance and payments are written and tested.",
+        body: "The code for lesson packages, balance and payments is written and tested.",
         state: "waiting for release",
       },
       certificates: { title: "PRINCE2 and Scrum certificates", body: "I don't hold them yet, so they are still a plan.", state: "planned" },

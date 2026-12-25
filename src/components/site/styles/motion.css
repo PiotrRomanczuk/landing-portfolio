@@ -30,7 +30,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  html.ready { scroll-behavior: auto; }
+  html.ready:not(:has(:focus-visible)) { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .strike { background-size: 100% 0.11em !important; }
 }

@@ -1,5 +1,5 @@
 /* Cookie consent. Sticky inside its own part of the page, so it never covers the first screen, the board or the contact. */
-.cookies { position: sticky; z-index: 5; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(16px, 2vw, 40px); padding: 14px var(--gutter); border-top: var(--rule); background: var(--paper); color: var(--ink); }
+.cookies { position: sticky; z-index: 5; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(16px, 2vw, 40px); padding: 14px var(--gutter) max(14px, env(safe-area-inset-bottom)); border-top: var(--rule); background: var(--paper); color: var(--ink); }
 .cookies p { flex: 1 1 22em; }
 .cookies .choice { display: flex; gap: 10px; }
 .cookies .btn { min-height: 46px; }
@@ -8,7 +8,7 @@
 main :has(> .cookies) > :not(.cookies) :is(a, button, figure) { scroll-margin-bottom: 160px; }
 /* Asked again in the footer, the question stands in its own frame under the button that opened it. */
 .foot .again { flex-basis: 100%; }
-.foot .cookies { position: static; border: var(--rule); font-weight: 450; }
+.foot .cookies { position: static; padding-bottom: 14px; border: var(--rule); font-weight: 450; }
 
 @media (max-width: 860px) {
   .cookies .choice { flex: 1 1 100%; }

@@ -76,7 +76,7 @@ export const TALK: Both<TalkCopy> = tidy({
       message: "Message",
       send: "Send",
       sending: "Sending…",
-      sent: "Thanks, your message is in. I'll reply to the contact you left.",
+      sent: "Thanks, your message is in. I'll get back to you by e-mail or phone.",
       invalid: "Please add your e-mail or phone and a message (min. 5 characters).",
       failed: "Couldn't send. Try again or",
       instead: "write on WhatsApp",

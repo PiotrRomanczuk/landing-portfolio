@@ -7,8 +7,10 @@
   --wide: var(--font-gothic-expanded), "Arial Black", sans-serif;
   --narrow: var(--font-gothic-condensed), "Arial Narrow", sans-serif;
   --text: var(--font-gothic), Arial, sans-serif;
-  /* On a phone on its side the text keeps clear of the camera. */
+  /* On a phone on its side the text keeps clear of the camera, which can take 62 px on either side. The largest words measure
+     themselves by the room that is left. */
   --gutter: max(clamp(20px, 4vw, 96px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --room: calc(100vw - 2 * var(--gutter));
   --top: 60px;
   --axis: clamp(96px, 8.6vw, 160px);
   --body: clamp(1.0625rem, 1.28vw, 1.5625rem);
@@ -20,7 +22,8 @@
 /* Cards fly in from beyond the edge. Set on both: a rule on the body alone goes to the window, and the page still grows wider. */
 html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html.ready { scroll-behavior: smooth; }
+/* Not while somebody walks with the keyboard: a page still gliding to one link would carry the next one out of sight. */
+html.ready:not(:has(:focus-visible)) { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 450 var(--body) / 1.42 var(--text); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }

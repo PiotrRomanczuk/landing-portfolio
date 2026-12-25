@@ -7,7 +7,7 @@
 }
 .talk .hint { margin-top: 6px; font-weight: 600; }
 html:not(.js) .talk .hint { visibility: hidden; }
-.talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, 14.375rem); }
+.talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, var(--room) * 0.1095, 14.375rem); }
 .talk .who { margin-bottom: 1.3em; font-size: clamp(1.125rem, 1.5vw, 1.875rem); font-weight: 600; }
 .copies { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 22px; }
 .copies div { display: flex; align-items: center; gap: 10px; }
@@ -50,7 +50,7 @@ html:not(.js) .write, html:not(.js) .copies button { display: none; }
   .talk .hint { display: none; }
 }
 @media (max-width: 860px) {
-  .talk h2 { font-size: 9.5vw; }
+  .talk h2 { font-size: min(9.5vw, var(--room) * 0.1095); }
   .talk .actions { display: grid; }
 }
 @media print {

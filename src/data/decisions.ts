@@ -41,7 +41,7 @@ export const LOG: Both<LogCopy> = tidy({
         title: "Zostają tylko liczby, które umiem pokazać",
         rows: [
           { label: "Skreślone", text: "Liczby bez dowodu", struck: true },
-          { label: "Wynik", text: "Strummy, wersja produkcyjna z 7.12.2026: 2147 zapisanych zmian, 541 plików z testami." },
+          { label: "Wynik", text: "Strummy, wersja produkcyjna z 07.12.2026: 2147 zapisanych zmian, 541 plików z testami." },
         ],
       },
       {
@@ -52,7 +52,7 @@ export const LOG: Both<LogCopy> = tidy({
         rows: [
           { label: "Skreślone", text: "Stripe i rachunek na koniec miesiąca", struck: true },
           { label: "Dlaczego", text: "Faktury i pieniądze zostają w inFakcie, więc Strummy nie trzyma danych kart." },
-          { label: "Wynik", text: "Karnety, saldo i wpłaty napisane, czekają na wydanie. Płatności online jeszcze nie ma." },
+          { label: "Wynik", text: "Kod karnetów, salda i wpłat jest gotowy i czeka na wydanie. Płatności online jeszcze nie ma." },
         ],
       },
       {
@@ -92,7 +92,7 @@ export const LOG: Both<LogCopy> = tidy({
         id: "provable",
         date: "7 Dec 2026",
         product: "This site",
-        title: "Only the numbers I can show stay",
+        title: "I kept only the numbers I can prove",
         rows: [
           { label: "Crossed out", text: "Numbers without proof", struck: true },
           { label: "Outcome", text: "Strummy, production branch on 7 Dec 2026: 2,147 commits and 541 test files." },
@@ -106,7 +106,7 @@ export const LOG: Both<LogCopy> = tidy({
         rows: [
           { label: "Crossed out", text: "Stripe and an invoice at the end of the month", struck: true },
           { label: "Why", text: "Invoices and money stay in inFakt, a Polish accounting service, so Strummy holds no card data." },
-          { label: "Outcome", text: "Packages, balance and payments are written and waiting for release. There is no online payment yet." },
+          { label: "Outcome", text: "The code for packages, balance and payments is written and waiting for release. There is no online payment yet." },
         ],
       },
       {
