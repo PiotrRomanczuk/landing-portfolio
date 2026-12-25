@@ -32,7 +32,8 @@ Every sentence is data in `src/data`, both languages side by side. TypeScript re
 | --- | --- | --- |
 | a card or a marked day on the board | `board.ts` (dates), `board-copy.ts` (texts; `{dates}` puts in the dates of the card) | set `BOARD_REVIEWED` to today |
 | a decision | `decisions.ts` | |
-| the parts of Strummy, its screens, what the pen marks | `strummy.ts`, `src/assets/strummy` | |
+| the parts of Strummy, what the pen marks | `strummy.ts` | |
+| the drawing, a screen of Strummy | the picture in `src/assets` | `npm run pictures` |
 | what may be said about IMS | `ims.ts` | |
 | the CV | `cv.ts` | `npm run build && npm run start`, and in another window `npm run cv` |
 | the front and the back of the card | `card.ts`, `contact.ts` | `npm run card` in the same way, if you print it |
@@ -69,6 +70,7 @@ npm run test:e2e       # PORT=<port> tests a site that is already running there
 ```bash
 npm run cv                          # print both CV files from a built, running site (CV_BASE_URL, CHROMIUM_PATH)
 npm run card                        # print the business cards the same way (CARD_BASE_URL, CHROMIUM_PATH)
+npm run pictures                    # make the drawing and the screens in all widths again
 npm run qr                          # draw the QR codes on the back of the card again
 npm run data:github                 # refresh the GitHub snapshot of the old portfolio (set GITHUB_TOKEN for full data)
 npm run screenshots:projects        # capture the old portfolio's project screenshots

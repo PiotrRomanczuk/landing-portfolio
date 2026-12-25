@@ -1,9 +1,8 @@
-import Image from "next/image";
-import portrait from "@/assets/portrait-cut.webp";
 import { CONTACT, CV_PDF, mailHref, telHref, VCARD, WA_TEXT, waHref } from "@/data/contact";
 import { HERO } from "@/data/hero";
 import type { Locale } from "@/data/locale";
 import { UI } from "@/data/ui";
+import { Picture } from "../frame/Picture";
 import "../styles/hero.css";
 
 /** The first screen: who and where, what now, how to reach. With the date axis under it, it fills the window. */
@@ -44,7 +43,7 @@ export function Hero({ locale }: { locale: Locale }) {
         </a>
       </div>
       <div className="portrait">
-        <Image src={portrait} alt={alt} sizes="(max-width: 860px) 87vw, 50vw" preload fetchPriority="high" />
+        <Picture name="portrait" alt={alt} sizes="(max-width: 860px) 87vw, 50vw" loading="eager" fetchPriority="high" />
       </div>
     </section>
   );

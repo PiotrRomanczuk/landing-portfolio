@@ -1,11 +1,10 @@
-import Image from "next/image";
-import portrait from "@/assets/portrait-cut.webp";
 import { CARD } from "@/data/card";
 import CODES from "@/data/card-qr.json";
 import { CONTACT } from "@/data/contact";
 import { HERO } from "@/data/hero";
 import type { Locale } from "@/data/locale";
 import { SITE_HOST } from "@/lib/site";
+import { Picture } from "../frame/Picture";
 
 /** Both sides of the card. The same markup is the picture on the screen and the file for the printer (npm run card). */
 export function BusinessCard({ locale }: { locale: Locale }) {
@@ -23,7 +22,7 @@ export function BusinessCard({ locale }: { locale: Locale }) {
           <span className="on-paper">{SITE_HOST}</span>
         </p>
         <div className="drawing">
-          <Image src={portrait} alt={HERO[locale].portrait} sizes="(max-aspect-ratio: 1/1) 100vw, 60vw" preload fetchPriority="high" />
+          <Picture name="portrait" alt={HERO[locale].portrait} sizes="(max-aspect-ratio: 1/1) 100vw, 60vw" loading="eager" fetchPriority="high" />
         </div>
       </div>
       <div className="side verso">

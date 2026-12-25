@@ -15,6 +15,7 @@
     "sanity:typegen": "npm run sanity:extract && sanity typegen generate",
     "sanity:cors:add-localhost": "sanity cors add http://localhost:3000 --credentials",
     "qr": "node scripts/generate-qr.mjs",
+    "pictures": "node scripts/generate-pictures.mjs",
     "cv": "node scripts/generate-cv-pdf.mjs",
     "card": "node scripts/generate-card-pdf.mjs"
   },

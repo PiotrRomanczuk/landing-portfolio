@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { STRUMMY_PARTS, type StrummyCopy, type StrummyPart } from "@/data/strummy";
-import { ProductScreen, SCREEN_IDS } from "./ProductScreen";
+import { SCREEN_IDS, STRUMMY_PARTS, type StrummyCopy, type StrummyPart } from "@/data/strummy";
+import { ProductScreen } from "./ProductScreen";
 import { screenOf, useTour } from "./useTour";
 
 /** A mouse that only crosses the list on its way elsewhere should not turn the screens over. */

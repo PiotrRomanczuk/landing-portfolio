@@ -7,7 +7,9 @@ export type Spot = [number, number, number, number];
 /** Every id needs a name and a caption in both languages. */
 export type PartId = "students" | "lessons" | "songs" | "assignments" | "theory" | "assistant" | "lesson" | "billing";
 export type PartStatus = "built" | "building" | "waiting";
-export type ScreenId = "dashboard" | "student" | "calendar" | "songs" | "assignments" | "fretboard";
+/** Every screen is a picture made by `npm run pictures`. */
+export const SCREEN_IDS = ["dashboard", "student", "calendar", "songs", "assignments", "fretboard"] as const;
+export type ScreenId = (typeof SCREEN_IDS)[number];
 
 export const STRUMMY_REPO_URL = "https://github.com/PiotrRomanczuk/strummy";
 

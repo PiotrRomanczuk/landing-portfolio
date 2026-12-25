@@ -1,15 +1,6 @@
-import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties } from "react";
-import assignments from "@/assets/strummy/assignments.webp";
-import calendar from "@/assets/strummy/calendar.webp";
-import dashboard from "@/assets/strummy/dashboard.webp";
-import fretboard from "@/assets/strummy/fretboard.webp";
-import songs from "@/assets/strummy/songs.webp";
-import student from "@/assets/strummy/student.webp";
 import { STRUMMY_PARTS, type ScreenId, type Spot, type StrummyPart } from "@/data/strummy";
-
-const SCREENS: Record<ScreenId, StaticImageData> = { dashboard, student, calendar, songs, assignments, fretboard };
-export const SCREEN_IDS = Object.keys(SCREENS) as ScreenId[];
+import { Picture } from "../frame/Picture";
 
 /** As wide as a screen gets when the view moves closer: see --zoom and --cover in strummy.css. */
 const SIZES = "(max-width: 860px) 312vw, 90vw";
@@ -30,7 +21,7 @@ export function ProductScreen({ id, alt, layer, part }: Props) {
   return (
     <div className="shot" data-layer={layer} data-screen={id}>
       <div className={`plane ${distance}${lookAt ? " wide" : ""}`} style={view as CSSProperties}>
-        <Image src={SCREENS[id]} alt={layer === "top" ? alt : ""} sizes={SIZES} loading={id === STRUMMY_PARTS[0].screen ? "eager" : "lazy"} />
+        <Picture name={id} alt={layer === "top" ? alt : ""} sizes={SIZES} loading={id === STRUMMY_PARTS[0].screen ? "eager" : "lazy"} />
         {marks.map(([left, top, width, height]) => (
           <i key={`${part?.id}-${top}`} className="pen" style={{ "--x": left, "--y": top, "--w": width, "--h": height } as CSSProperties} />
         ))}
