@@ -21,12 +21,15 @@ test("portfolio has no readable text under 12px", async ({ page }) => {
 
 test("the tool strip lists each tool once when it cannot move", async ({ page }) => {
   await page.goto("/portfolio");
-  const visibleWords = () =>
-    page.locator(".marquee-word").evaluateAll((els) => els.filter((el) => el.getClientRects().length).map((el) => el.textContent));
-  // Polled: when hydration fails React replaces the page's elements, and one read can land in between.
-  await expect.poll(async () => (await visibleWords()).length).toBeGreaterThan(5);
-  const words = await visibleWords();
-  expect(new Set(words).size).toBe(words.length);
+  // One polled read for both checks: when hydration fails React replaces the page's elements, and a read can land in between.
+  const verdict = async () => {
+    const words = await page
+      .locator(".marquee-word")
+      .evaluateAll((els) => els.filter((el) => el.getClientRects().length).map((el) => el.textContent));
+    if (words.length <= 5) return `only ${words.length} tools on show`;
+    return words.filter((word, i) => words.indexOf(word) !== i).join(", ") || "each once";
+  };
+  await expect.poll(verdict).toBe("each once");
 });
 
 test("touch targets in the work list and contact rows are at least 44px tall", async ({ browser, baseURL }, testInfo) => {

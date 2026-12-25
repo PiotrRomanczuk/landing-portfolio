@@ -1,11 +1,11 @@
 /* Portfolio — light theme. Dark is the base palette in v5d.css.
 
    Two ways in, one palette:
-   1. the visitor's system, in plain CSS: no script, so nothing can arrive late or be undone;
-   2. a choice made with the palette's switch, stored and written on <html data-v5d-theme> by the script in
-      <head> (components/v5d/theme.ts). "dark" there holds the page dark on a light system.
+   1. the visitor's system, in plain CSS: no script, so the first paint cannot be late or undone;
+   2. <html data-v5d-theme> (components/v5d/theme.ts): a stored choice, written by the script in <head>, and once
+      the page is mounted whatever theme is on show. "dark" there holds the page dark on a light system.
 
-   The two blocks below must stay identical: e2e/startup.spec.ts compares the result. .v5d-portfolio keeps the
+   The two blocks below must stay identical: e2e/theme.spec.ts compares the result. .v5d-portfolio keeps the
    always-dark blog shell out. */
 
 :where([data-v5d-theme="light"]) .v5d-root.v5d-portfolio {

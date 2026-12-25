@@ -19,7 +19,7 @@ import { ProjectDetail } from "@/components/v5d/ProjectDetail";
 import { StrummyCase } from "@/components/v5d/StrummyCase";
 import { StackMarquee } from "@/components/v5d/StackMarquee";
 import { usePortfolioMotion } from "@/components/v5d/usePortfolioMotion";
-import { restoreTheme, switchTheme, watchSystemTheme } from "@/components/v5d/theme";
+import { mountTheme, switchTheme } from "@/components/v5d/theme";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import {
   PROJECTS,
@@ -142,10 +142,9 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
   const cmdInputRef = useRef<HTMLInputElement | null>(null);
   const konamiIdx = useRef(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  // A layout effect, and ahead of the motion layer: GSAP reads computed styles as soon as it starts.
+  useLayoutEffect(mountTheme, []);
   usePortfolioMotion(rootRef, filter);
-  // Before the paint that follows a mount: see restoreTheme for when the head script's work is gone.
-  useLayoutEffect(restoreTheme, []);
-  useEffect(watchSystemTheme, []);
 
   const openProject = useMemo(
     () => PROJECTS.find((p) => p.num === openNum) ?? null,

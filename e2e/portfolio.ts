@@ -21,10 +21,17 @@ export const countTransitions = (page: Page) =>
 export const transitions = (page: Page) =>
   page.evaluate(() => (window as unknown as { transitions: number }).transitions);
 
-/** One changed character in server-rendered text is enough for React to give up on hydrating and render the document again. */
-export const breakHydration = (page: Page) =>
-  page.route("**/portfolio", async (route) => {
+/**
+ * One changed character in server-rendered text is enough for React to give up on hydrating and render the document
+ * again. Returns the check that it really did: without it a renamed class would quietly turn this into a normal load.
+ */
+export async function breakHydration(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**/portfolio", async (route) => {
     const response = await route.fetch();
     const html = (await response.text()).replace(/(class="fluency-axis-label">)([^<]+)/, "$1$2!");
     await route.fulfill({ response, body: html });
   });
+  return () => expect(errors.join(" "), "this test has to break hydration for real").toMatch(/#418|hydrat/i);
+}

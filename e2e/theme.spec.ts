@@ -50,15 +50,13 @@ test.describe("a stored theme choice", () => {
   test("survives a failed hydration", async ({ page }) => {
     // React then renders the document again and strips <html> of every attribute it did not write,
     // the head script's included. The page puts the choice back before it paints.
-    const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(error.message));
     await page.emulateMedia({ colorScheme: "dark" });
     await storeChoice(page, "light");
     await countTransitions(page);
-    await breakHydration(page);
+    const expectBroken = await breakHydration(page);
     await page.goto("/portfolio");
     await hydrated(page);
-    expect(errors.join(" "), "this test has to break hydration for real").toMatch(/#418|hydrat/i);
+    expectBroken();
     await expect(page.locator("html")).toHaveAttribute("data-v5d-theme", "light");
     expect(await background(page)).toBe(LIGHT);
     await page.waitForTimeout(600);
@@ -66,41 +64,59 @@ test.describe("a stored theme choice", () => {
   });
 });
 
-test("the system going light while the page is open changes it at once", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/portfolio");
-  await hydrated(page);
-  await page.waitForTimeout(1500);
-  const ink = () => page.locator(".fluency-name span").first().evaluate((el) => getComputedStyle(el).color);
-  const darkInk = await ink();
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect.poll(() => background(page)).toBe(LIGHT);
-  // Eased element by element this takes 0.4 s, and seconds in Safari; cancelled, a frame or two.
-  await page.waitForTimeout(300);
-  const soon = await ink();
-  expect(soon).not.toBe(darkInk);
-  await page.waitForTimeout(700);
-  expect(await ink()).toBe(soon);
-  await expect(page.locator("html")).not.toHaveClass(/theme-switching/);
-});
+test.describe("changing the theme while the page is open", () => {
+  // Eased element by element a change is 1,400 to 1,900 transitions; as one change it is a handful.
+  const HANDFUL = 150;
+  const switched = async (page: Page, colour: string, run: () => Promise<void>) => {
+    const before = await transitions(page);
+    await run();
+    await expect.poll(() => background(page)).toBe(colour);
+    await expect(page.locator("html")).not.toHaveClass(/theme-switching/);
+    await page.waitForTimeout(500);
+    expect((await transitions(page)) - before).toBeLessThan(HANDFUL);
+  };
+  const usePalette = async (page: Page) => {
+    await page.keyboard.press("Control+k");
+    await page.locator(".cmd-input").fill("theme");
+    await page.keyboard.press("Enter");
+  };
 
-test("the palette switches the theme and the choice survives a reload", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/portfolio");
-  await hydrated(page);
-  // From here on: only what the switch itself raises (hydration has its own test above).
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.keyboard.press("Control+k");
-  await page.locator(".cmd-input").fill("theme");
-  await page.keyboard.press("Enter");
-  await expect(page.locator("html")).toHaveAttribute("data-v5d-theme", "light");
-  await expect.poll(() => background(page)).toBe(LIGHT);
-  await expect(page.locator("html")).not.toHaveClass(/theme-switching/);
-  expect(errors).toEqual([]);
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await countTransitions(page);
+    await page.goto("/portfolio");
+    await hydrated(page);
+    // The intro has transitions of its own.
+    await page.waitForTimeout(1500);
+  });
 
-  await page.reload();
-  await hydrated(page);
-  await expect(page.locator("html")).toHaveAttribute("data-v5d-theme", "light");
-  expect(await background(page)).toBe(LIGHT);
+  test("the system going light and dark again is followed at once", async ({ page }) => {
+    await switched(page, LIGHT, () => page.emulateMedia({ colorScheme: "light" }));
+    await switched(page, DARK, () => page.emulateMedia({ colorScheme: "dark" }));
+  });
+
+  test("the palette switches it, and the choice outlives a system change and a reload", async ({ page }) => {
+    // Only what the switch itself raises: a failed hydration has its own test above.
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await switched(page, LIGHT, () => usePalette(page));
+    await switched(page, LIGHT, async () => {
+      await page.emulateMedia({ colorScheme: "light" });
+      await page.emulateMedia({ colorScheme: "dark" });
+    });
+    expect(errors).toEqual([]);
+
+    await page.reload();
+    await hydrated(page);
+    await expect(page.locator("html")).toHaveAttribute("data-v5d-theme", "light");
+    expect(await background(page)).toBe(LIGHT);
+  });
+
+  test("two switches in quick succession end where they started, still without easing", async ({ page }) => {
+    await switched(page, DARK, async () => {
+      await usePalette(page);
+      await usePalette(page);
+    });
+    expect(await page.evaluate(() => localStorage.getItem("v5d-theme"))).toBe("dark");
+  });
 });

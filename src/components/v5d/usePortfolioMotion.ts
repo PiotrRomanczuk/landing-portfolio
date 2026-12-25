@@ -29,8 +29,8 @@ export function usePortfolioMotion(rootRef: RefObject<HTMLDivElement | null>, la
         heroIntro(root);
         sectionMotion(root);
       });
-      // Never tween what has no box. GSAP moves a hidden target under <html> to measure it, once per tween:
-      // 309 moves for the hidden rails, about 20 ms each in Safari's engine, a page frozen for five seconds.
+      // Never tween what has no box. GSAP moves a hidden target under <html> to measure it, three times each:
+      // 309 moves for the 103 hidden rail elements, about 20 ms a move in Safari's engine, a page frozen for seconds.
       mm.add(`${RAILS} and ${MOTION_OK}`, () => railsIntro(root));
       mm.add(`${WIDE} and ${MOTION_OK}`, () => caseHorizontal(root));
       mm.add(NARROW, () => caseStacked(root));
