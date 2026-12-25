@@ -22,7 +22,7 @@
 .card-sheet .who { font-weight: 600; line-height: 1.2; }
 .card-sheet h3 { margin: 0.16em 0 0.3em -0.04em; font: 400 clamp(1.75rem, 2.5vw, 3.375rem) / 1 var(--wide); letter-spacing: -0.03em; }
 .card-sheet h3 + p { font-size: clamp(1rem, 1.15vw, 1.4375rem); line-height: 1.32; }
-.card-sheet .ends { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }
+.card-sheet .ends { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; margin-top: auto; padding-top: 10px; }
 .card-sheet .ends span { font: 400 clamp(1.3125rem, 1.75vw, 2.375rem) / 1 var(--narrow); }
 
 /* The name is the link, and it covers the whole card. The question on WhatsApp lies above it. */
@@ -48,6 +48,9 @@
 @media (max-width: 1080px) {
   .card-sheet ul { grid-template-columns: repeat(2, 1fr); }
   .card-sheet h3 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+}
+@media (min-width: 621px) and (max-width: 720px) {
+  .card-sheet .ends span { font-size: 1.125rem; }
 }
 @media (max-width: 620px) {
   .card-sheet ul { grid-template-columns: 1fr; }

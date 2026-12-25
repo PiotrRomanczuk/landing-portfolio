@@ -102,6 +102,26 @@ test("the strip holds its words in a window of any width", async ({ page }) => {
   }
 });
 
+test("on the cards of the sheet no address runs into the question on WhatsApp", async ({ page }) => {
+  onDesktopOnly();
+  await page.goto(CARD.pl);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  for (const width of [320, 390, 620, 621, 667, 768, 1080, 1081, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const touching = await page.locator(".card-sheet .ends:has(a)").evaluateAll((rows) =>
+      rows.flatMap((row) => {
+        const [address, question] = [...row.children].map((part) => {
+          const words = document.createRange();
+          words.selectNodeContents(part);
+          return words.getBoundingClientRect();
+        });
+        return address.right + 8 > question.left && address.bottom > question.top ? [row.textContent] : [];
+      }),
+    );
+    expect(touching, `${width} px`).toEqual([]);
+  }
+});
+
 test("the keyboard walks to the end of the strip without scrolling the card away", async ({ page }) => {
   await page.goto(CARD.pl);
   const links = strip(page).getByRole("link");
