@@ -29,14 +29,16 @@
 .js .verso { transform: rotateY(180deg) translateZ(calc(var(--thick) / 2)); }
 .js .side::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: calc(var(--shade, 0) * 0.3); pointer-events: none; }
 /* The edges stand half a pixel outside. Exactly in line with the borders of the sides, Chrome cuts the sides along them, and in a
-   scrolled page pieces of the card are missing. */
-.js .turner::before, .js .turner::after { --out: calc(var(--thick) / -2 - 0.5px); content: ""; position: absolute; top: 0; left: var(--out); width: var(--thick); height: 100%; background: var(--ink); transform: rotateY(90deg); }
+   scrolled page pieces of the card are missing. On a card that lies flat nobody sees an edge, so there they are not drawn. */
+.js .turner::before, .js .turner::after { --out: calc(var(--thick) / -2 - 0.5px); content: ""; position: absolute; top: 0; left: var(--out); width: var(--thick); height: 100%; background: var(--ink); opacity: calc(var(--shade, 0) * 40); transform: rotateY(90deg); }
 .js .turner::after { right: var(--out); left: auto; }
 /* The entrance (entrance.ts). It is dealt with the code up and turns over by itself once: this is how the visitor learns that
    it has another side. */
 @keyframes deal { from { transform: translateZ(calc(var(--thick) / -2)) rotateY(-180deg); } }
 [data-entrance="wait"] .turner { transform: translateZ(calc(var(--thick) / -2)) rotateY(-180deg); }
 [data-entrance="run"] .turner { animation: deal 1s cubic-bezier(0.25, 0.9, 0.3, 1) 0.2s backwards; }
+@keyframes thick { from, to { opacity: 1; } }
+[data-entrance="run"] .turner::before, [data-entrance="run"] .turner::after { animation: thick 1s 0.2s; }
 
 .ways { display: grid; grid-template-columns: repeat(6, minmax(min-content, 1fr)); min-height: var(--axis); padding: 0 var(--gutter); border-top: clamp(5px, 0.55vw, 10px) solid var(--ink); background: var(--yellow); }
 .ways a, .ways button { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: 0 8px 0 12px; border: 0; border-left: var(--rule); background: none; text-align: left; text-decoration: none; }
