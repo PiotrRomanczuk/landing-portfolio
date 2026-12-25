@@ -32,7 +32,8 @@
 .verso .scan b { font-size: calc(5 * var(--mm)); line-height: 1.18; }
 .verso .scan, .code { margin-right: calc(var(--bleed) * -1); background: var(--yellow); color: var(--ink); }
 .verso .scan { margin-top: calc(var(--bleed) * -1); padding: var(--bleed) var(--edge) 0; }
-.code { display: block; width: calc(100% + var(--bleed)); height: calc(100% + var(--bleed)); margin-left: 0; padding: calc(4.67 * var(--mm)) calc(5 * var(--mm) + var(--bleed)) calc(4.67 * var(--mm) + var(--bleed)) calc(5 * var(--mm)); border-top: var(--line) var(--ink); fill: currentColor; }
+/* The height is written out: Safari takes a percentage from the whole side here, not from the row, and cuts the code off. */
+.code { display: block; width: calc(100% + var(--bleed)); height: calc(100 / 3 * var(--mm) + var(--bleed)); margin-left: 0; padding: calc(4.67 * var(--mm)) calc(5 * var(--mm) + var(--bleed)) calc(4.67 * var(--mm) + var(--bleed)) calc(5 * var(--mm)); border-top: var(--line) var(--ink); fill: currentColor; }
 
 /* Held upright: on a phone, or on any screen that is taller than wide. */
 @container desk (max-aspect-ratio: 1/1) {
@@ -45,5 +46,5 @@
   .verso dl { grid-row: auto; }
   .verso dd { font-size: calc(5.1 * var(--mm)); }
   .verso .scan { margin-top: 0; padding-top: 0; }
-  .code { padding: calc(4.3 * var(--mm)) calc(8 * var(--mm)); }
+  .code { height: calc(42.8 * var(--mm)); padding: calc(4.3 * var(--mm)) calc(8 * var(--mm)); }
 }
