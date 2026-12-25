@@ -56,7 +56,8 @@
   .hero h1 { margin: 0.2em 0 0.16em -0.05em; font-size: 13.4vw; }
   .hero .role { justify-content: space-between; column-gap: 0.4em; margin: 0.36em 0 0.46em; font-size: 5.4vw; }
   .hero .lead { max-width: none; margin-top: 12px; font-size: 1.125rem; line-height: 1.28; }
-  .hero .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: none; margin-top: 16px; }
+  /* Two columns, or one if the reader's own text size is so large that the words would break. */
+  .hero .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(6.9em, 50% - 5px), 1fr)); gap: 8px; max-width: none; margin-top: 16px; }
   .hero .btn { min-height: 50px; padding: 0 8px; }
   .hero .btn:not(.wa) { background: transparent; color: var(--ink); }
   .hero .wa { grid-column: 1 / -1; order: -1; min-height: 56px; background: var(--ink); color: var(--paper); }

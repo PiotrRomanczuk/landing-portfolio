@@ -28,7 +28,7 @@
 @media screen and (max-width: 860px) {
   .sheet { width: auto; margin-inline: calc(var(--gutter) * -1 + 8px); padding: 24px max(16px, env(safe-area-inset-right)) 34px max(16px, env(safe-area-inset-left)); }
   .sheet section, .job { grid-template-columns: 1fr; }
-  .cv-bar .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .cv-bar .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(6.9em, 50% - 5px), 1fr)); gap: 8px; width: 100%; }
   .cv-bar .btn { padding: 0 0.5em; }
   .cv-bar .solid, .cv-bar .touch-only { grid-column: 1 / -1; }
   .sheet .reach { align-items: center; }

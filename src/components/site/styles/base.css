@@ -17,9 +17,11 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
+/* Cards fly in from beyond the edge. Set on both: a rule on the body alone goes to the window, and the page still grows wider. */
+html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.ready { scroll-behavior: smooth; }
-body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 450 var(--body) / 1.42 var(--text); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 450 var(--body) / 1.42 var(--text); }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2 { font: 400 1em / 0.95 var(--wide); letter-spacing: -0.03em; overflow-wrap: break-word; }
@@ -74,4 +76,9 @@ main { display: block; outline: none; }
 }
 @media (max-width: 345px) {
   :root { --gutter: 14px; }
+}
+/* Themes of high contrast lay a plate under each line of text, which cuts the line above it in tight titles, and drop
+   backgrounds, which the marks of status are made of. */
+@media (forced-colors: active) {
+  h1, h2, .mark { color: CanvasText !important; forced-color-adjust: none; }
 }
