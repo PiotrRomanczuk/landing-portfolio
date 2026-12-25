@@ -35,8 +35,9 @@ const broken = (page: Page) =>
     return [...torn, ...outside.map((element) => element.textContent)];
   });
 
-for (const [width, height, margin] of [[852, 393, 59], [874, 402, 62], [956, 440, 62]]) {
-  test(`words stay whole beside the camera of an iPhone ${width} px long`, async ({ page }) => {
+/** Three iPhones with the camera at the side, then half the screen of two phones held upright. */
+for (const [width, height, margin] of [[852, 393, 59], [874, 402, 62], [956, 440, 62], [360, 400, 0], [412, 440, 0]]) {
+  test(`words stay whole in a window of ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     const phone = await page.context().newCDPSession(page);
     await phone.send("Emulation.setSafeAreaInsetsOverride", { insets: { left: margin, right: margin } });

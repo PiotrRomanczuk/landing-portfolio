@@ -52,7 +52,7 @@ export const LOG: Both<LogCopy> = tidy({
         rows: [
           { label: "Skreślone", text: "Stripe i rachunek na koniec miesiąca", struck: true },
           { label: "Dlaczego", text: "Faktury i pieniądze zostają w inFakcie, więc Strummy nie trzyma danych kart." },
-          { label: "Wynik", text: "Kod karnetów, salda i wpłat jest gotowy i czeka na wydanie. Płatności online jeszcze nie ma." },
+          { label: "Wynik", text: "Kod karnetów, salda i wpłat jest napisany i czeka na wydanie. Płatności online jeszcze nie ma." },
         ],
       },
       {
