@@ -23,7 +23,8 @@
 .drawing { --pic: calc(58 * var(--mm)); --cut: calc(13.5 * var(--mm)); position: absolute; right: 0; bottom: 0; width: calc(var(--pic) - var(--cut) + var(--bleed)); height: calc(var(--pic) * 0.7225 + var(--bleed)); margin: 0; padding: 0; overflow: hidden; }
 .drawing img { display: block; width: var(--pic); max-width: none; height: auto; }
 
-.verso { grid-template: calc(100% / 3) 1fr / 1fr calc(34 * var(--mm)); background: var(--ink); color: var(--yellow); }
+/* On paper the code reaches 3 mm beyond the edge. Its row must not grow with it, or the lines of the two halves do not meet. */
+.verso { grid-template: calc(100% / 3) minmax(0, 1fr) / 1fr calc(34 * var(--mm)); background: var(--ink); color: var(--yellow); }
 .verso dl { display: grid; grid-row: 1 / 3; grid-template-rows: repeat(3, 1fr); margin-right: 0; padding: 0; }
 .verso dl > div, .verso .scan { display: flex; flex-direction: column; justify-content: center; gap: calc(0.7 * var(--mm)); margin-inline: 0; }
 .verso dl > div + div { border-top: var(--line) var(--yellow); }

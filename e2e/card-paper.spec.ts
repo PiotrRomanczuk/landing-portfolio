@@ -27,6 +27,13 @@ for (const path of Object.values(CARD)) {
     expect(await page.locator(".recto").innerText()).not.toContain("Iliard");
   });
 
+  test(`on paper the lines of both halves of the back meet (${path})`, async ({ page }) => {
+    await page.goto(path);
+    await page.emulateMedia({ media: "print" });
+    const [left, right] = await Promise.all([".verso dl > div:nth-child(2)", ".verso .code"].map(async (part) => (await page.locator(part).boundingBox())!));
+    expect(Math.abs(left.y - right.y)).toBeLessThan(0.5);
+  });
+
   test(`the file for the printing house says what the card on ${path} says`, async ({ page }) => {
     await page.goto(path);
     await page.emulateMedia({ media: "print" });
