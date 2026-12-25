@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { card, expectSide, placeOf, sideUp, takeCard, turnButton } from "./helpers/card";
+import { card, expectSide, facing, placeOf, sideUp, takeCard, turnButton } from "./helpers/card";
 import { onDesktopOnly } from "./helpers/once";
 import { CARD } from "./helpers/pages";
 
@@ -75,8 +75,7 @@ test("under the hand it stands as far as it was pulled", async ({ page }) => {
   // So fast that the browser tells of two places only: nothing of the way may be lost.
   await page.mouse.move(left + width * 0.6, middle, { steps: 2 });
   // Half a card across is a quarter of a full turn: the card stands on its edge, once it no longer leans towards the mouse.
-  const offEdge = () => card(page).evaluate((leaf) => Math.abs(new DOMMatrixReadOnly(getComputedStyle(leaf.querySelector(".turner")!).transform).m11));
-  await expect.poll(offEdge, { intervals: [50] }).toBeLessThan(0.05);
+  await expect.poll(async () => Math.abs(await facing(page)), { intervals: [50] }).toBeLessThan(0.03);
   await page.mouse.up();
 });
 
