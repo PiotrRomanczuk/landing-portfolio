@@ -1,0 +1,4 @@
+/* 404: the column of things that are not on the board. */
+.lost { display: grid; align-content: center; min-height: 100svh; padding: 40px var(--gutter); background: var(--yellow); }
+.lost h1 { margin-left: -0.04em; font-size: min(12vw, 230px); }
+.lost p { max-width: 30em; margin: 1em 0 1.4em; font-size: clamp(18px, 1.72vw, 34px); font-weight: 500; line-height: 1.3; }

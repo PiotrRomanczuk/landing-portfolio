@@ -1,6 +1,6 @@
-/** Validation for the business-card message form (shared by the API route; the form mirrors the limits). */
+/** Validation for the message form (shared by the API route; the form mirrors the limits). The first topic is the default. */
 
-export const TOPICS = ["vector", "english", "guitar", "job", "other"] as const;
+export const TOPICS = ["job", "vector", "english", "guitar", "other"] as const;
 export type Topic = (typeof TOPICS)[number];
 
 export const LIMITS = { name: 100, contact: 120, message: 2000, messageMin: 5, contactMin: 3 } as const;

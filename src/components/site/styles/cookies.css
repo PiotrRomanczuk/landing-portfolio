@@ -1,0 +1,13 @@
+/* Cookie consent. Sticky inside its own part of the page, so it never covers the first screen, the board or the contact. */
+.cookies { position: sticky; z-index: 5; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(16px, 2vw, 40px); padding: 14px var(--gutter); border-top: var(--rule); background: var(--paper); color: var(--ink); }
+.cookies p { flex: 1 1 22em; }
+.cookies .choice { display: flex; gap: 10px; }
+.cookies .btn { min-height: 46px; }
+
+@media (max-width: 860px) {
+  .cookies .choice { flex: 1 1 100%; }
+  .cookies .btn { flex: 1; }
+}
+@media print {
+  .cookies { display: none; }
+}

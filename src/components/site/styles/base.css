@@ -1,0 +1,72 @@
+/* The look of romanczuk.online, "Roadmapa": yellow, black and white, ruled like a timetable. */
+:root {
+  --yellow: #ffd500;
+  --ink: #111;
+  --paper: #fff;
+  --quiet: #4d4d4d;
+  --wide: var(--font-gothic-expanded), "Arial Black", sans-serif;
+  --narrow: var(--font-gothic-condensed), "Arial Narrow", sans-serif;
+  --text: var(--font-gothic), Arial, sans-serif;
+  --gutter: clamp(20px, 4vw, 96px);
+  --top: 60px;
+  --axis: clamp(96px, 8.6vw, 160px);
+  --body: clamp(17px, 1.28vw, 25px);
+  --rule: 3px solid var(--ink);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 450 var(--body) / 1.42 var(--text); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font: 400 1em / 0.95 var(--wide); letter-spacing: -0.03em; }
+p { text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
+main { display: block; outline: none; }
+
+.skip { position: absolute; z-index: 30; top: 0; left: 0; padding: 14px 20px; background: var(--ink); color: var(--yellow); transform: translateY(-110%); }
+.skip:focus { transform: none; }
+
+/* Read aloud, not shown. */
+.for-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 1.35em;
+  border: var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1em / 1.1 var(--text);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.16s, color 0.16s;
+}
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translateY(2px); }
+
+/* Only a real mouse hovers: on a phone the colour would stay after a tap. */
+@media (hover: hover) {
+  a:hover { background: var(--ink); color: var(--yellow); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.solid:hover { background: var(--paper); color: var(--ink); }
+}
+
+/* "Call" and "Save contact" belong to phones; copying an address belongs to a mouse. */
+.touch-only { display: none; }
+@media (pointer: coarse) {
+  .touch-only { display: inline-flex; }
+  .mouse-only { display: none !important; }
+}
+
+@media (max-width: 860px) {
+  :root { --top: 52px; --axis: 108px; }
+}

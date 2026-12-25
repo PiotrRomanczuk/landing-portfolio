@@ -1,0 +1,32 @@
+/* Going to another page: the new sheet slides over the old one (browsers without view transitions just open it). */
+@view-transition { navigation: auto; }
+@keyframes sheet { from { clip-path: inset(100% 0 0 0); } }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: sheet 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
+
+/* The first screen draws itself. <html data-entrance="wait"> holds the start until the fonts are here, "run" plays it
+   (see entrance.ts). Text is moved, never hidden. */
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes rise { from { transform: translateY(16%); } }
+@keyframes slide { from { transform: translateX(-3.2vw); } }
+[data-entrance="wait"] .hero .rule { transform: scaleX(0); }
+[data-entrance="wait"] .portrait img { transform: translateY(16%); }
+[data-entrance="wait"] .hero h1 span { transform: translateX(-3.2vw); }
+[data-entrance="run"] .hero .rule { transform-origin: 0 50%; animation: draw 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+[data-entrance="run"] .hero .r2 { animation-delay: 0.12s; }
+[data-entrance="run"] .hero .r3 { animation-delay: 0.2s; }
+[data-entrance="run"] .portrait img { animation: rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-entrance="run"] .hero h1 span { animation: slide 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-entrance="run"] .hero h1 span + span { animation-delay: 0.07s; }
+
+/* A line through what a decision crossed out, drawn when it is reached. */
+.strike { background: linear-gradient(var(--ink), var(--ink)) 0 56% / 100% 0.11em no-repeat; text-decoration: none; }
+.js .strike:not(.in) { background-size: 0 0.11em; }
+.js .strike.in { transition: background-size 0.55s cubic-bezier(0.7, 0, 0.2, 1) 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .strike { background-size: 100% 0.11em !important; }
+}
