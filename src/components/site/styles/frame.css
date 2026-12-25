@@ -39,6 +39,10 @@
   .top .wide-only { display: none; }
   .top .brand { font-size: clamp(14.5px, 4.1vw, 16px); }
 }
+@media (max-width: 345px) {
+  .top .brand { font-size: 13px; }
+  .top nav a { min-width: 40px; padding: 0 3px; }
+}
 @media print {
   .top, .foot, .skip { display: none !important; }
 }

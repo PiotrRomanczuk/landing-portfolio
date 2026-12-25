@@ -6,7 +6,7 @@ import { SitePage } from "../frame/SitePage";
 
 /** What is known about IMS, and nothing more: the rest waits for Iliard's consent. */
 export function ImsPage({ locale }: { locale: Locale }) {
-  const { title, lead, facts, scope, chapters, log, talk } = IMS[locale];
+  const { title, lead, scope, chapters, log, talk } = IMS[locale];
   const home = PATHS.home[locale];
   return (
     <SitePage locale={locale} page="ims">
@@ -16,19 +16,13 @@ export function ImsPage({ locale }: { locale: Locale }) {
         </a>
         <h1>{title}</h1>
         <p className="big">{lead}</p>
-        <dl className="facts">
-          {facts.map(({ label, value }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
       <section className="scope" aria-label={scope.label}>
-        <p className="owner">
-          <b>{scope.owner}</b> <span>{scope.name}</span>
-        </p>
+        <div className="owner">
+          <h2>{scope.owner}</h2>
+          <p>{scope.who}</p>
+          <p>{scope.whole}</p>
+        </div>
         <ul>
           {scope.areas.map((area) => (
             <li key={area}>{area}</li>

@@ -2,7 +2,7 @@ import { BOARD_CARDS, COLUMNS, type BoardCard, type Column } from "@/data/board"
 import type { Locale } from "@/data/locale";
 import { isLead, stateAt, type Layout } from "@/lib/board/layout";
 
-export type Words = { since: string; starts: string; play: string; stop: string; today: string };
+export type Words = { since: string; starts: string; play: string; stop: string; today: string; now: string };
 
 /** How a card moves: its title flies to another column, grows in place, or the whole card makes room. */
 export type Mode = "rest" | "fly" | "grow" | "shift";

@@ -12,7 +12,7 @@ const INTENT_MS = 110;
 export function StrummyTour({ copy }: { copy: StrummyCopy }) {
   const figure = useRef<HTMLElement>(null);
   const intent = useRef(0);
-  const { chosen, shown, isNear, pick } = useTour(figure);
+  const { chosen, shown, isNear, pick, fetchAll } = useTour(figure);
   const top = screenOf(shown.part);
   const captions = [copy.whole, ...STRUMMY_PARTS.map(({ id }) => copy.parts[id].shows)];
   const caption = shown.part ? copy.parts[shown.part.id].shows : copy.whole;
@@ -22,15 +22,25 @@ export function StrummyTour({ copy }: { copy: StrummyCopy }) {
     intent.current = window.setTimeout(() => pick(part), INTENT_MS);
   };
 
+  /** On a phone the picture stands above the list: it comes back into view when a part is chosen. */
+  const choose = (part: StrummyPart) => {
+    pick(part).then(fetchAll);
+    figure.current?.scrollIntoView({ block: "nearest" });
+  };
+
   return (
     <>
-      <ul className="parts" onPointerLeave={() => clearTimeout(intent.current)}>
+      <ul
+        className="parts"
+        onPointerEnter={(event) => event.pointerType === "mouse" && fetchAll()}
+        onPointerLeave={() => clearTimeout(intent.current)}
+      >
         {STRUMMY_PARTS.map((part) => (
           <li key={part.id}>
             <button
               type="button"
               aria-pressed={chosen === part}
-              onClick={() => pick(part)}
+              onClick={() => choose(part)}
               onPointerEnter={(event) => event.pointerType === "mouse" && hover(part)}
             >
               <i className={`mark ${part.status}`} />

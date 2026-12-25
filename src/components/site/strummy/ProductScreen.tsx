@@ -6,7 +6,7 @@ import dashboard from "@/assets/strummy/dashboard.webp";
 import fretboard from "@/assets/strummy/fretboard.webp";
 import songs from "@/assets/strummy/songs.webp";
 import student from "@/assets/strummy/student.webp";
-import type { ScreenId, Spot, StrummyPart } from "@/data/strummy";
+import { STRUMMY_PARTS, type ScreenId, type Spot, type StrummyPart } from "@/data/strummy";
 
 const SCREENS: Record<ScreenId, StaticImageData> = { dashboard, student, calendar, songs, assignments, fretboard };
 export const SCREEN_IDS = Object.keys(SCREENS) as ScreenId[];
@@ -16,7 +16,10 @@ const SIZES = "(max-width: 860px) 312vw, 90vw";
 
 type Props = { id: ScreenId; alt: string; layer: "top" | "under" | "off"; part: StrummyPart | null };
 
-/** One real screen: the whole of it, or close up on what the pen marks. */
+/**
+ * One real screen: the whole of it, or close up on what the pen marks. Only the screen of the first part is fetched ahead,
+ * because that part opens by itself; the others wait, not displayed, until somebody reaches for the list (see useTour).
+ */
 export function ProductScreen({ id, alt, layer, part }: Props) {
   const marks = part?.marks ?? [];
   const isAbsent = part !== null && !part.screen;
@@ -26,7 +29,7 @@ export function ProductScreen({ id, alt, layer, part }: Props) {
   return (
     <div className="shot" data-layer={layer} data-screen={id}>
       <div className={`plane ${distance}`} style={{ "--at-x": x / 1440, "--at-y": y / 900 } as CSSProperties}>
-        <Image src={SCREENS[id]} alt={layer === "top" ? alt : ""} sizes={SIZES} />
+        <Image src={SCREENS[id]} alt={layer === "top" ? alt : ""} sizes={SIZES} loading={id === STRUMMY_PARTS[0].screen ? "eager" : "lazy"} />
         {marks.map(([left, top, width, height]) => (
           <i key={`${part?.id}-${top}`} className="pen" style={{ "--x": left, "--y": top, "--w": width, "--h": height } as CSSProperties} />
         ))}

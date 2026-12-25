@@ -6,18 +6,21 @@ import type { Locale } from "@/data/locale";
 import { UI } from "@/data/ui";
 import "../styles/hero.css";
 
-/** The first screen: who, what now, how to reach. With the date axis under it, it fills the window. */
+/** The first screen: who and where, what now, how to reach. With the date axis under it, it fills the window. */
 export function Hero({ locale }: { locale: Locale }) {
   const { role, lead, more, portrait: alt } = HERO[locale];
   const ui = UI[locale];
   return (
     <section className="hero">
-      <i className="rule r1" />
+      <i className="rule" />
       <h1>
         <span>{CONTACT.firstName}</span> <span>{CONTACT.lastName}</span>
       </h1>
       <i className="rule r2" />
-      <p className="role">{role}</p>
+      <div className="role">
+        <p>{role}</p>
+        <p className="city">{CONTACT.city[locale]}</p>
+      </div>
       <i className="rule r3" />
       <div className="lead">
         <p>{lead}</p>
@@ -41,7 +44,7 @@ export function Hero({ locale }: { locale: Locale }) {
         </a>
       </div>
       <div className="portrait">
-        <Image src={portrait} alt={alt} sizes="(max-width: 860px) 92vw, 50vw" preload fetchPriority="high" />
+        <Image src={portrait} alt={alt} sizes="(max-width: 860px) 87vw, 50vw" preload fetchPriority="high" />
       </div>
     </section>
   );

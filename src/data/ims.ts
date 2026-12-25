@@ -9,8 +9,8 @@ export type ImsCopy = {
   title: string;
   description: string;
   lead: string;
-  facts: { label: string; value: string }[];
-  scope: { label: string; owner: string; name: string; areas: string[] };
+  /** One bar over three areas: the whole product has one owner. */
+  scope: { label: string; owner: string; who: string; whole: string; areas: string[] };
   chapters: { title: string; text: string[] }[];
   /** The two buttons that close the page: the decision log on the home page, and the contact. */
   log: string;
@@ -21,45 +21,45 @@ export const IMS: Both<ImsCopy> = tidy({
   pl: {
     title: "IMS w Iliard",
     description: "IMS to wewnętrzny system firmy Iliard do zarządzania czasem pracy, fakturami i HR. Piotr Romańczuk wdraża go od podstaw jako Product Owner.",
-    lead: "Wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Powstaje od podstaw, jest w trakcie wdrażania. Odpowiadam za cały produkt, nie za jeden moduł.",
-    facts: [
-      { label: "Rola", value: "Product Owner" },
-      { label: "Od", value: "11.2026" },
-      { label: "Etap", value: "wdrażanie" },
-    ],
+    lead: "Iliard Management System: wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Wdrażam go od podstaw.",
     scope: {
       label: "Trzy obszary IMS i jeden Product Owner",
       owner: "Jeden Product Owner",
-      name: "Piotr Romańczuk, od 11.2026",
+      who: "Piotr Romańczuk, od 11.2026",
+      whole: "Cały produkt, nie jeden moduł",
       areas: ["Czas pracy", "Faktury", "HR"],
     },
     chapters: [
-      { title: "Nazwa", text: ["IMS to skrót od Iliard Management System."] },
-      { title: "Wynik", text: ["Wdrożenie trwa, więc wyniku jeszcze nie ogłaszam."] },
-      { title: "Dalej", text: ["Szczegóły opublikuję po zgodzie Iliard. Jak decyduję o produkcie, pokazuję na przykładzie Strummy."] },
+      {
+        title: "Co dalej",
+        text: [
+          "Wdrożenie trwa, więc wyniku jeszcze nie ogłaszam. Szczegóły opublikuję po zgodzie Iliard.",
+          "Jak decyduję o produkcie, pokazuję na przykładzie Strummy.",
+        ],
+      },
     ],
     log: "Zobacz dziennik decyzji",
     talk: "Porozmawiajmy",
   },
   en: {
     title: "IMS at Iliard",
-    description: "IMS is the internal system of the company Iliard for timesheets, invoices and HR. Piotr Romańczuk is delivering it from the ground up as its Product Owner.",
-    lead: "The company's internal system for managing timesheets, invoices and HR. Built from the ground up and being rolled out. I'm responsible for the whole product, not for one module.",
-    facts: [
-      { label: "Role", value: "Product Owner" },
-      { label: "Since", value: "Nov 2026" },
-      { label: "Stage", value: "rollout" },
-    ],
+    description: "IMS is Iliard's internal system for timesheets, invoices and HR. Piotr Romańczuk is delivering it from the ground up as its Product Owner.",
+    lead: "Iliard Management System: the company's internal system for managing timesheets, invoices and HR. I'm delivering it from the ground up.",
     scope: {
       label: "Three areas of IMS and one Product Owner",
       owner: "One Product Owner",
-      name: "Piotr Romańczuk, since Nov 2026",
+      who: "Piotr Romańczuk, since Nov 2026",
+      whole: "The whole product, not one module",
       areas: ["Timesheets", "Invoices", "HR"],
     },
     chapters: [
-      { title: "Name", text: ["IMS stands for Iliard Management System."] },
-      { title: "Outcome", text: ["The rollout is under way, so there is no outcome to announce yet."] },
-      { title: "Next", text: ["I'll publish the details once Iliard agrees. How I make product decisions, I show on the example of Strummy."] },
+      {
+        title: "What's next",
+        text: [
+          "The rollout is under way, so there is no outcome to announce yet. I'll publish the details once Iliard agrees.",
+          "To see how I make product decisions, look at Strummy.",
+        ],
+      },
     ],
     log: "See the decision log",
     talk: "Let's talk",

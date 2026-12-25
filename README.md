@@ -28,7 +28,7 @@ Every sentence is data in `src/data`, both languages side by side. TypeScript re
 
 | To change | Edit | Then |
 | --- | --- | --- |
-| a card or a marked day on the board | `board.ts` (dates), `board-copy.ts` (texts) | set `BOARD_REVIEWED` to today |
+| a card or a marked day on the board | `board.ts` (dates), `board-copy.ts` (texts; `{dates}` puts in the dates of the card) | set `BOARD_REVIEWED` to today |
 | a decision | `decisions.ts` | |
 | the parts of Strummy, its screens, what the pen marks | `strummy.ts`, `src/assets/strummy` | |
 | what may be said about IMS | `ims.ts` | |

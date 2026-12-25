@@ -76,3 +76,12 @@ html:not(.js) .grip { display: none; }
   .thumb { padding-left: 9px; }
   .grip { right: 6px; width: 7px; }
 }
+@media (max-width: 345px) {
+  .stops b { font-size: 13px; }
+}
+@media (max-height: 480px) {
+  .axis { position: relative; }
+}
+@media (forced-colors: active) {
+  .thumb { border: 3px solid CanvasText; }
+}

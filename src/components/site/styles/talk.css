@@ -4,8 +4,8 @@
 .strings path { fill: none; stroke: var(--ink); vector-effect: non-scaling-stroke; }
 .talk .hint { margin-top: 6px; font-weight: 600; }
 html:not(.js) .talk .hint { visibility: hidden; }
-.talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, 230px); }
-.talk .who { margin-bottom: 1.3em; font-size: clamp(18px, 1.5vw, 30px); font-weight: 600; }
+.talk h2 { margin: 0.3em 0 0.22em -0.04em; font-size: min(9.7vw, 14.375rem); }
+.talk .who { margin-bottom: 1.3em; font-size: clamp(1.125rem, 1.5vw, 1.875rem); font-weight: 600; }
 .copies { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 22px; }
 .copies div { display: flex; align-items: center; gap: 10px; }
 .copies dt { font-weight: 650; }
@@ -18,14 +18,16 @@ html:not(.js) .talk .hint { visibility: hidden; }
 html:not(.js) .write, html:not(.js) .copies button { display: none; }
 .write summary { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; font-weight: 650; cursor: pointer; list-style: none; }
 .write summary::-webkit-details-marker { display: none; }
-.write summary::before { content: "+"; font: 400 1.5em / 1 var(--narrow); }
-.write[open] summary::before { content: "–"; }
+/* The part after the slash is what screen readers say: nothing. */
+.write summary::before { content: "+"; content: "+" / ""; font: 400 1.5em / 1 var(--narrow); }
+.write[open] summary::before { content: "–"; content: "–" / ""; }
 .write summary span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-.write form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px clamp(14px, 1.6vw, 32px); max-width: 1040px; margin-top: 14px; }
+.write form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px clamp(14px, 1.6vw, 32px); max-width: 1040px; margin-top: 14px; }
 .write label { display: grid; gap: 6px; font-weight: 600; }
 .write .wide { grid-column: 1 / -1; }
 .write input, .write select, .write textarea { width: 100%; min-height: 50px; padding: 10px 12px; border: var(--rule); border-radius: 0; background: var(--paper); font-size: max(16px, 1em); font-weight: 450; }
 .write textarea { min-height: 8em; resize: vertical; }
+.write [aria-invalid="true"] { box-shadow: inset 0 -7px 0 var(--ink); }
 .write .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 .write [role="alert"] { flex: 1 1 16em; font-weight: 600; }
 .write [role="alert"]:empty { display: none; }

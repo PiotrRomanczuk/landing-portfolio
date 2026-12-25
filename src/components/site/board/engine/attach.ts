@@ -18,7 +18,8 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
   const track = root.querySelector<HTMLElement>(".track");
   const thumb = root.querySelector<HTMLElement>(".thumb");
   const play = root.querySelector<HTMLButtonElement>(".play");
-  if (!board || !track || !thumb || !play) return () => {};
+  const told = root.querySelector<HTMLElement>(".told");
+  if (!board || !track || !thumb || !play || !told) return () => {};
 
   const listening = new AbortController();
   const { signal } = listening;
@@ -31,6 +32,8 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
   const cards = collectCards(board);
   const flight = createFlight(board, cards);
   let shown = "";
+  /** The date moves by itself during the entrance. Only what the visitor does is worth telling. */
+  let isVisitors = false;
 
   function arrange(place: number, animate: boolean) {
     const today = isToday(line, place);
@@ -44,7 +47,14 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
     flight.settle();
   }
 
-  const dial = createDial({ track, thumb, line, locale, todayWord: words.today, onMove: arrange });
+  const dial = createDial({ track, thumb, line, locale, todayWord: words.today, onMove: arrange, onRest: tell });
+
+  /** For those who listen: the day the date has come to, and what is in "now". */
+  function tell() {
+    if (!isVisitors || tour.isOn()) return;
+    const now = cards.filter((card) => card.column === "now").sort((a, b) => a.index - b.index);
+    told!.textContent = `${thumb!.querySelector(".when")?.textContent}. ${words.now}: ${now.map((card) => card.title.textContent).join(", ")}.`;
+  }
 
   /** The board keeps the height of its tallest day, so the page below stays still while the date moves. */
   function fit() {
@@ -65,20 +75,45 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
     window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY, behavior: wantsStill() ? "auto" : "smooth" });
   }
 
-  const tour = createTour(play, dial, line.last, words, lift);
+  /** While the date moves by itself, the board keeps its height on a phone too (board.css): somebody may be reading below. */
+  const keepHeight = (isKept: boolean) => root.toggleAttribute("data-plays", isKept);
+
+  const tour = createTour(play, dial, line.last, words, lift, keepHeight);
   const stopEntrance = onEntrance({
-    hold: () => dial.set(0, false),
-    run: () => dial.glide(line.last, 1700),
-    skip: () => dial.set(line.last, false),
+    hold: () => {
+      keepHeight(true);
+      dial.set(0, false);
+    },
+    run: () => dial.glide(line.last, 1700, () => keepHeight(false)),
+    skip: () => {
+      keepHeight(false);
+      dial.set(line.last, false);
+    },
   });
-  function takeOver() {
+
+  // Met for the first time, the handle leans once to show that it can be moved.
+  const met = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    met.disconnect();
+    if (!wantsStill() && !dial.isMoving()) thumb.classList.add("nudge");
+  }, { threshold: 0.3 });
+  met.observe(board);
+  thumb.addEventListener("animationend", () => thumb.classList.remove("nudge"), { signal });
+
+  /** From the first thing the visitor does, neither the entrance nor the hint is needed any more. */
+  function begin() {
+    isVisitors = true;
+    met.disconnect();
     stopEntrance();
-    tour.end();
     thumb!.classList.remove("nudge");
+  }
+  function takeOver() {
+    begin();
+    tour.end();
   }
 
   play.addEventListener("click", () => {
-    stopEntrance();
+    begin();
     tour.toggle();
   }, { signal });
   listenToHands({ track, thumb, dial, last: line.last, lift, takeOver, signal });
@@ -96,18 +131,8 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
   fit();
   document.fonts?.ready.then(() => !signal.aborted && fit());
 
-  // Met for the first time, the handle leans once to show that it can be moved.
-  const met = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    met.disconnect();
-    if (!wantsStill() && !dial.isMoving()) thumb.classList.add("nudge");
-  }, { threshold: 0.3 });
-  met.observe(board);
-  thumb.addEventListener("animationend", () => thumb.classList.remove("nudge"), { signal });
-
   return () => {
     listening.abort();
-    met.disconnect();
     takeOver();
     dial.stop();
     flight.stop();

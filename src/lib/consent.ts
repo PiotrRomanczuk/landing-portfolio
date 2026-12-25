@@ -21,7 +21,16 @@ function read(): Consent {
   }
 }
 
+/** Google's cookies would stay on the device after consent is withdrawn. They stand on the domain or on the exact host. */
+function dropAnalyticsCookies() {
+  const names = document.cookie.split("; ").map((cookie) => cookie.split("=")[0]);
+  for (const name of names.filter((name) => name.startsWith("_ga"))) {
+    for (const domain of ["", `; domain=${window.location.hostname}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+  }
+}
+
 export function setConsent(value: Exclude<Consent, null>) {
+  if (value === "denied") dropAnalyticsCookies();
   try {
     window.localStorage.setItem(STORAGE_KEY, value);
   } catch {

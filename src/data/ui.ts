@@ -18,6 +18,8 @@ export type UiCopy = {
   emailLabel: string;
   phoneLabel: string;
   back: string;
+  /** On the page for a wrong address. */
+  lost: string;
   footer: { city: string; cookies: string };
 };
 
@@ -37,6 +39,7 @@ export const UI: Both<UiCopy> = tidy({
     emailLabel: "E-mail",
     phoneLabel: "Telefon",
     back: "Wróć na stronę główną",
+    lost: "Tej strony nie ma ani za mną, ani teraz, ani w planach.",
     footer: { city: "Warszawa", cookies: "Ustawienia cookies" },
   },
   en: {
@@ -54,6 +57,7 @@ export const UI: Both<UiCopy> = tidy({
     emailLabel: "E-mail",
     phoneLabel: "Phone",
     back: "Back to the home page",
+    lost: "This page isn't done, in progress or planned.",
     footer: { city: "Warsaw", cookies: "Cookie settings" },
   },
 });

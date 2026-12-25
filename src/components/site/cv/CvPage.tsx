@@ -10,7 +10,7 @@ import { CvSheet } from "./CvSheet";
 export function CvPage({ locale }: { locale: Locale }) {
   const { note, other } = CV[locale];
   const ui = UI[locale];
-  const otherPdf = CV_PDF[locale === "pl" ? "en" : "pl"];
+  const otherLocale: Locale = locale === "pl" ? "en" : "pl";
   return (
     <SitePage locale={locale} page="cv">
       <div className="cv">
@@ -34,7 +34,7 @@ export function CvPage({ locale }: { locale: Locale }) {
           </div>
           <p className="note">
             {note}{" "}
-            <a href={otherPdf} hrefLang={locale === "pl" ? "en" : "pl"} download>
+            <a href={CV_PDF[otherLocale]} hrefLang={otherLocale} lang={otherLocale} download>
               {other}
             </a>
           </p>

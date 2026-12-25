@@ -34,7 +34,14 @@ export function isLead(card: BoardCard, index: number, today: boolean): boolean 
   return today ? TODAY_LEADS.includes(card.id) : index === 0;
 }
 
-/** What stands next to the status mark. `said` is the card's own text, true today and for what is over. */
+/** The card's own words for today and for what is over. "{dates}" in them, or alone, is "od 10.2026" or "2015–2020". */
+export function ownState({ from, to }: BoardCard, said = "{dates}", since: string, locale: Locale): string {
+  if (!from) return said;
+  const dates = to ? `${formatAt(from, locale)}–${formatAt(to, locale)}` : `${since} ${formatAt(from, locale)}`;
+  return said.replace("{dates}", dates);
+}
+
+/** What stands next to the status mark on any day. `said` is what ownState gave. */
 export function stateAt(card: BoardCard, column: Column, today: boolean, said: string, words: { since: string; starts: string }, locale: Locale): string {
   if (today || column === "past" || !card.from) return said;
   return `${column === "now" ? words.since : words.starts} ${formatAt(card.from, locale)}`;

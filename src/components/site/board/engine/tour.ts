@@ -1,14 +1,21 @@
 import type { Dial } from "./dial";
 
+type Words = { play: string; stop: string };
+
 /** "Play from 2015": the date goes back to the first day and stops at every marked one on the way to today. */
-export function createTour(button: HTMLButtonElement, dial: Dial, last: number, words: { play: string; stop: string }, lift: () => void) {
+export function createTour(button: HTMLButtonElement, dial: Dial, last: number, words: Words, lift: () => void, onChange: (isOn: boolean) => void) {
   let timer = 0;
   let isOn = false;
 
+  function turn(on: boolean) {
+    isOn = on;
+    button.textContent = on ? words.stop : words.play;
+    onChange(on);
+  }
+
   function end() {
     clearTimeout(timer);
-    isOn = false;
-    button.textContent = words.play;
+    turn(false);
   }
 
   function goTo(place: number) {
@@ -23,11 +30,10 @@ export function createTour(button: HTMLButtonElement, dial: Dial, last: number, 
       dial.settle();
       return;
     }
-    isOn = true;
-    button.textContent = words.stop;
+    turn(true);
     lift();
     dial.glide(0, dial.place() > 0.1 ? 500 : 0, () => isOn && goTo(1));
   }
 
-  return { toggle, end };
+  return { toggle, end, isOn: () => isOn };
 }

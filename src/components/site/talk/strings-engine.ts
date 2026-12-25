@@ -78,7 +78,8 @@ export function attachStrings(drawing: SVGSVGElement): () => void {
     before = { y, time: event.timeStamp };
   }, { signal });
   drawing.addEventListener("pointerleave", () => (before = null), { signal });
-  drawing.addEventListener("click", (event) => {
+  // Not "click": a finger that touches a string usually goes on to scroll the page.
+  drawing.addEventListener("pointerdown", (event) => {
     const box = drawing.getBoundingClientRect();
     const y = event.clientY - box.top;
     const nearest = strings.reduce((best, string) => (Math.abs(levelOf(string) - y) < Math.abs(levelOf(best) - y) ? string : best));

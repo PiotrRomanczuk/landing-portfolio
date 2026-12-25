@@ -11,8 +11,8 @@
   overflow: clip;
 }
 .strummy .about { grid-area: about; }
-.strummy h2 { margin-left: -0.04em; color: var(--yellow); font-size: clamp(42px, 6.4vw, 136px); }
-.strummy .about p { margin-top: 0.7em; font-size: clamp(17px, 1.42vw, 28px); line-height: 1.38; }
+.strummy h2 { margin-left: -0.04em; color: var(--yellow); font-size: clamp(2.625rem, 6.4vw, 8.5rem); }
+.strummy .about p { margin-top: 0.7em; font-size: clamp(1.0625rem, 1.42vw, 1.75rem); line-height: 1.38; }
 .strummy h2 + p { margin-top: 0.9em; }
 .strummy .links { display: flex; flex-wrap: wrap; gap: 2px 1.4em; font-weight: 600; }
 .strummy :focus-visible { outline-color: var(--yellow); box-shadow: none; }
@@ -30,16 +30,16 @@
 /* --cover: how much wider than the frame a screen is before any zoom. */
 .frame { --zoom: 1.55; --far-zoom: 1.35; --cover: 1; position: relative; aspect-ratio: 8 / 5; overflow: hidden; background: #f7f2ea; }
 .screen figcaption { margin-top: 14px; padding-right: var(--gutter); }
-.screen .shows { display: grid; font-size: clamp(18px, 1.5vw, 30px); font-weight: 600; line-height: 1.3; }
+.screen .shows { display: grid; font-size: clamp(1.125rem, 1.5vw, 1.875rem); font-weight: 600; line-height: 1.3; }
 .shows p { grid-area: 1 / 1; visibility: hidden; text-wrap: balance; }
 .shows [data-on] { visibility: visible; }
 .screen .source { margin-top: 0.4em; color: #c9c9c9; }
 html:not(.js) .screen .shows { display: none; }
 
 /* Screens lie on one another like sheets: the chosen one slides over the last one, then the eye moves up to the mark. */
-.shot { position: absolute; inset: 0; visibility: hidden; overflow: hidden; background: #f7f2ea; }
-.shot[data-layer="under"] { visibility: visible; }
-.shot[data-layer="top"] { visibility: visible; z-index: 1; animation: sheet 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
+.shot { position: absolute; inset: 0; overflow: hidden; background: #f7f2ea; }
+.shot[data-layer="off"] { display: none; }
+.shot[data-layer="top"] { z-index: 1; animation: sheet 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
 .plane { position: relative; width: calc(var(--cover) * 100%); aspect-ratio: 8 / 5; transform-origin: 0 0; transition: translate 0.9s cubic-bezier(0.6, 0, 0.15, 1), scale 0.9s cubic-bezier(0.6, 0, 0.15, 1), opacity 0.4s; }
 /* --at-x and --at-y: the point to look at, as a share of the screen. The frame never shows what is past the screen's edge. */
 .plane.far { --zoom: var(--far-zoom); }
@@ -49,7 +49,8 @@ html:not(.js) .screen .shows { display: none; }
     clamp((1 / var(--cover) - var(--zoom)) * 100%, (0.5 / var(--cover) - var(--at-x) * var(--zoom)) * 100%, 0%)
     clamp((1 - var(--zoom)) * 100%, (0.5 - var(--at-y) * var(--zoom)) * 100%, 0%);
 }
-.shot[data-layer="top"] .plane.close { animation: closer 1s cubic-bezier(0.6, 0, 0.15, 1); }
+/* Safari would start the transition of .plane again in the middle of this animation. */
+.shot[data-layer="top"] .plane.close { animation: closer 1s cubic-bezier(0.6, 0, 0.15, 1); transition: opacity 0.4s; }
 @keyframes closer { from { translate: 0% 0%; scale: 1; } }
 .plane.absent { opacity: 0.3; }
 .plane img { display: block; width: 100%; height: 100%; }
@@ -82,4 +83,15 @@ html:not(.js) .screen .shows { display: none; }
   .screen { margin-inline: calc(var(--gutter) * -1); }
   .screen figcaption { padding-inline: var(--gutter); }
   .frame { --zoom: 2.6; --far-zoom: 1.5; --cover: 1.2; aspect-ratio: 4 / 3; }
+}
+/* Here the chosen row grows into the margins and its text stays, so that a long name does not break under the finger. */
+@media (max-width: 860px) {
+  .parts [aria-pressed="true"] { padding-left: 0; box-shadow: -0.6em 0 var(--yellow), 0.6em 0 var(--yellow); }
+}
+@media (max-width: 860px) and (max-height: 480px) {
+  .frame { width: min(100%, 112svh); margin-inline: var(--gutter); }
+}
+@media (forced-colors: active) {
+  .pen { forced-color-adjust: none; }
+  .parts [aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }

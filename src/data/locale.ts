@@ -13,10 +13,12 @@ export const PATHS = {
 
 export type PageKey = keyof typeof PATHS;
 
-/** Names of the sections the menu points at. */
+/** Names of the sections that links point at. */
 export const ANCHORS = {
   board: { pl: "tablica", en: "board" },
   strummy: { pl: "strummy", en: "strummy" },
   decisions: { pl: "decyzje", en: "decisions" },
+  firms: { pl: "dla-firm", en: "for-companies" },
+  students: { pl: "dla-uczniow", en: "for-students" },
   contact: { pl: "kontakt", en: "contact" },
 } satisfies Record<string, Both>;

@@ -6,8 +6,8 @@
   gap: 16px clamp(18px, 2.6vw, 56px);
   padding: clamp(34px, 4.4vw, 90px) var(--gutter) clamp(24px, 2.6vw, 52px);
 }
-.intro h2 { margin-left: -0.04em; font-size: clamp(42px, 7.4vw, 156px); }
-.intro .hint { max-width: 30em; font-size: clamp(18px, 1.5vw, 30px); font-weight: 500; line-height: 1.32; }
+.intro h2 { margin-left: -0.04em; font-size: clamp(2.625rem, 7.4vw, 9.75rem); }
+.intro .hint { max-width: 30em; font-size: clamp(1.125rem, 1.5vw, 1.875rem); font-weight: 500; line-height: 1.32; }
 html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 /* As wide with "Stop" as with "Play from 2015", so the sentence beside it stays where it is. */
 .play { min-width: 10.9em; }
@@ -18,8 +18,8 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 .col.later { padding-right: var(--gutter); }
 .col.now { position: relative; }
 /* The yellow of "now" is a sheet of its own, so that its edge can glide (see engine/ground.ts). */
-.sheet { position: absolute; z-index: -1; inset: 0; background: var(--yellow); transform-origin: 0 0; }
-.col h3 { position: relative; margin-bottom: clamp(14px, 1.4vw, 28px); font: 400 clamp(26px, 2.6vw, 54px) / 1 var(--narrow); }
+.ground { position: absolute; z-index: -1; inset: 0; background: var(--yellow); transform-origin: 0 0; }
+.col h3 { position: relative; margin-bottom: clamp(14px, 1.4vw, 28px); font: 400 clamp(1.625rem, 2.6vw, 3.375rem) / 1 var(--narrow); }
 .col ul { display: grid; gap: clamp(18px, 1.7vw, 34px); }
 .col .none { display: none; }
 .col ul:empty { display: none; }
@@ -27,21 +27,27 @@ html:not(.js) .intro .hint, html:not(.js) .play { display: none; }
 .reviewed { padding: 14px var(--gutter) 0; font-size: 0.88em; }
 
 .card { position: relative; }
-.card h4 { position: relative; isolation: isolate; width: fit-content; transform-origin: 0 0; font: 400 clamp(18px, 1.3vw, 27px) / 1.14 var(--wide); letter-spacing: -0.015em; transition: color 0.3s; }
+/* Walking back with the keyboard, a link stops below the axis, not under it. */
+.board a { scroll-margin-top: calc(var(--axis) + 22px); }
+.card h4 { position: relative; isolation: isolate; width: fit-content; transform-origin: 0 0; font: 400 clamp(1.125rem, 1.3vw, 1.6875rem) / 1.14 var(--wide); letter-spacing: -0.015em; text-wrap: balance; transition: color 0.3s; }
+/* The title of a small card can be a link: easy to hit with a finger. */
+.card h4 a::after { content: ""; position: absolute; inset: -12px 0; }
 .card p { margin-top: 0.4em; }
 .card .state { display: flex; align-items: baseline; gap: 0.5em; font-weight: 600; }
 .card .go { display: none; margin-top: 0.55em; font-weight: 650; }
 .card > :not(h4) { transition: opacity 0.28s; }
 .past .card, .later .card { color: #333; }
+/* What is still far ahead on a past day says only its name and when it starts, or that day would be the tallest of all. */
+.later .card[data-from] .body { display: none; }
 
-/* Large cards of "now", and the short rows under them. */
-.now .card.lead h4 { font-size: clamp(27px, 2.5vw, 52px); line-height: 1.06; letter-spacing: -0.025em; }
+/* Large cards of "now", and the short rows under them: name and status side by side, or one under the other if they do not fit. */
+.now .card.lead h4 { font-size: clamp(1.6875rem, 2.5vw, 3.25rem); line-height: 1.06; letter-spacing: -0.025em; }
 .now .card.lead .body { max-width: 27em; font-size: 1.12em; }
 .now .card.lead .go { display: inline-block; }
-.now .card:not(.lead) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 14px; padding-top: 0.55em; border-top: 2px solid var(--ink); }
+.now .card:not(.lead) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25em 14px; padding-top: 0.55em; border-top: 2px solid var(--ink); }
 .now .card:not(.lead) .state { margin-top: 0; }
 .js .now .card:not(.lead) .body { display: none; }
-html:not(.js) .now .card .body { grid-column: 1 / -1; order: 1; }
+html:not(.js) .now .card:not(.lead) .body { flex-basis: 100%; order: 1; }
 
 /* A card on its way to another column carries only its title, as a black plate. */
 .fly, .grow { z-index: 4; }
@@ -69,8 +75,9 @@ html:not(.js) .now .card .body { grid-column: 1 / -1; order: 1; }
 @media (max-width: 860px) {
   .intro { grid-template-columns: 1fr; align-items: start; }
   .play { justify-self: start; }
-  /* One column under another: here each day is as high as its cards. */
-  .board { grid-template-columns: 1fr; align-content: start; min-height: 0 !important; }
+  .board { grid-template-columns: 1fr; align-content: start; }
+  /* One column under another: here each day is as high as its cards, unless the date is moving by itself. */
+  .tablica:not([data-plays]) .board { min-height: 0 !important; }
   .col:has(ul:empty):not(:has(.none)) { display: none; }
   .now .card.lead .go, .card .go { margin-block: calc(0.55em - 10px) -10px; padding-block: 10px; }
   /* The rule between two columns belongs to the heading below it and moves with it. */

@@ -11,7 +11,7 @@ export const HERO: Both<HeroCopy> = tidy({
     portrait: "Rysowany portret Piotra: ogolona głowa, broda, okulary, koszula w czerwoną kratę",
     title: "Piotr Romańczuk, Product Owner",
     description:
-      "Product Owner w Iliard, Warszawa. Wdrażam od podstaw IMS, wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Zobacz, co robię teraz, co będzie następne i co odłożyłem.",
+      "Product Owner w Iliard, Warszawa. Wdrażam od podstaw IMS, wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Zobacz, co robię teraz, co będzie dalej i co odłożyłem.",
   },
   en: {
     role: "Product Owner at Iliard",

@@ -1,11 +1,11 @@
 import type { Both } from "./locale";
 
-/** Contact details and addresses: the only place they are written down. The page, the CV, the vCard and the form read them here. */
+/** Contact details and addresses, written down once for the page, the CV, the vCard and the form. The old portfolio has its own. */
 export const CONTACT = {
   firstName: "Piotr",
   lastName: "Romańczuk",
   phone: "+48513602768",
-  phoneDisplay: "513 602 768",
+  phoneDisplay: "+48 513 602 768",
   email: "p.romanczuk@gmail.com",
   city: { pl: "Warszawa", en: "Warsaw" },
 } as const;
@@ -45,5 +45,9 @@ export const WA_TEXT = {
   english: {
     pl: "Cześć Piotr! Pytam o lekcje angielskiego. Dla kogo: … Poziom / cel: …",
     en: "Hi Piotr! I'm asking about English lessons. For whom: … Level / goal: …",
+  },
+  guitar: {
+    pl: "Cześć Piotr! Pytam o lekcje gitary. Dla kogo: … Poziom / cel: …",
+    en: "Hi Piotr! I'm asking about guitar lessons. For whom: … Level / goal: …",
   },
 } satisfies Record<string, Both>;

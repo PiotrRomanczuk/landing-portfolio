@@ -37,11 +37,11 @@ export const LOG: Both<LogCopy> = tidy({
       {
         id: "provable",
         date: "07.12.2026",
-        product: "Strummy",
+        product: "Ta strona",
         title: "Zostają tylko liczby, które umiem pokazać",
         rows: [
           { label: "Skreślone", text: "Liczby bez dowodu", struck: true },
-          { label: "Wynik", text: "Policzone w kodzie: 2147 zapisanych zmian, 541 plików z testami." },
+          { label: "Wynik", text: "Strummy, wersja produkcyjna z 7.12.2026: 2147 zapisanych zmian, 541 plików z testami." },
         ],
       },
       {
@@ -61,7 +61,7 @@ export const LOG: Both<LogCopy> = tidy({
         product: "Strummy",
         title: "Najpierw zaufanie, potem nowe funkcje",
         rows: [
-          { label: "Skreślone", text: "Nowe funkcje dla uczniów przed startem", struck: true },
+          { label: "Skreślone", text: "Nowe funkcje dla uczniów, zanim zaczną używać aplikacji", struck: true },
           { label: "Dlaczego", text: "Uczeń ma widzieć tylko to, co naprawdę działa." },
           { label: "Wynik", text: "Reguła nie wytrzymała: pięć funkcji weszło wcześniej, bo brakowało im tylko ekranu. Zapisałem to i zawęziłem regułę." },
         ],
@@ -85,17 +85,17 @@ export const LOG: Both<LogCopy> = tidy({
         title: "The site says who I am today",
         rows: [
           { label: "Crossed out", text: "Full-stack developer", struck: true },
-          { label: "Outcome", text: "A Product Owner who can also build what gets planned." },
+          { label: "Outcome", text: "A Product Owner who can also build what he plans." },
         ],
       },
       {
         id: "provable",
         date: "7 Dec 2026",
-        product: "Strummy",
+        product: "This site",
         title: "Only the numbers I can show stay",
         rows: [
           { label: "Crossed out", text: "Numbers without proof", struck: true },
-          { label: "Outcome", text: "Counted in the code: 2,147 commits and 541 test files." },
+          { label: "Outcome", text: "Strummy, production branch on 7 Dec 2026: 2,147 commits and 541 test files." },
         ],
       },
       {
@@ -106,7 +106,7 @@ export const LOG: Both<LogCopy> = tidy({
         rows: [
           { label: "Crossed out", text: "Stripe and an invoice at the end of the month", struck: true },
           { label: "Why", text: "Invoices and money stay in inFakt, a Polish accounting service, so Strummy holds no card data." },
-          { label: "Outcome", text: "Packages, balance and payments are written and wait for release. There is no online payment yet." },
+          { label: "Outcome", text: "Packages, balance and payments are written and waiting for release. There is no online payment yet." },
         ],
       },
       {
@@ -115,7 +115,7 @@ export const LOG: Both<LogCopy> = tidy({
         product: "Strummy",
         title: "Trust first, new features later",
         rows: [
-          { label: "Crossed out", text: "New features for students before the launch", struck: true },
+          { label: "Crossed out", text: "New features for students before they start using the app", struck: true },
           { label: "Why", text: "A student should only see what really works." },
           { label: "Outcome", text: "The rule did not hold: five features went in early because only a screen was missing. I wrote that down and narrowed the rule." },
         ],

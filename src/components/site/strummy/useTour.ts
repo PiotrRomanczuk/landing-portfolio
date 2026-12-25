@@ -14,7 +14,7 @@ export const screenOf = (part: StrummyPart | null): ScreenId => part?.screen ?? 
 export function useTour(figure: RefObject<HTMLElement | null>) {
   const [chosen, setChosen] = useState<StrummyPart | null>(null);
   const [shown, setShown] = useState<{ part: StrummyPart | null; under: ScreenId | null }>({ part: null, under: null });
-  /** The other screens are fetched only when the section comes near. */
+  /** The other screens come into the page only when the section is near. */
   const [isNear, setIsNear] = useState(false);
   const wanted = useRef<StrummyPart | null>(null);
 
@@ -32,6 +32,11 @@ export function useTour(figure: RefObject<HTMLElement | null>) {
       const before = screenOf(last.part);
       return { part, under: before === screenOf(part) ? last.under : before };
     });
+  }
+
+  /** Somebody is reaching for the list: the screens still waiting are fetched, so that each opens without a pause. */
+  function fetchAll() {
+    figure.current?.querySelectorAll("img").forEach((picture) => (picture.loading = "eager"));
   }
 
   const introduce = useEffectEvent(() => {
@@ -60,5 +65,5 @@ export function useTour(figure: RefObject<HTMLElement | null>) {
     };
   }, [figure]);
 
-  return { chosen, shown, isNear, pick };
+  return { chosen, shown, isNear, pick, fetchAll };
 }

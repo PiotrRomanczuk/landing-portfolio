@@ -14,19 +14,20 @@ type Options = {
 
 /** Moving the date by hand: dragging anywhere on the axis, clicking a marked day, or with the arrow keys. */
 export function listenToHands({ track, thumb, dial, last, lift, takeOver, signal }: Options) {
-  let grab: { held: number; x: number; hasMoved: boolean } | null = null;
+  let grab: { held: number; x: number; y: number; hasMoved: boolean } | null = null;
   let justDragged = false;
 
   track.addEventListener(
     "pointerdown",
     (event) => {
-      if (event.button) return;
+      // Only the first finger holds the date.
+      if (event.button || !event.isPrimary) return;
       const target = event.target as Element;
       const onThumb = thumb.contains(target);
       // A mouse on a marked day is a click; a finger there may be the start of a drag.
       if (!onThumb && event.pointerType === "mouse" && target.closest(".stops button")) return;
       const held = onThumb ? event.clientX - thumb.getBoundingClientRect().left : thumb.offsetWidth / 2;
-      grab = { held, x: event.clientX, hasMoved: false };
+      grab = { held, x: event.clientX, y: event.clientY, hasMoved: false };
       if (!onThumb) return;
       track.setPointerCapture(event.pointerId);
       // A mouse catches a date that is on its way. A finger may only be scrolling the page: it has to move first.
@@ -40,8 +41,14 @@ export function listenToHands({ track, thumb, dial, last, lift, takeOver, signal
   track.addEventListener(
     "pointermove",
     (event) => {
-      if (!grab || (!grab.hasMoved && Math.abs(event.clientX - grab.x) < 4)) return;
+      // The button was let go outside the axis, where nobody saw it.
+      if (!event.buttons) grab = null;
+      if (!grab || !event.isPrimary) return;
       if (!grab.hasMoved) {
+        const across = Math.abs(event.clientX - grab.x);
+        // A finger that goes more up or down than sideways is scrolling the page, however slanted its way.
+        const isScrolling = event.pointerType !== "mouse" && Math.abs(event.clientY - grab.y) >= across;
+        if (across < 4 || isScrolling) return;
         grab.hasMoved = true;
         track.setPointerCapture(event.pointerId);
         takeOver();
@@ -54,7 +61,8 @@ export function listenToHands({ track, thumb, dial, last, lift, takeOver, signal
   );
 
   // Letting go settles on the nearest marked day.
-  const drop = () => {
+  const drop = (event: PointerEvent) => {
+    if (!event.isPrimary) return;
     if (grab?.hasMoved) {
       justDragged = true;
       setTimeout(() => (justDragged = false));

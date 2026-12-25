@@ -41,7 +41,7 @@ export const CV: Both<CvCopy> = tidy({
         {
           when: "10.2025–dziś",
           title: "Strummy, własny produkt: CRM dla nauczycieli gitary",
-          text: "Pomysł, projekt, kod i utrzymanie. Prowadzę w nim własnych uczniów. Zbudowane: uczniowie, lekcje i kalendarz, biblioteka utworów, zadania i ćwiczenia, akordy i teoria, asystent AI. W budowie: cała lekcja w aplikacji. Przed wydaniem: rozliczenia lekcji.",
+          text: "Pomysł, projekt, kod i utrzymanie. Działa jako darmowa publiczna beta, prowadzę w nim własnych uczniów. Zbudowane: uczniowie, lekcje i kalendarz, biblioteka utworów, zadania i ćwiczenia, akordy i teoria, asystent AI. W budowie: cała lekcja w aplikacji. Czekają na wydanie: rozliczenia lekcji.",
           link: STRUMMY_LINK,
         },
       ],
@@ -56,7 +56,7 @@ export const CV: Both<CvCopy> = tidy({
         { when: "2015–2020", title: "Kucharz", text: "Polska, Irlandia, Holandia." },
       ],
     },
-    skills: { title: "Zaplecze", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
+    skills: { title: "Zaplecze techniczne", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
     learning: {
       title: "Nauka",
       text: "IU University of Applied Sciences, tworzenie oprogramowania, w trakcie. Certyfikaty PRINCE2 i Scrum: w planie. Polski ojczysty, angielski C1 (IELTS).",
@@ -80,8 +80,8 @@ export const CV: Both<CvCopy> = tidy({
         },
         {
           when: "Oct 2025–now",
-          title: "Strummy, own product: a CRM for guitar teachers",
-          text: "Idea, design, code and operations. I run my own students in it. Built: students, lessons and calendar, song library, assignments and practice, chords and theory, AI assistant. In progress: a whole lesson in the app. Before release: billing for lessons.",
+          title: "Strummy, my own product: a CRM for guitar teachers",
+          text: "Idea, design, code and operations. Live as a free public beta; I use it with my own students. Built: students, lessons and calendar, song library, assignments and practice, chords and theory, AI assistant. In progress: running a whole lesson in the app. Not released yet: billing for lessons.",
           link: STRUMMY_LINK,
         },
       ],

@@ -1,4 +1,4 @@
-import type { Locale } from "@/data/locale";
+import { ANCHORS, type Locale } from "@/data/locale";
 import { OTHERS } from "@/data/others";
 
 /** Short ways out for visitors who look for something else. */
@@ -7,7 +7,7 @@ export function Others({ locale }: { locale: Locale }) {
   return (
     <aside className="others" aria-label={label}>
       {groups.map(({ id, title, items }) => (
-        <section key={id}>
+        <section key={id} id={ANCHORS[id][locale]}>
           <h2>{title}</h2>
           <ul>
             {items.map(({ text, links }) => (

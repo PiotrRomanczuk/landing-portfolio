@@ -12,9 +12,8 @@ type Seen = Pick<MovingCard, "column" | "index" | "lead" | "mode"> & { left: num
 const fontSize = (card: MovingCard) => parseFloat(getComputedStyle(card.title).fontSize);
 
 function paint(card: MovingCard) {
-  const move = `translate(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px)`;
-  if (card.mode === "shift") card.el.style.transform = move;
-  else card.title.style.transform = `${move} scale(${card.scale.toFixed(4)})`;
+  card.el.style.transform = `translate(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px)`;
+  if (card.mode !== "shift") card.title.style.transform = `scale(${card.scale.toFixed(4)})`;
 }
 
 function rest(card: MovingCard) {
@@ -141,6 +140,8 @@ export function createFlight(board: HTMLElement, cards: MovingCard[]) {
     settle() {
       ground.settle();
       cards.forEach(rest);
+      // A plate measured in a wide window would keep the page too wide in a narrow one.
+      for (const { title } of cards) title.style.removeProperty("--span");
     },
     stop: () => cancelAnimationFrame(frame),
   };

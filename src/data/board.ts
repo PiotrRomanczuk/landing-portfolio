@@ -16,7 +16,8 @@ export type BoardCard = {
   from?: string;
   to?: string;
   today?: Column;
-  link?: "ims" | "strummy";
+  /** Where the card leads: the page of IMS, or a section of the home page. */
+  link?: "ims" | "strummy" | "firms" | "students";
 };
 
 /** The day the owner last went through the cards. Shown under the board: "today" on the axis is the visitor's date. */
@@ -32,9 +33,9 @@ export const TODAY_LEADS: CardId[] = ["ims", "strummy"];
 export const BOARD_CARDS: BoardCard[] = [
   { id: "ims", from: "2026-11", link: "ims" },
   { id: "strummy", from: "2025-10", link: "strummy" },
-  { id: "vector", from: "2026-10" },
+  { id: "vector", from: "2026-10", link: "firms" },
   { id: "adminexpol", from: "2026-01" },
-  { id: "guitar", from: "2022" },
+  { id: "guitar", from: "2022", link: "students" },
   { id: "code", from: "2021" },
   { id: "computers", from: "2020", to: "2022" },
   { id: "chef", from: "2015", to: "2020" },

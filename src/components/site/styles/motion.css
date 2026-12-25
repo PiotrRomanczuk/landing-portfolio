@@ -23,10 +23,14 @@
 .strike { background: linear-gradient(var(--ink), var(--ink)) 0 56% / 100% 0.11em no-repeat; text-decoration: none; }
 .js .strike:not(.in) { background-size: 0 0.11em; }
 .js .strike.in { transition: background-size 0.55s cubic-bezier(0.7, 0, 0.2, 1) 0.25s; }
+/* Themes of high contrast paint over backgrounds, so there the line is a real one. */
+@media (forced-colors: active) {
+  .strike { text-decoration: line-through; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  html { scroll-behavior: auto; }
+  html.ready { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .strike { background-size: 100% 0.11em !important; }
 }

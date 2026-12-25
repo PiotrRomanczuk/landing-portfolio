@@ -1,17 +1,10 @@
 import { NextResponse } from "next/server";
+import { TALK } from "@/data/talk";
 import { isEmail, parseCardMessage } from "@/lib/card-message";
 import { SITE_HOST } from "@/lib/site";
 
 /** The form under "Let's talk" ends in the owner's inbox through Formspree. This is the only way there from the site. */
 const FORMSPREE_URL = "https://formspree.io/f/mnjbeoje";
-
-const TOPIC_LABEL = {
-  vector: "Vector Digital — audyt",
-  english: "Korepetycje z angielskiego",
-  guitar: "Lekcje gitary",
-  job: "Praca / współpraca",
-  other: "Inne",
-} as const;
 
 /** Best-effort per-instance throttle (serverless instances don't share memory; Formspree filters the rest). */
 const WINDOW_MS = 10 * 60 * 1000;
@@ -25,18 +18,14 @@ function isThrottled(ip: string, now: number): boolean {
   return recent.length > MAX_PER_WINDOW;
 }
 
-function isAllowedOrigin(origin: string | null): boolean {
-  if (!origin) return false;
-  try {
-    const { hostname } = new URL(origin);
-    return hostname === SITE_HOST || hostname === `www.${SITE_HOST}` || hostname === "localhost";
-  } catch {
-    return false;
-  }
+/** Only this site's own pages may send: at its address, or wherever this copy of it runs (a preview, a computer at home). */
+function isOwnPage({ headers }: Request): boolean {
+  const origin = headers.get("origin") ?? "";
+  return URL.canParse(origin) && [SITE_HOST, `www.${SITE_HOST}`, headers.get("host")].includes(new URL(origin).host);
 }
 
 export async function POST(request: Request) {
-  if (!isAllowedOrigin(request.headers.get("origin"))) {
+  if (!isOwnPage(request)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   if (!request.headers.get("content-type")?.includes("application/json")) {
@@ -58,12 +47,13 @@ export async function POST(request: Request) {
   }
 
   const { name, contact, topic, message, lang } = parsed.value;
+  const about = TALK.pl.form.topics[topic];
   const res = await fetch(FORMSPREE_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      _subject: `${SITE_HOST} (${lang.toUpperCase()}): ${TOPIC_LABEL[topic]}`,
-      topic: TOPIC_LABEL[topic],
+      _subject: `${SITE_HOST} (${lang.toUpperCase()}): ${about}`,
+      topic: about,
       name: name || "—",
       contact,
       message,

@@ -20,7 +20,9 @@ export type TalkCopy = {
     sending: string;
     sent: string;
     invalid: string;
+    /** The sentence ends with a link to WhatsApp. */
     failed: string;
+    instead: string;
     /** Where the message goes. */
     route: string;
   };
@@ -48,8 +50,9 @@ export const TALK: Both<TalkCopy> = tidy({
       send: "Wyślij",
       sending: "Wysyłam…",
       sent: "Dzięki, wiadomość poszła. Odezwę się na podany kontakt.",
-      invalid: "Uzupełnij kontakt i wiadomość (min. 5 znaków).",
-      failed: "Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na WhatsApp lub e-mail.",
+      invalid: "Podaj e-mail lub telefon i wpisz wiadomość (min. 5 znaków).",
+      failed: "Nie udało się wysłać. Spróbuj jeszcze raz albo",
+      instead: "napisz na WhatsApp",
       route: "Wiadomość trafia przez Formspree na moją skrzynkę e-mail.",
     },
   },
@@ -74,8 +77,9 @@ export const TALK: Both<TalkCopy> = tidy({
       send: "Send",
       sending: "Sending…",
       sent: "Thanks, your message is in. I'll reply to the contact you left.",
-      invalid: "Please add a contact and a message (min. 5 characters).",
-      failed: "Couldn't send. Try again or write on WhatsApp or by e-mail.",
+      invalid: "Please add your e-mail or phone and a message (min. 5 characters).",
+      failed: "Couldn't send. Try again or",
+      instead: "write on WhatsApp",
       route: "The message goes through Formspree to my inbox.",
     },
   },

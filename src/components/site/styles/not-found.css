@@ -1,4 +1,17 @@
-/* 404: the column of things that are not on the board. */
-.lost { display: grid; align-content: center; min-height: 100svh; padding: 40px var(--gutter); background: var(--yellow); }
-.lost h1 { margin-left: -0.04em; font-size: min(12vw, 230px); }
-.lost p { max-width: 30em; margin: 1em 0 1.4em; font-size: clamp(18px, 1.72vw, 34px); font-weight: 500; line-height: 1.3; }
+/* 404: the board with nothing on it, and under it the page that is in none of its columns. */
+.lost { display: grid; grid-template-rows: minmax(150px, 34svh); align-content: start; min-height: 100svh; padding-bottom: 40px; background: var(--yellow); }
+.lanes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1.15fr) minmax(0, 1.15fr); border-bottom: clamp(5px, 0.55vw, 10px) solid var(--ink); background: var(--paper); }
+.lanes li { padding: clamp(14px, 1.3vw, 28px) clamp(10px, 1.5vw, 32px); border-left: var(--rule); font: 400 clamp(1.3125rem, 2.6vw, 3.375rem) / 1 var(--narrow); }
+.lanes li:first-child { padding-left: var(--gutter); border-left: 0; }
+.lanes .now { background: var(--yellow); }
+.lanes span { display: block; margin-top: 0.35em; font: 500 max(0.9375rem, 0.5em) / 1.2 var(--text); }
+.lost h1 { margin: clamp(28px, 6svh, 80px) var(--gutter) 0; font-size: min(17vw, 34svh, 20.625rem); text-indent: -0.05em; }
+.lost p { margin: 1em var(--gutter) 0; font-size: clamp(1.125rem, 1.72vw, 2.125rem); font-weight: 500; line-height: 1.3; }
+.lost p + p { margin-top: 0.6em; }
+.lost a { display: inline-block; margin: -11px 0; padding: 11px 0; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .lanes { grid-template-columns: 1.25fr 1.4fr 1.3fr 1.1fr; }
+  .lanes li { padding-inline: 10px 6px; font-size: min(1.3125rem, 5.4vw); }
+  .lost h1 { font-size: min(34vw, 34svh); }
+}

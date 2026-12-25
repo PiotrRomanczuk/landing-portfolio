@@ -7,9 +7,9 @@ type Piece = { el: HTMLElement; isSheet: boolean; height: number; y: number; spe
  * so every card that comes or goes moves them; they glide with the same spring as the cards.
  */
 export function createGround(board: HTMLElement) {
-  const pieces: Piece[] = [...board.querySelectorAll<HTMLElement>(".col > :is(h3, .none, .sheet)")].map((el) => ({
+  const pieces: Piece[] = [...board.querySelectorAll<HTMLElement>(".col > :is(h3, .none, .ground)")].map((el) => ({
     el,
-    isSheet: el.classList.contains("sheet"),
+    isSheet: el.classList.contains("ground"),
     height: 0,
     y: 0,
     speed: 0,

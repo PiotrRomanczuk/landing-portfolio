@@ -11,6 +11,8 @@ type Options = {
   todayWord: string;
   /** Called after every step, with the new place. */
   onMove: (place: number, animate: boolean) => void;
+  /** Called when a glide has ended. */
+  onRest: () => void;
 };
 
 /** From rest to rest; and from a date that is already moving, so that it does not stop in between. */
@@ -18,7 +20,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 /
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
 /** The handle: where on the axis it stands, what it says, and how it glides to another day. */
-export function createDial({ track, thumb, line, locale, todayWord, onMove }: Options) {
+export function createDial({ track, thumb, line, locale, todayWord, onMove, onRest }: Options) {
   const when = thumb.querySelector<HTMLElement>(".when");
   const what = thumb.querySelector<HTMLElement>(".what");
   let place = line.last;
@@ -36,8 +38,11 @@ export function createDial({ track, thumb, line, locale, todayWord, onMove }: Op
     const name = mark === line.last ? todayWord : BOARD_STOPS[mark].name[locale];
     if (when && when.textContent !== label) when.textContent = label;
     if (what && what.textContent !== name) what.textContent = name;
-    thumb.setAttribute("aria-valuenow", String(mark));
-    thumb.setAttribute("aria-valuetext", isToday(line, place) ? `${name}, ${label}` : `${label}, ${name}`);
+    // Screen readers hear where the date has come to, not every day on the way.
+    if (!frame) {
+      thumb.setAttribute("aria-valuenow", String(mark));
+      thumb.setAttribute("aria-valuetext", isToday(line, place) ? `${name}, ${label}` : `${label}, ${name}`);
+    }
     onMove(place, animate);
   }
 
@@ -50,21 +55,20 @@ export function createDial({ track, thumb, line, locale, todayWord, onMove }: Op
     const ease = frame ? easeOut : easeInOut;
     stop();
     goal = to;
-    if (!milliseconds || wantsStill()) {
+    const arrive = () => {
+      frame = 0;
       set(to);
       done?.();
-      return;
-    }
+      onRest();
+    };
+    if (!milliseconds || wantsStill()) return arrive();
     const from = place;
     const start = performance.now();
     const step = (now: number) => {
       const part = Math.min(1, (now - start) / milliseconds);
-      set(part < 1 ? from + (to - from) * ease(part) : to);
-      if (part < 1) frame = requestAnimationFrame(step);
-      else {
-        frame = 0;
-        done?.();
-      }
+      if (part === 1) return arrive();
+      set(from + (to - from) * ease(part));
+      frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
   }
