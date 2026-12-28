@@ -1,11 +1,11 @@
 import { LOG, type Decision } from "@/data/decisions";
-import { ANCHORS, PATHS, type Locale } from "@/data/locale";
+import { ANCHORS, type Locale } from "@/data/locale";
 import "../styles/log.css";
 import { Strike } from "./Strike";
 
 /** What was chosen, what was crossed out and what came of it. */
 export function DecisionLog({ locale }: { locale: Locale }) {
-  const { title, intro, entries, ims } = LOG[locale];
+  const { title, intro, entries } = LOG[locale];
   return (
     <section id={ANCHORS.decisions[locale]} className="log" aria-labelledby="log-title">
       <h2 id="log-title">{title}</h2>
@@ -13,13 +13,6 @@ export function DecisionLog({ locale }: { locale: Locale }) {
       {entries.map((entry) => (
         <Entry key={entry.id} {...entry} />
       ))}
-      <article className="entry band">
-        <p className="date">{ims.product}</p>
-        <h3>{ims.title}</h3>
-        <p>
-          {ims.text} <a href={PATHS.ims[locale]}>{ims.more}</a>
-        </p>
-      </article>
     </section>
   );
 }

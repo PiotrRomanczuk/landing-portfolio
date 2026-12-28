@@ -9,7 +9,6 @@ const PERSON = {
   // The spelling without the accent, as typed into a search box.
   alternateName: "Piotr Romanczuk",
   jobTitle: "Product Owner",
-  worksFor: { "@type": "Organization", name: "Iliard" },
   url: SITE_URL,
   email: mailHref,
   address: { "@type": "PostalAddress", addressLocality: CONTACT.city.en, addressCountry: "PL" },

@@ -8,7 +8,7 @@ export type CardCopy = {
   title: string;
   description: string;
   role: string;
-  /** On the site only. Paper stays for years, so the printed card names no employer: it has the address of this page there. */
+  /** On the site only. The printed card has the address of this page there. */
   place: string;
   back: { phone: string; email: string; site: string; scan: string; save: string };
   code: string;
@@ -22,9 +22,9 @@ export const CARD: Both<CardCopy> = tidy({
   pl: {
     title: "Piotr Romańczuk, Product Owner",
     description:
-      "Product Owner w Iliard, Warszawa. Napisz, zadzwoń albo zapisz kontakt. Dalej: portfolio, CV, Vector Digital, lekcje angielskiego i gitary.",
+      "Product Owner, Warszawa. Napisz, zadzwoń albo zapisz kontakt. Dalej: portfolio, CV, Vector Digital, lekcje angielskiego i gitary.",
     role: "Product Owner",
-    place: "Iliard, Warszawa",
+    place: "Warszawa",
     back: { phone: "Telefon i WhatsApp", email: "E-mail", site: "Strona", scan: "Zeskanuj", save: "Zapisz kontakt" },
     code: "Kod QR z adresem tej strony",
     waysLabel: "Kontakt i portfolio",
@@ -40,9 +40,9 @@ export const CARD: Both<CardCopy> = tidy({
   en: {
     title: "Piotr Romańczuk, Product Owner",
     description:
-      "Product Owner at Iliard, Warsaw. Message, call or save the contact. From here on: portfolio, CV, Vector Digital, English and guitar lessons.",
+      "Product Owner, Warsaw. Message, call or save the contact. From here on: portfolio, CV, Vector Digital, English and guitar lessons.",
     role: "Product Owner",
-    place: "Iliard, Warsaw",
+    place: "Warsaw",
     back: { phone: "Phone and WhatsApp", email: "E-mail", site: "Website", scan: "Scan", save: "Save contact" },
     code: "QR code with the address of this page",
     waysLabel: "Contact and portfolio",

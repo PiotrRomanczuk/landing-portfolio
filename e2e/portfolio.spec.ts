@@ -7,7 +7,7 @@ import { PAGES, PORTFOLIO } from "./helpers/pages";
 const WHATSAPP = /^https:\/\/wa\.me\/48513602768\?text=/;
 const CV = { pl: "/Romanczuk_Piotr_CV_PL.pdf", en: "/Romanczuk_Piotr_CV.pdf" };
 
-for (const [path, locale, role] of [[PORTFOLIO.pl, "pl", "Product Owner w Iliard"], [PORTFOLIO.en, "en", "Product Owner at Iliard"]] as const) {
+for (const [path, locale, role] of [[PORTFOLIO.pl, "pl", "Product Owner"], [PORTFOLIO.en, "en", "Product Owner"]] as const) {
   const ui = UI[locale];
   /** The buttons of the first screen; the same ones stand again at the end of the page. */
   const button = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).first();

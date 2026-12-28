@@ -7,7 +7,7 @@ updated: 2026-12-25
 
 [![ci](https://github.com/PiotrRomanczuk/landing-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/PiotrRomanczuk/landing-portfolio/actions/workflows/ci.yml)
 
-Personal site of Piotr Romańczuk, Product Owner at Iliard, in Polish and English.
+Personal site of Piotr Romańczuk, Product Owner, in Polish and English.
 
 **Live:** [romanczuk.online](https://romanczuk.online)
 
@@ -15,7 +15,6 @@ Personal site of Piotr Romańczuk, Product Owner at Iliard, in Polish and Englis
 
 - **Business card** at `/` (Polish) and `/en`. One yellow card in the middle of the window: his name on the front, the ways to reach him and a QR code on the back. It turns with a button, with a tap, or by hand like a real one. Below lies a sheet of further cards, each for someone else: the portfolio, the CV, Vector Digital, Strummy, English and guitar lessons. At the end the contact, under six strings that can be plucked.
 - **Portfolio** at `/portfolio` and `/en/portfolio`. The card unfolds into a sheet ruled like a timetable. The black date on the axis can be dragged, clicked or moved with the arrow keys, and the board below shows what was being done on that day and what really came next. Further down: Strummy with its real screens, a decision log, and the same contact.
-- **IMS** at `/ims` and `/en/ims`: what is known and agreed about the system at Iliard. A chapter with no text is not on the page.
 - **CV** at `/cv` and `/en/cv`: one A4 sheet. The PDFs in `public/` are printed from these pages (`npm run cv`).
 - **Contact**: phones get WhatsApp, a call and "Save contact" (`/kontakt.vcf`, vCard 3.0); a mouse gets copy buttons; the form goes through `/api/card-message` to Formspree. A QR code to print anywhere is in `public/qr-romanczuk-online.svg`.
 - **The card on paper**: `print/*.pdf`, 90 x 50 mm with 3 mm of bleed, in four inks (PDF/X-1a, FOGRA39), one file per language. It is the card from the page, printed with `npm run card`.
@@ -34,7 +33,6 @@ Every sentence is data in `src/data`, both languages side by side. TypeScript re
 | a decision | `decisions.ts` | |
 | the parts of Strummy, what the pen marks | `strummy.ts` | |
 | the drawing, a screen of Strummy | the picture in `src/assets` | `npm run pictures` |
-| what may be said about IMS | `ims.ts` | |
 | the CV | `cv.ts` | `npm run build && npm run start`, and in another window `npm run cv` |
 | the front and the back of the card | `card.ts`, `contact.ts` | `npm run card` in the same way, if you print it |
 | the other cards on the sheet | `sheet.ts`, `others.ts` | |
@@ -82,11 +80,11 @@ npx sanity exec scripts/publish-drafts.ts --with-user-token     # promote drafts
 
 ```
 src/
-  app/(pl)/, app/(en)/      # one document per language: /, /portfolio, /ims, /cv and the same under /en
+  app/(pl)/, app/(en)/      # one document per language: /, /portfolio, /cv and the same under /en
   app/og/[lang]/            # share pictures
   app/kontakt.vcf/          # vCard
   app/(main)/, app/studio/  # closed blog, old portfolio, Sanity Studio
-  components/site/          # the site: frame, card and board (each with its engine), portfolio, strummy, talk, ims, cv, consent, styles
+  components/site/          # the site: frame, card and board (each with its engine), portfolio, strummy, talk, cv, consent, styles
   data/                     # all texts, dates and contact data
   lib/board/                # which card stands where on a given day
   lib/motion/               # the entrance, and respect for reduced motion

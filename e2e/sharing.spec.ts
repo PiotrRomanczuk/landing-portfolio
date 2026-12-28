@@ -71,7 +71,6 @@ for (const path of [...Object.values(CARD), ...Object.values(PORTFOLIO)]) {
       "@type": "Person",
       name: "Piotr Romańczuk",
       jobTitle: "Product Owner",
-      worksFor: { "@type": "Organization", name: "Iliard" },
       url: SITE,
       email: "mailto:p.romanczuk@gmail.com",
       sameAs: ["https://github.com/PiotrRomanczuk"],

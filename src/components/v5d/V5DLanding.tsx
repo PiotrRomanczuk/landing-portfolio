@@ -381,7 +381,7 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
             <div className="hero-glow" aria-hidden="true" />
             <div className="status">
               <span className="dot accent"></span>
-              <span>piotr romanczuk / product owner @ iliard / open to work</span>
+              <span>piotr romanczuk / product owner / open to work</span>
             </div>
             <h1>
               I make products that{" "}
@@ -389,11 +389,9 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               , then keep shipping past them.
             </h1>
             <p className="deck">
-              Product Owner at Iliard, delivering its management system from the
-              ground up: timesheets, invoices, HR. Fullstack background in
-              Next.js and .NET, with one SaaS of my own live in production. I
-              write code, run the boxes, answer the support, and read the
-              receipts.
+              Product Owner with a fullstack background in Next.js and .NET, and
+              one SaaS of my own live in production. I write code, run the
+              boxes, answer the support, and read the receipts.
             </p>
             <div className="ctas">
               <MagneticBtn
@@ -409,11 +407,6 @@ export default function V5DLanding({ posts, activity, stamp }: Props) {
               </MagneticBtn>
             </div>
             <div className="stat-row stat-row-2">
-              <div className="stat">
-                <div className="lbl">Iliard · now</div>
-                <div className="val">Product Owner</div>
-                <div className="sub">management system · timesheets, invoices, HR</div>
-              </div>
               <div className="stat">
                 <div className="lbl">Strummy · live</div>
                 <div className="val"><span data-to="2147">2,147</span> commits</div>

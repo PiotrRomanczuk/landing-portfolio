@@ -43,12 +43,7 @@ export const BOARD: Both<BoardCopy> = tidy({
     columns: { past: "Za mną", now: "Teraz", next: "Następnie", later: "Później" },
     empty: { past: "Jeszcze nic.", now: "", next: "Dalej są już tylko plany. Stoją pod datą „dziś”.", later: "" },
     cards: {
-      ims: {
-        title: "IMS w Iliard",
-        body: "Wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Odpowiadam za cały produkt, nie za jeden moduł.",
-        state: "{dates}, teraz w trakcie wdrażania",
-        link: "Więcej o IMS",
-      },
+      iliard: { title: "Product Owner w Iliard", body: "Odpowiadam za cały produkt, nie za jeden moduł." },
       strummy: {
         title: "Strummy",
         body: "CRM dla nauczycieli gitary. Mój własny produkt: pomysł, projekt, kod i utrzymanie.",
@@ -87,12 +82,7 @@ export const BOARD: Both<BoardCopy> = tidy({
     columns: { past: "Done", now: "Now", next: "Next", later: "Later" },
     empty: { past: "Nothing yet.", now: "", next: "From here on there are only plans. They are on today's board.", later: "" },
     cards: {
-      ims: {
-        title: "IMS at Iliard",
-        body: "The company's internal system for managing timesheets, invoices and HR. I'm responsible for the whole product, not just one module.",
-        state: "{dates}, now being rolled out",
-        link: "More about IMS",
-      },
+      iliard: { title: "Product Owner at Iliard", body: "Responsible for the whole product, not just one module." },
       strummy: {
         title: "Strummy",
         body: "A CRM for guitar teachers. My own product: idea, design, code and operations.",

@@ -1,4 +1,4 @@
-/** A one-letter word followed by a space: "w Iliard", "faktur i HR", in English "I can", "a whole lesson". */
+/** A one-letter word followed by a space: "w domu", "faktur i HR", in English "I can", "a whole lesson". */
 const HANGING = /(^|[\s(„])([aiouwzAIOUWZ])\s+(?=\S)/g;
 
 /** A one-letter word never ends a line, so the space after it does not break. A rule in Polish, better to read in English. */

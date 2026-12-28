@@ -65,7 +65,6 @@ export default function MainLayout({
               // ASCII spelling recruiters type into search — ties both to one person.
               alternateName: "Piotr Romanczuk",
               jobTitle: "Product Owner",
-              worksFor: { "@type": "Organization", name: "Iliard" },
               url: SITE_URL,
               email: "mailto:p.romanczuk@gmail.com",
               address: {

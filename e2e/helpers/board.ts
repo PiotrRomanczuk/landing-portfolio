@@ -11,13 +11,13 @@ import { PORTFOLIO } from "./pages";
  * purpose: whoever changes a date or a rule of the board has to say here what it should look like then.
  */
 export const DAYS = [
-  /* 2015    */ "- | chef | computers | code guitar strummy adminexpol vector ims",
-  /* 2020    */ "chef | computers | code | guitar strummy adminexpol vector ims",
-  /* 2021    */ "chef | code computers | guitar | strummy adminexpol vector ims",
-  /* 10.2025 */ "computers chef | strummy guitar code | adminexpol | vector ims",
-  /* 01.2026 */ "computers chef | adminexpol strummy guitar code | vector | ims",
-  /* 11.2026 */ "computers chef | ims vector adminexpol strummy guitar code | - | -",
-  /* today   */ "computers chef | ims strummy vector adminexpol guitar code | billing certificates | cards",
+  /* 2015    */ "- | chef | computers | code guitar strummy adminexpol vector iliard",
+  /* 2020    */ "chef | computers | code | guitar strummy adminexpol vector iliard",
+  /* 2021    */ "chef | code computers | guitar | strummy adminexpol vector iliard",
+  /* 10.2025 */ "computers chef | strummy guitar code | adminexpol | vector iliard",
+  /* 01.2026 */ "computers chef | adminexpol strummy guitar code | vector | iliard",
+  /* 11.2026 */ "computers chef | iliard vector adminexpol strummy guitar code | - | -",
+  /* today   */ "computers chef | strummy iliard vector adminexpol guitar code | billing certificates | cards",
 ];
 export const TODAY = DAYS.length - 1;
 

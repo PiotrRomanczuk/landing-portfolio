@@ -10,8 +10,6 @@ export type LogCopy = {
   title: string;
   intro: string;
   entries: Decision[];
-  /** The closing band: decisions that may not be published yet. */
-  ims: { product: string; title: string; text: string; more: string };
 };
 
 /**
@@ -67,12 +65,6 @@ export const LOG: Both<LogCopy> = tidy({
         ],
       },
     ],
-    ims: {
-      product: "IMS",
-      title: "Decyzje z Iliard",
-      text: "System jest w trakcie wdrażania. Decyzje opublikuję po zgodzie Iliard.",
-      more: "Więcej o IMS",
-    },
   },
   en: {
     title: "Decision log",
@@ -121,11 +113,5 @@ export const LOG: Both<LogCopy> = tidy({
         ],
       },
     ],
-    ims: {
-      product: "IMS",
-      title: "Decisions at Iliard",
-      text: "The system is being rolled out. I'll publish the decisions once Iliard agrees.",
-      more: "More about IMS",
-    },
   },
 });

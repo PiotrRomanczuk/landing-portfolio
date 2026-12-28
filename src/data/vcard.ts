@@ -9,7 +9,6 @@ export function buildVCard(): string {
     "VERSION:3.0",
     `N:${lastName};${firstName};;;`,
     `FN:${FULL_NAME}`,
-    "ORG:Iliard",
     "TITLE:Product Owner",
     `TEL;TYPE=CELL:${phone}`,
     `EMAIL;TYPE=INTERNET:${email}`,

@@ -73,7 +73,7 @@ test("the contact saved in a phone carries name, employer, number, e-mail and si
   const lines = (await card.text()).split("\r\n");
   expect([lines[0], lines.at(-2)]).toEqual(["BEGIN:VCARD", "END:VCARD"]);
   expect(lines).toEqual(
-    expect.arrayContaining(["FN:Piotr Romańczuk", "ORG:Iliard", "TITLE:Product Owner", `TEL;TYPE=CELL:${PHONE}`, `EMAIL;TYPE=INTERNET:${EMAIL}`, "URL:https://romanczuk.online"]),
+    expect.arrayContaining(["FN:Piotr Romańczuk", "TITLE:Product Owner", `TEL;TYPE=CELL:${PHONE}`, `EMAIL;TYPE=INTERNET:${EMAIL}`, "URL:https://romanczuk.online"]),
   );
 });
 

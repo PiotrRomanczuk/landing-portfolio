@@ -4,8 +4,7 @@ import { CARD } from "@/data/card";
 import { CV } from "@/data/cv";
 import { LOG } from "@/data/decisions";
 import { HERO } from "@/data/hero";
-import { IMS } from "@/data/ims";
-import type { Locale } from "@/data/locale";
+import { ANCHORS, type Locale } from "@/data/locale";
 import { OTHERS } from "@/data/others";
 import { SHEET } from "@/data/sheet";
 import { STRUMMY } from "@/data/strummy";
@@ -23,7 +22,6 @@ const sentences = (copy: unknown): string[] =>
 
 function whatIsWritten(path: string, locale: Locale): string[] {
   if (path.endsWith("cv")) return sentences({ ...CV[locale], title: undefined });
-  if (path.endsWith("ims")) return sentences({ ...IMS[locale], scope: { ...IMS[locale].scope, label: undefined } });
   const talk = [TALK[locale].title, TALK[locale].who];
   if (!path.endsWith("portfolio")) {
     const { role, place, back, ways } = CARD[locale];
@@ -35,7 +33,7 @@ function whatIsWritten(path: string, locale: Locale): string[] {
   const { parts, about, repo, source, statuses } = STRUMMY[locale];
   return sentences([
     { role: HERO[locale].role, lead: HERO[locale].lead },
-    [title, Object.values(cards).map((card) => card.title), cards.ims.body, cards.strummy.body],
+    [title, Object.values(cards).map((card) => card.title), cards.strummy.body],
     [about, repo, source, statuses, Object.values(parts).map((part) => part.name)],
     [LOG[locale], OTHERS[locale].groups, talk],
   ]);
@@ -77,10 +75,9 @@ test.describe("without scripts", () => {
     await page.goto(PORTFOLIO.pl);
     await expect(handle(page)).toContainText(dateInWarsaw("pl"));
     await expect(page.getByRole("button", { name: BOARD.pl.play })).toBeHidden();
-    await board(page).getByRole("link", { name: BOARD.pl.cards.ims.link }).click();
-    await expect(page).toHaveURL("/ims");
-    await page.getByRole("link", { name: IMS.pl.log }).click();
-    await expect(page.getByRole("heading", { name: LOG.pl.title, exact: true })).toBeInViewport({ ratio: 1 });
+    await board(page).getByRole("link", { name: BOARD.pl.cards.strummy.link }).click();
+    await expect(page).toHaveURL(`${PORTFOLIO.pl}#${ANCHORS.strummy.pl}`);
+    await expect(page.getByRole("heading", { level: 2, name: "Strummy", exact: true })).toBeInViewport({ ratio: 1 });
   });
 });
 

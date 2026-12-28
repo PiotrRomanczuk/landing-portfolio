@@ -67,7 +67,8 @@ export function attachBoard(root: HTMLElement, { locale, serverToday, words }: {
     let tallest = 0;
     for (let mark = 0; mark <= line.last; mark++) {
       placeCards(board!, cards, layoutAt(dateAt(line, mark), mark === line.last), mark === line.last, words, locale);
-      tallest = Math.max(tallest, board!.offsetHeight);
+      // Not offsetHeight: it rounds, and the page below would move by the lost part of a pixel.
+      tallest = Math.max(tallest, board!.getBoundingClientRect().height);
     }
     board!.style.minHeight = `${tallest}px`;
     root.style.minHeight = "";

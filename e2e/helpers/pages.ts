@@ -2,7 +2,6 @@ import type { Page } from "@playwright/test";
 import { CARD as CARD_COPY } from "@/data/card";
 import { CV } from "@/data/cv";
 import { HERO } from "@/data/hero";
-import { IMS } from "@/data/ims";
 import type { Locale } from "@/data/locale";
 
 /** Where the site lives. Links in shared previews, in the sitemap and in the saved contact are written with it. */
@@ -17,7 +16,6 @@ export const PORTFOLIO = { pl: "/portfolio", en: "/en/portfolio" } as const;
 export const PAGES = [
   { ...CARD, copy: CARD_COPY },
   { ...PORTFOLIO, copy: HERO },
-  { pl: "/ims", en: "/en/ims", copy: IMS },
   { pl: "/cv", en: "/en/cv", copy: CV },
 ];
 export const ALL_PAGES = PAGES.flatMap(({ copy, ...paths }) =>

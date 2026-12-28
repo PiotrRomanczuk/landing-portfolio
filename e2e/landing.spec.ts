@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { IMS } from "@/data/ims";
 import { ANCHORS } from "@/data/locale";
 import { UI } from "@/data/ui";
 import { expectAlive } from "./helpers/board";
@@ -19,14 +18,12 @@ const expectSection = (page: Page, id: string) =>
     )
     .toBe(0);
 
-test("a link from another page lands on the section", async ({ page }) => {
-  for (const [from, name, locale, section] of [
-    ["/ims", IMS.pl.log, "pl", "decisions"],
-    ["/en/ims", IMS.en.talk, "en", "contact"],
+test("an address of a section opens the page at that section", async ({ page }) => {
+  for (const [locale, section] of [
+    ["pl", "decisions"],
+    ["en", "contact"],
   ] as const) {
-    await page.goto(from);
-    await page.getByRole("link", { name }).click();
-    await expect(page).toHaveURL(`${PORTFOLIO[locale]}#${ANCHORS[section][locale]}`);
+    await page.goto(`${PORTFOLIO[locale]}#${ANCHORS[section][locale]}`);
     // Only now: the board above the section grows when its scripts come.
     await expectAlive(page, locale);
     await expectSection(page, ANCHORS[section][locale]);
@@ -35,7 +32,7 @@ test("a link from another page lands on the section", async ({ page }) => {
 
 test("the contact of the other pages is the one of the card", async ({ page }) => {
   onDesktopOnly();
-  for (const [from, locale] of [["/cv", "pl"], ["/en/ims", "en"]] as const) {
+  for (const [from, locale] of [["/cv", "pl"], ["/en/cv", "en"]] as const) {
     const { mainNav, nav } = UI[locale];
     await page.goto(from);
     await page.getByRole("navigation", { name: mainNav }).getByRole("link", { name: nav.contact, exact: true }).click();
