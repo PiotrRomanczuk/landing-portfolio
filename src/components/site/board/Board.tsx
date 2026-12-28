@@ -1,6 +1,6 @@
 import { BOARD_REVIEWED, COLUMNS, type BoardCard } from "@/data/board";
 import { BOARD, type CardText } from "@/data/board-copy";
-import { ANCHORS, PATHS, type Locale } from "@/data/locale";
+import { ANCHORS, type Locale } from "@/data/locale";
 import { isLead, layoutAt, ownState } from "@/lib/board/layout";
 import { dateAt, formatAt, timelineFor } from "@/lib/board/time";
 import "../styles/axis.css";
@@ -51,7 +51,7 @@ export function Board({ locale, today }: { locale: Locale; today: string }) {
 }
 
 function Card({ card, text, lead, locale }: { card: BoardCard; text: CardText; lead: boolean; locale: Locale }) {
-  const href = card.link && (card.link === "ims" ? PATHS.ims[locale] : `#${ANCHORS[card.link][locale]}`);
+  const href = card.link && `#${ANCHORS[card.link][locale]}`;
   return (
     <li className={lead ? "card lead" : "card"} data-id={card.id} data-from={card.from}>
       <h4>{href && !text.link ? <a href={href}>{text.title}</a> : text.title}</h4>

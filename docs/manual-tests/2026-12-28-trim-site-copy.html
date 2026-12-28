@@ -1,0 +1,17 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Raport testów ręcznych: skromniejsze teksty strony</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:920px;margin:40px auto;padding:0 20px;color:#1a1a1a}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}td:first-child{width:38%}</style></head><body>
+<h1>Skromniejsze teksty: mniej o pracodawcy, jedna podstrona mniej</h1>
+<p><strong>Data:</strong> 2026-12-28 · <strong>Gałąź:</strong> <code>fix/trim-site-copy</code></p>
+<h2>Jak przetestować</h2>
+<table><tr><th>Krok</th><th>Oczekiwany wynik</th></tr>
+<tr><td>Otwórz <code>/</code> i <code>/portfolio</code></td><td>Pod nazwiskiem stoi „Product Owner” i „Warszawa”, bez nazwy firmy.</td></tr>
+<tr><td>Zejdź do tablicy</td><td>Dużą kartą w kolumnie „Teraz” jest Strummy. Pracodawca to zwykły, mały wpis z datą.</td></tr>
+<tr><td>Zejdź na koniec dziennika decyzji</td><td>Są cztery decyzje, bez żółtego paska pod nimi.</td></tr>
+<tr><td>Otwórz <code>/cv</code> i pobierz PDF</td><td>Jedna strona A4, przy obecnej pracy jedno zdanie. PDF ma tę samą treść.</td></tr>
+<tr><td>Otwórz <code>/ims</code> i <code>/en/ims</code></td><td>Przekierowanie do portfolio w tym samym języku. W menu nie ma tego linku.</td></tr></table>
+<h2>Co sprawdzono</h2>
+<table><tr><th>Obszar</th><th>Wynik</th></tr>
+<tr><td>Testy automatyczne</td><td>234 zaliczone, 0 błędów. Build lokalny bez zamkniętego bloga, bo środowisko nie miało dostępu do Sanity.</td></tr>
+<tr><td>Zrzuty ekranu</td><td>Wizytówka, portfolio, tablica i CV po polsku, w oknach 1440 × 900 i 390 × 844.</td></tr>
+<tr><td>Wysokość tablicy</td><td>Nowy układ kart ujawnił zaokrąglenie: strona pod tablicą przesuwała się o 1 px. Tablica mierzy się teraz dokładnie.</td></tr></table>
+</body></html>

@@ -25,10 +25,10 @@ const STRUMMY_LINK = { label: "strummy.online", href: "https://strummy.online" }
 export const CV: Both<CvCopy> = tidy({
   pl: {
     title: "CV: Piotr Romańczuk, Product Owner",
-    description: "CV Piotra Romańczuka na jednej stronie A4: Product Owner w Iliard, twórca Strummy, z zapleczem programisty.",
+    description: "CV Piotra Romańczuka na jednej stronie A4: Product Owner, twórca Strummy, z zapleczem programisty.",
     role: "Product Owner",
     summary:
-      "Ustalam, co warto zbudować. Potrafię to też zbudować i utrzymać. Wdrażam od podstaw wewnętrzny system firmy Iliard, a po godzinach rozwijam własny produkt dla nauczycieli gitary.",
+      "Ustalam, co warto zbudować. Potrafię to też zbudować i utrzymać. Po godzinach rozwijam własny produkt dla nauczycieli gitary.",
     note: "Jedna strona A4. PDF ma tę samą treść.",
     other: "English version (PDF)",
     now: {
@@ -37,7 +37,7 @@ export const CV: Both<CvCopy> = tidy({
         {
           when: "11.2026–obecnie",
           title: "Product Owner, Iliard",
-          text: "Wdrażam od podstaw IMS (Iliard Management System): wewnętrzny system firmy do zarządzania czasem pracy, fakturami i HR. Odpowiadam za cały produkt, nie za jeden moduł.",
+          text: "Odpowiadam za cały produkt, nie za jeden moduł.",
         },
         {
           when: "10.2025–obecnie",
@@ -65,10 +65,10 @@ export const CV: Both<CvCopy> = tidy({
   },
   en: {
     title: "CV: Piotr Romańczuk, Product Owner",
-    description: "Piotr Romańczuk's CV on one A4 page: Product Owner at Iliard, maker of Strummy, with an engineering background.",
+    description: "Piotr Romańczuk's CV on one A4 page: Product Owner, maker of Strummy, with an engineering background.",
     role: "Product Owner",
     summary:
-      "I work out what is worth building. I can also build it and keep it running. I'm delivering Iliard's internal system from the ground up, and after hours I develop my own product for guitar teachers.",
+      "I work out what is worth building. I can also build it and keep it running. After hours I develop my own product for guitar teachers.",
     note: "One A4 page. The PDF has the same content.",
     other: "Wersja polska (PDF)",
     now: {
@@ -77,7 +77,7 @@ export const CV: Both<CvCopy> = tidy({
         {
           when: "Nov 2026–present",
           title: "Product Owner, Iliard",
-          text: "Delivering IMS (Iliard Management System) from the ground up: the company's internal system for managing timesheets, invoices and HR. Responsible for the whole product, not just one module.",
+          text: "Responsible for the whole product, not just one module.",
         },
         {
           when: "Oct 2025–present",

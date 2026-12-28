@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/blog/:path*", destination: "/", permanent: false },
       // 2026-12-25: one CV in two languages instead of four. Temporary (307) while the old code is still here.
       { source: "/cv/:variant", destination: "/en/cv", permanent: false },
+      // 2026-12-28: this page was taken down.
+      { source: "/ims", destination: "/portfolio", permanent: true },
+      { source: "/en/ims", destination: "/en/portfolio", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host" as const, value: "www.romanczuk.online" }],

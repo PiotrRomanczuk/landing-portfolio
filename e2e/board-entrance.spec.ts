@@ -42,12 +42,12 @@ test("on the first visit the date runs from 2015 to today", async ({ page }) => 
 test("it does not play again for whoever comes back from another page", async ({ page }) => {
   onDesktopOnly();
   const dates = await watchDates(page);
-  await page.goto("/ims");
-  await page.getByRole("link", { name: UI.pl.toPortfolio }).click();
+  await page.goto("/cv");
+  await page.getByRole("navigation", { name: UI.pl.mainNav }).getByRole("link", { name: "Portfolio" }).click();
   await page.waitForURL(PORTFOLIO.pl);
   await expectNoEntrance(page, dates);
 
-  await page.goto("/ims");
+  await page.goto("/cv");
   await page.goBack();
   await expectNoEntrance(page, dates);
 });

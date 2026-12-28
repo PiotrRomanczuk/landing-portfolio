@@ -8,7 +8,6 @@ export type Both<T = string> = Record<Locale, T>;
 export const PATHS = {
   card: { pl: "/", en: "/en" },
   portfolio: { pl: "/portfolio", en: "/en/portfolio" },
-  ims: { pl: "/ims", en: "/en/ims" },
   cv: { pl: "/cv", en: "/en/cv" },
 } satisfies Record<string, Both>;
 

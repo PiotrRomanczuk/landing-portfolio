@@ -17,7 +17,7 @@ test("every page answers in its own language, with its title, his name and one m
 });
 
 test("from a wrong address there is a way back in both languages", async ({ page, request }) => {
-  for (const path of [LOST, "/en/nope", "/ims/nope"]) expect((await request.get(path)).status(), path).toBe(404);
+  for (const path of [LOST, "/en/nope", "/portfolio/nope"]) expect((await request.get(path)).status(), path).toBe(404);
   for (const home of ["/", "/en"]) {
     await page.goto(LOST);
     const back = page.locator(`a[href="${home}"]`);
@@ -30,6 +30,8 @@ test("from a wrong address there is a way back in both languages", async ({ page
 
 for (const [target, sources] of [
   ["/en/cv", ["/cv/frontend", "/cv/fullstack"]],
+  ["/portfolio", ["/ims"]],
+  ["/en/portfolio", ["/en/ims"]],
   ["/", ["/blog", "/blog/any-old-post", "/blog/tag/react", "/blog/rss.xml"]],
 ] as const) {
   test(`old addresses lead to ${target}: ${sources.join(", ")}`, async ({ request }) => {
@@ -48,7 +50,7 @@ test("www and the old address on vercel.app lead to the site, the Studio stays w
     const answer = await request.get(path, { headers: { Host: host }, maxRedirects: 0 });
     return `${answer.status()} ${answer.headers().location ?? ""}`.trim();
   };
-  expect(await ask("www.romanczuk.online", "/ims")).toBe(`308 ${SITE}/ims`);
+  expect(await ask("www.romanczuk.online", "/cv")).toBe(`308 ${SITE}/cv`);
   expect(await ask("romanczuk.vercel.app", "/en/cv")).toBe(`308 ${SITE}/en/cv`);
   expect(await ask("romanczuk.vercel.app", "/studio")).toBe("200");
 });
@@ -73,18 +75,18 @@ test("a click while the next page is still sliding in is not lost", async ({ pag
   });
   const inMenu = (name: string) => page.getByRole("navigation", { name: UI.pl.mainNav }).getByRole("link", { name, exact: true });
   await page.goto(PORTFOLIO.pl);
-  await inMenu("IMS").click();
-  await page.waitForURL("/ims");
+  await inMenu("CV").click();
+  await page.waitForURL("/cv");
   await page.waitForFunction(() => (window as unknown as { isSliding: boolean }).isSliding);
-  const { x, y, width, height } = (await inMenu("CV").boundingBox())!;
+  const { x, y, width, height } = (await inMenu("Portfolio").boundingBox())!;
   await page.mouse.click(x + width / 2, y + height / 2);
-  await expect(page).toHaveURL("/cv");
+  await expect(page).toHaveURL(PORTFOLIO.pl);
 });
 
 test("a double click on the language switch does not switch back", async ({ page }) => {
   onDesktopOnly();
   for (const pause of [90, 180, 270]) {
-    await page.goto("/ims");
+    await page.goto("/cv");
     const { x, y, width, height } = (await page.getByRole("link", { name: UI.pl.switchTo.label, exact: true }).boundingBox())!;
     const [left, top] = [x + width / 2, y + height / 2];
     await page.mouse.click(left, top);
@@ -93,7 +95,7 @@ test("a double click on the language switch does not switch back", async ({ page
     await page.mouse.down({ clickCount: 2 });
     await page.mouse.up({ clickCount: 2 });
     await page.waitForTimeout(700);
-    await expect(page, `${pause} ms between the clicks`).toHaveURL("/en/ims");
+    await expect(page, `${pause} ms between the clicks`).toHaveURL("/en/cv");
   }
 });
 

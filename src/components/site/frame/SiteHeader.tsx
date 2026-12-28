@@ -33,10 +33,6 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
         ) : (
           <a href={PATHS.portfolio[locale]}>Portfolio</a>
         )}
-        {/* On a phone there is room for three: the portfolio leads on to IMS, and the other pages have contact buttons of their own. */}
-        <a className={isPortfolio ? undefined : "wide-only"} href={PATHS.ims[locale]} aria-current={here("ims")}>
-          IMS
-        </a>
         <a href={PATHS.cv[locale]} aria-current={here("cv")}>
           CV
         </a>

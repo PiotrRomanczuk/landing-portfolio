@@ -18,7 +18,7 @@ builds fail ("queries have exactly one entry") whenever Google answered with `/l
 
 - The files are the unmodified `latin` and `latin-ext` subsets served by Google Fonts on 2026-12-23
   (Special Gothic: 2026-12-25). Cyrillic, Greek and Vietnamese are left out: the site does not use them.
-- `gothic.ts` serves the site itself (home, IMS, CV), `site.ts` the closed blog and the old portfolio.
+- `gothic.ts` serves the site itself (home, portfolio, CV), `site.ts` the closed blog and the old portfolio.
 - `share/` holds full TTF files of Special Gothic: the generator of share pictures (`src/app/og`) cannot read WOFF2, and
   the CV is printed with them (`scripts/generate-cv-pdf.mjs`). Chromium puts a variable font into a PDF as drawings of
   letters, and some readers then lose the spaces between words. `SpecialGothic-450`, `-500`, `-600` and `-700.ttf` are

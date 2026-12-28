@@ -10,11 +10,6 @@
 .entry dl div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 14px; }
 .entry dt { font-weight: 650; }
 .entry del { font-weight: 600; }
-.entry.band { margin: 0 calc(var(--gutter) * -1); padding-inline: var(--gutter); border-bottom: var(--rule); background: var(--yellow); }
-.entry.band a { font-weight: 650; }
-@media (pointer: coarse) {
-  .entry.band a { display: inline-block; margin: -11px 0; padding: 11px 0; }
-}
 
 .others { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.6vw, 56px); padding: clamp(50px, 7vw, 130px) var(--gutter) clamp(60px, 8vw, 150px); }
 .others section { padding-top: 18px; border-top: var(--rule); }

@@ -37,7 +37,7 @@ test("a card that was not on the board is uncovered from the left", async ({ pag
   expect(all.flatMap(({ opacity }) => opacity).filter((value) => value !== "1")).toEqual([]);
 });
 
-/** From January to November 2026, when IMS comes to "now": the date goes there by itself, or in the visitor's hand. */
+/** From January to November 2026, when Iliard comes to "now": the date goes there by itself, or in the visitor's hand. */
 const WAYS = {
   "that flies there after a click": (page: Page) => mark(page, TODAY - 1).click(),
   "pulled there by hand": async (page: Page) => {
@@ -55,7 +55,7 @@ for (const [way, moveDate] of Object.entries(WAYS)) {
     await openBoard(page);
     await mark(page, TODAY - 2).click();
     await expectDay(page, TODAY - 2);
-    const { all, plate, landed } = await watch(page, "ims", () => moveDate(page));
+    const { all, plate, landed } = await watch(page, "iliard", () => moveDate(page));
     expect(plate.length, "it flies").toBeGreaterThan(5);
     expect(new Set(plate.map(({ ink }) => ink))).toEqual(new Set(["rgb(255, 213, 0)"]));
     expect(new Set(landed.map(({ ink }) => ink)), "one ink, no half-tones").toEqual(new Set([all.at(-1)!.ink]));

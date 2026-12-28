@@ -31,10 +31,10 @@ test("in every month since 2015 nothing is there before it began or after it end
   expect(wrong).toEqual([]);
 });
 
-test("today IMS and Strummy are the large cards, on a past day the newest one", () => {
+test("today Strummy is the large card, on a past day the newest one", () => {
   const leads = line.stops.map((_, place) => layoutOn(place).now.filter((card, index) => isLead(card, index, place === line.last)));
   expect(leads.map((cards) => cards.map(({ id }) => id))).toEqual([
-    ["chef"], ["computers"], ["code"], ["strummy"], ["adminexpol"], ["ims"], ["ims", "strummy"],
+    ["chef"], ["computers"], ["code"], ["strummy"], ["adminexpol"], ["iliard"], ["strummy"],
   ]);
 });
 
@@ -77,8 +77,8 @@ test("on a past day a card says since when it is true, or when it starts", () =>
     return stateAt(BOARD_CARDS.find((card) => card.id === id)!, column, place === TODAY, "its own words", BOARD[locale], locale);
   };
   expect([says("vector", 5, "pl"), says("vector", 5, "en")]).toEqual(["od 10.2026", "since Oct 2026"]);
-  expect([says("ims", 0, "pl"), says("ims", 0, "en")]).toEqual(["początek: 11.2026", "start: Nov 2026"]);
-  expect([says("chef", 1, "pl"), says("ims", TODAY, "pl"), says("billing", TODAY, "en")]).toEqual(Array(3).fill("its own words"));
+  expect([says("iliard", 0, "pl"), says("iliard", 0, "en")]).toEqual(["początek: 11.2026", "start: Nov 2026"]);
+  expect([says("chef", 1, "pl"), says("iliard", TODAY, "pl"), says("billing", TODAY, "en")]).toEqual(Array(3).fill("its own words"));
 });
 
 test("today a card names its own dates: since when, or from when to when", () => {
@@ -87,6 +87,6 @@ test("today a card names its own dates: since when, or from when to when", () =>
     return Object.fromEntries(BOARD_CARDS.map((card) => [card.id, ownState(card, cards[card.id].state, since, locale)]));
   });
   expect(says.map(({ guitar, chef }) => [guitar, chef])).toEqual([["od 2022", "2015–2020"], ["since 2022", "2015–2020"]]);
-  expect(says.map(({ ims }) => ims)).toEqual([expect.stringContaining("od 11.2026"), expect.stringContaining("since Nov 2026")]);
+  expect(says.map(({ iliard }) => iliard)).toEqual([expect.stringContaining("od 11.2026"), expect.stringContaining("since Nov 2026")]);
   expect(JSON.stringify(says)).not.toMatch(/\{dates|undefined/);
 });

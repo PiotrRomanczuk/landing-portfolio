@@ -116,7 +116,7 @@ test("a screen reader hears the day the date has come to, and what stood under \
   // Pulled to the very end, the date already stands on today when it is let go.
   await carry(page, TODAY + 0.4);
   await page.mouse.up();
-  await expect(told).toContainText(`${dateInWarsaw("pl")}. ${columns.now}: ${cards.ims.title}`);
+  await expect(told).toContainText(`${dateInWarsaw("pl")}. ${columns.now}: ${cards.strummy.title}`);
 });
 
 test("walking back with the keyboard, the button above the board does not end up under the axis", async ({ page }) => {
