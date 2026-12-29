@@ -61,7 +61,8 @@ test("whoever scrolls on before the page has come to life is not thrown back", a
     await route.continue();
   });
   await page.goto(`${PORTFOLIO.pl}#${ANCHORS.decisions.pl}`, { waitUntil: "commit" });
-  const top = () => page.evaluate((id) => Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 9999), ANCHORS.decisions.pl);
+  // "+ 0": a third of a pixel above the edge is rounded to -0, which is not 0 for toBe.
+  const top = () => page.evaluate((id) => Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 9999) + 0, ANCHORS.decisions.pl);
   await expect.poll(top).toBe(0);
   await page.evaluate(() => scrollBy({ top: 240, behavior: "instant" }));
   await expectAlive(page);
