@@ -46,7 +46,7 @@ test("the menu leads to the sections of the portfolio", async ({ page }) => {
   await page.goto(PORTFOLIO.pl);
   await expectAlive(page);
   const { nav, mainNav } = UI.pl;
-  for (const [name, section] of [[nav.board, "board"], ["Strummy", "strummy"], [nav.decisions, "decisions"], [nav.contact, "contact"]] as const) {
+  for (const [name, section] of [[nav.board, "board"], ["AI", "ai"], ["Strummy", "strummy"], [nav.decisions, "decisions"], [nav.contact, "contact"]] as const) {
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.getByRole("navigation", { name: mainNav }).getByRole("link", { name, exact: true }).click();
     await expectSection(page, ANCHORS[section].pl);
@@ -61,7 +61,8 @@ test("whoever scrolls on before the page has come to life is not thrown back", a
     await route.continue();
   });
   await page.goto(`${PORTFOLIO.pl}#${ANCHORS.decisions.pl}`, { waitUntil: "commit" });
-  const top = () => page.evaluate((id) => Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 9999), ANCHORS.decisions.pl);
+  // "+ 0": a third of a pixel above the edge is rounded to -0, which is not 0 for toBe.
+  const top = () => page.evaluate((id) => Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? 9999) + 0, ANCHORS.decisions.pl);
   await expect.poll(top).toBe(0);
   await page.evaluate(() => scrollBy({ top: 240, behavior: "instant" }));
   await expectAlive(page);

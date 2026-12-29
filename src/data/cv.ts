@@ -28,7 +28,7 @@ export const CV: Both<CvCopy> = tidy({
     description: "CV Piotra Romańczuka na jednej stronie A4: Product Owner, twórca Strummy, z zapleczem programisty.",
     role: "Product Owner",
     summary:
-      "Ustalam, co warto zbudować. Potrafię to też zbudować i utrzymać. Po godzinach rozwijam własny produkt dla nauczycieli gitary.",
+      "Ustalam, co warto zbudować, a potem buduję to z AI i utrzymuję. Korzystam z AI od końca 2022 roku, dziś głównie z Claude. Po godzinach rozwijam własny produkt dla nauczycieli gitary.",
     note: "Jedna strona A4. PDF ma tę samą treść.",
     other: "English version (PDF)",
     now: {
@@ -57,7 +57,7 @@ export const CV: Both<CvCopy> = tidy({
         { when: "2015–2020", title: "Kucharz", text: "Polska, Irlandia, Holandia." },
       ],
     },
-    skills: { title: "Umiejętności techniczne", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
+    skills: { title: "Umiejętności techniczne", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux. AI: Claude, ChatGPT, Gemini, DeepSeek, lokalnie Gemma i Qwen." },
     learning: {
       title: "Wykształcenie i języki",
       lines: ["IU University of Applied Sciences, tworzenie oprogramowania, w trakcie.", "Certyfikaty PRINCE2 i Scrum: w planie.", "Polski ojczysty, angielski C1 (IELTS)."],
@@ -68,7 +68,7 @@ export const CV: Both<CvCopy> = tidy({
     description: "Piotr Romańczuk's CV on one A4 page: Product Owner, maker of Strummy, with an engineering background.",
     role: "Product Owner",
     summary:
-      "I work out what is worth building. I can also build it and keep it running. After hours I develop my own product for guitar teachers.",
+      "I work out what is worth building, then build it with AI and keep it running. I've used AI since late 2022, today mainly Claude. After hours I develop my own product for guitar teachers.",
     note: "One A4 page. The PDF has the same content.",
     other: "Wersja polska (PDF)",
     now: {
@@ -97,7 +97,7 @@ export const CV: Both<CvCopy> = tidy({
         { when: "2015–2020", title: "Chef", text: "Poland, Ireland, the Netherlands." },
       ],
     },
-    skills: { title: "Technical skills", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux." },
+    skills: { title: "Technical skills", text: "TypeScript, React, Next.js, Node.js, PostgreSQL, Supabase, Docker, GitHub Actions, Playwright, C#/.NET, Python, Linux. AI: Claude, ChatGPT, Gemini, DeepSeek; Gemma and Qwen run locally." },
     learning: {
       title: "Education and languages",
       lines: ["IU University of Applied Sciences, Software Development, in progress.", "PRINCE2 and Scrum certificates: planned.", "Polish native, English C1 (IELTS)."],

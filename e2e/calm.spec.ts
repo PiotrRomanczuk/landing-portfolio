@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { AI } from "@/data/ai";
 import { BOARD } from "@/data/board-copy";
 import { CARD } from "@/data/card";
 import { CV } from "@/data/cv";
@@ -34,6 +35,7 @@ function whatIsWritten(path: string, locale: Locale): string[] {
   return sentences([
     { role: HERO[locale].role, lead: HERO[locale].lead },
     [title, Object.values(cards).map((card) => card.title), cards.strummy.body],
+    AI[locale],
     [about, repo, source, statuses, Object.values(parts).map((part) => part.name)],
     [LOG[locale], OTHERS[locale].groups, talk],
   ]);

@@ -23,6 +23,9 @@ export function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) 
             <a className="wide-only" href={section("board")}>
               {nav.board}
             </a>
+            <a className="wide-only" href={section("ai")}>
+              AI
+            </a>
             <a className="wide-only" href={section("strummy")}>
               Strummy
             </a>

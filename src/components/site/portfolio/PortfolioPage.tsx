@@ -10,6 +10,7 @@ import { Talk } from "../talk/Talk";
 import { DecisionLog } from "./DecisionLog";
 import { Hero } from "./Hero";
 import { Others } from "./Others";
+import { WithAi } from "./WithAi";
 import "../styles/unfold.css";
 
 export function PortfolioPage({ locale }: { locale: Locale }) {
@@ -21,6 +22,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
         <Hero locale={locale} />
         <Board locale={locale} today={todayInWarsaw()} />
         <ConsentPart locale={locale}>
+          <WithAi locale={locale} />
           <Strummy locale={locale} />
           <DecisionLog locale={locale} />
           <Others locale={locale} />
