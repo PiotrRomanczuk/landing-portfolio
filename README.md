@@ -30,7 +30,7 @@ Every sentence is data in `src/data`, both languages side by side. TypeScript re
 | To change | Edit | Then |
 | --- | --- | --- |
 | a card or a marked day on the board | `board.ts` (dates), `board-copy.ts` (texts; `{dates}` puts in the dates of the card) | set `BOARD_REVIEWED` to today |
-| how he builds with AI, the models | `ai.ts` | |
+| how he builds with AI, the models, the home server | `ai.ts` | |
 | a decision | `decisions.ts` | |
 | the parts of Strummy, what the pen marks | `strummy.ts` | |
 | the drawing, a screen of Strummy | the picture in `src/assets` | `npm run pictures` |
