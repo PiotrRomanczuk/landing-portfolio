@@ -16,6 +16,7 @@ export type PageKey = keyof typeof PATHS;
 /** Names of the sections that links point at. */
 export const ANCHORS = {
   board: { pl: "tablica", en: "board" },
+  ai: { pl: "ai", en: "ai" },
   strummy: { pl: "strummy", en: "strummy" },
   decisions: { pl: "decyzje", en: "decisions" },
   firms: { pl: "dla-firm", en: "for-companies" },

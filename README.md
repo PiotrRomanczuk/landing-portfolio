@@ -14,7 +14,7 @@ Personal site of Piotr Romańczuk, Product Owner, in Polish and English.
 ## What's here
 
 - **Business card** at `/` (Polish) and `/en`. One yellow card in the middle of the window: his name on the front, the ways to reach him and a QR code on the back. It turns with a button, with a tap, or by hand like a real one. Below lies a sheet of further cards, each for someone else: the portfolio, the CV, Vector Digital, Strummy, English and guitar lessons. At the end the contact, under six strings that can be plucked.
-- **Portfolio** at `/portfolio` and `/en/portfolio`. The card unfolds into a sheet ruled like a timetable. The black date on the axis can be dragged, clicked or moved with the arrow keys, and the board below shows what was being done on that day and what really came next. Further down: Strummy with its real screens, a decision log, and the same contact.
+- **Portfolio** at `/portfolio` and `/en/portfolio`. The card unfolds into a sheet ruled like a timetable. The black date on the axis can be dragged, clicked or moved with the arrow keys, and the board below shows what was being done on that day and what really came next. Further down: how he builds with AI, Strummy with its real screens, a decision log, and the same contact.
 - **CV** at `/cv` and `/en/cv`: one A4 sheet. The PDFs in `public/` are printed from these pages (`npm run cv`).
 - **Contact**: phones get WhatsApp, a call and "Save contact" (`/kontakt.vcf`, vCard 3.0); a mouse gets copy buttons; the form goes through `/api/card-message` to Formspree. A QR code to print anywhere is in `public/qr-romanczuk-online.svg`.
 - **The card on paper**: `print/*.pdf`, 90 x 50 mm with 3 mm of bleed, in four inks (PDF/X-1a, FOGRA39), one file per language. It is the card from the page, printed with `npm run card`.
@@ -30,6 +30,7 @@ Every sentence is data in `src/data`, both languages side by side. TypeScript re
 | To change | Edit | Then |
 | --- | --- | --- |
 | a card or a marked day on the board | `board.ts` (dates), `board-copy.ts` (texts; `{dates}` puts in the dates of the card) | set `BOARD_REVIEWED` to today |
+| how he builds with AI, the models | `ai.ts` | |
 | a decision | `decisions.ts` | |
 | the parts of Strummy, what the pen marks | `strummy.ts` | |
 | the drawing, a screen of Strummy | the picture in `src/assets` | `npm run pictures` |

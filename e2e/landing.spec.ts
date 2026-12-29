@@ -46,7 +46,7 @@ test("the menu leads to the sections of the portfolio", async ({ page }) => {
   await page.goto(PORTFOLIO.pl);
   await expectAlive(page);
   const { nav, mainNav } = UI.pl;
-  for (const [name, section] of [[nav.board, "board"], ["Strummy", "strummy"], [nav.decisions, "decisions"], [nav.contact, "contact"]] as const) {
+  for (const [name, section] of [[nav.board, "board"], ["AI", "ai"], ["Strummy", "strummy"], [nav.decisions, "decisions"], [nav.contact, "contact"]] as const) {
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.getByRole("navigation", { name: mainNav }).getByRole("link", { name, exact: true }).click();
     await expectSection(page, ANCHORS[section].pl);
